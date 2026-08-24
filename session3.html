@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 3: Variables, Data Types & Input/Output | Python Programming Concepts</title>
+<style>
+  :root{
+    --navy:#0d47a1;
+    --navy-dark:#0a3578;
+    --teal:#00838f;
+    --teal-light:#e0f4f6;
+    --amber:#ff6f00;
+    --amber-light:#fff3e0;
+    --bg:#f5f6f8;
+    --panel:#ffffff;
+    --text:#212121;
+    --text-soft:#525a63;
+    --code-bg:#263238;
+    --code-text:#e8eef1;
+    --border:#e1e4e8;
+    --danger:#c62828;
+    --danger-light:#fdecea;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    display:flex;
+    flex-direction:column;
+  }
+  .topbar{
+    background:linear-gradient(90deg,var(--navy) 0%, var(--navy-dark) 100%);
+    color:#fff;
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    z-index:20;
+  }
+  .topbar .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .topbar .session-num{
+    background:var(--amber);
+    color:#1a1a1a;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:0.85rem;
+    letter-spacing:0.03em;
+  }
+  .topbar .session-title{font-size:1.05rem;font-weight:600;}
+  .topbar .course-name{font-size:0.75rem;opacity:0.75;}
+  .topbar a.home-link{color:#fff;text-decoration:none;font-size:0.85rem;opacity:0.85;border:1px solid rgba(255,255,255,0.4);padding:4px 10px;border-radius:20px;}
+  .topbar a.home-link:hover{opacity:1;background:rgba(255,255,255,0.12);}
+
+  .app{
+    display:flex;
+    flex:1;
+    min-height:0;
+  }
+  .sidebar{
+    width:270px;
+    min-width:270px;
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    overflow-y:auto;
+    padding:14px 10px 40px;
+  }
+  .sidebar h3{
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--text-soft);
+    margin:14px 8px 6px;
+  }
+  .sidebar ul.session-list{list-style:none;margin:0;padding:0;}
+  .sidebar ul.session-list li a{
+    display:block;
+    padding:7px 10px;
+    font-size:0.82rem;
+    color:var(--text);
+    text-decoration:none;
+    border-radius:6px;
+    margin-bottom:2px;
+  }
+  .sidebar ul.session-list li a:hover{background:var(--teal-light);}
+  .sidebar ul.session-list li a.active{background:var(--navy);color:#fff;font-weight:600;}
+  .sidebar ol.slide-list{list-style:none;margin:0;padding:0;counter-reset:s;}
+  .sidebar ol.slide-list li{
+    counter-increment:s;
+    font-size:0.78rem;
+    padding:6px 8px 6px 6px;
+    border-radius:6px;
+    cursor:pointer;
+    color:var(--text-soft);
+    display:flex;
+    gap:8px;
+  }
+  .sidebar ol.slide-list li::before{
+    content:counter(s);
+    min-width:20px;height:20px;
+    background:var(--border);
+    color:var(--text-soft);
+    border-radius:50%;
+    font-size:0.68rem;
+    display:flex;align-items:center;justify-content:center;
+    flex:none;
+  }
+  .sidebar ol.slide-list li:hover{background:var(--teal-light);color:var(--text);}
+  .sidebar ol.slide-list li.active{background:var(--teal);color:#fff;font-weight:600;}
+  .sidebar ol.slide-list li.active::before{background:var(--amber);color:#1a1a1a;}
+
+  main.content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:22px clamp(12px,4vw,40px) 10px;
+  }
+  .slide-viewport{
+    flex:1;
+    background:var(--panel);
+    border-radius:var(--radius);
+    border:1px solid var(--border);
+    box-shadow:0 2px 10px rgba(20,30,60,0.06);
+    padding:clamp(20px,4vw,48px);
+    overflow-y:auto;
+    position:relative;
+  }
+  .slide-tag{
+    position:absolute;
+    top:16px;right:20px;
+    font-size:0.72rem;
+    color:var(--text-soft);
+    background:var(--bg);
+    border:1px solid var(--border);
+    padding:3px 10px;
+    border-radius:20px;
+  }
+  .slide-eyebrow{
+    color:var(--teal);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-size:0.78rem;
+    font-weight:700;
+    margin:0 0 6px;
+  }
+  .slide-viewport h1{
+    color:var(--navy);
+    font-size:clamp(1.5rem,2.6vw,2.1rem);
+    margin:0 0 14px;
+    border-bottom:3px solid var(--amber);
+    padding-bottom:10px;
+  }
+  .slide-viewport h2{color:var(--navy);font-size:1.25rem;margin:22px 0 10px;}
+  .slide-viewport h3{color:var(--teal);font-size:1.05rem;margin:16px 0 8px;}
+  .slide-viewport p{line-height:1.6;color:var(--text);}
+  .slide-viewport ul,.slide-viewport ol{line-height:1.7;}
+  .title-slide{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    min-height:60vh;
+  }
+  .title-slide .badge{
+    background:var(--amber);
+    color:#1a1a1a;
+    font-weight:700;
+    padding:6px 18px;
+    border-radius:30px;
+    font-size:0.95rem;
+    margin-bottom:18px;
+  }
+  .title-slide h1{
+    border:none;
+    color:var(--navy);
+    font-size:clamp(1.8rem,4vw,2.8rem);
+  }
+  .title-slide .subtitle{color:var(--teal);font-size:1.2rem;font-weight:600;margin-top:6px;}
+  .title-slide .meta{color:var(--text-soft);margin-top:22px;font-size:0.95rem;}
+
+  .obj-list{list-style:none;padding:0;margin:16px 0;}
+  .obj-list li{
+    background:var(--teal-light);
+    border-left:4px solid var(--teal);
+    padding:10px 14px;
+    margin-bottom:8px;
+    border-radius:6px;
+    line-height:1.5;
+  }
+
+  .flowchart-box{
+    background:#fbfcff;
+    border:2px solid var(--navy);
+    border-radius:8px;
+    padding:16px;
+    margin:14px 0;
+  }
+  .flowchart-box .fc-title{font-weight:700;color:var(--navy);margin-bottom:8px;font-size:0.95rem;}
+  .flowchart-box pre{
+    margin:0;
+    font-family:"Consolas","Courier New",monospace;
+    font-size:0.86rem;
+    line-height:1.5;
+    white-space:pre;
+    overflow-x:auto;
+    color:#1a1a2e;
+  }
+
+  .code-block{
+    background:var(--code-bg);
+    color:var(--code-text);
+    border-radius:8px;
+    margin:14px 0;
+    overflow:hidden;
+  }
+  .code-block .code-label{
+    background:#1b262c;
+    color:var(--amber);
+    font-size:0.75rem;
+    font-weight:700;
+    padding:6px 14px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .code-block pre{
+    margin:0;
+    padding:14px 16px;
+    font-family:"Consolas","Courier New",monospace;
+    font-size:0.88rem;
+    line-height:1.55;
+    overflow-x:auto;
+  }
+  .code-block.wrong .code-label{color:#ff8a80;background:#3a1c1c;}
+  .output-block{
+    background:#eef7ee;
+    border:1px dashed #4caf50;
+    border-radius:8px;
+    padding:10px 14px;
+    margin:10px 0;
+    font-family:"Consolas","Courier New",monospace;
+    font-size:0.86rem;
+  }
+  .output-block .out-label{color:#2e7d32;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:4px;font-family:"Segoe UI",Arial,sans-serif;}
+
+  .activity-box{
+    background:var(--amber-light);
+    border-left:5px solid var(--amber);
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .activity-box .a-label{color:#c95a00;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  .checkpoint-box{
+    background:var(--teal-light);
+    border:2px dashed var(--teal);
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .checkpoint-box .c-label{color:var(--teal);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  .mistake-box{
+    background:var(--danger-light);
+    border-left:5px solid var(--danger);
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .mistake-box .m-label{color:var(--danger);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  .tip-box{
+    background:#fff9e6;
+    border-left:5px solid #fbc02d;
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .tip-box .t-label{color:#8a6500;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  .fact-box{
+    background:#eef2ff;
+    border-left:5px solid var(--navy);
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .fact-box .f-label{color:var(--navy);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  .tps-box{
+    background:#f3e8fd;
+    border-left:5px solid #8e24aa;
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .tps-box .p-label{color:#6a1b9a;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  table.data-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:0.9rem;}
+  table.data-table th{background:var(--navy);color:#fff;padding:8px 12px;text-align:left;}
+  table.data-table td{padding:8px 12px;border-bottom:1px solid var(--border);}
+  table.data-table tr:nth-child(even){background:#f7f9fb;}
+
+  .agenda-item{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);}
+  .agenda-item .time{min-width:80px;font-weight:700;color:var(--amber);}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    padding:12px 0 4px;
+  }
+  .controls button{
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:10px 22px;
+    border-radius:24px;
+    font-size:0.9rem;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .controls button:hover{background:var(--navy-dark);}
+  .controls button:disabled{background:#b0b8c1;cursor:not-allowed;}
+  .controls .count{font-size:0.85rem;color:var(--text-soft);min-width:110px;text-align:center;}
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-thumb{background:#c3cad3;border-radius:6px;}
+
+  @media print{
+    .sidebar,.topbar,.controls{display:none !important;}
+    main.content{padding:0;}
+    .slide-viewport{box-shadow:none;border:none;overflow:visible;}
+  }
+  @media(max-width:850px){
+    .sidebar{position:fixed;left:-280px;top:56px;bottom:0;transition:left .2s;box-shadow:4px 0 10px rgba(0,0,0,0.15);}
+    .sidebar.open{left:0;}
+    .app{position:relative;}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <button id="menuBtn" aria-label="Toggle menu" style="display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;">☰</button>
+    <span class="session-num">Session 3 / 10</span>
+    <span class="session-title">Variables, Data Types & Input/Output</span>
+    <span class="course-name">Python Programming Concepts &middot; Diploma Module</span>
+  </div>
+  <a class="home-link" href="index.html">🏠 Course Home</a>
+</div>
+<div class="app">
+  <nav class="sidebar" id="sidebar">
+    <h3>Course Sessions</h3>
+    <ul class="session-list">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="session1.html">1. Introduction to Programming & Computer Fundamentals</a></li>
+      <li><a href="session2.html">2. Python Setup, First Program & Flowchart Review</a></li>
+      <li><a href="session3.html" class="active">3. Variables, Data Types & Input/Output</a></li>
+      <li><a href="session4.html">4. Operators & Expressions</a></li>
+      <li><a href="session5.html">5. Data Structures: Lists, Tuples & Sets</a></li>
+      <li><a href="session6.html">6. Conditional Statements (If, Elif, Else)</a></li>
+      <li><a href="session7.html">7. Loops: While & For</a></li>
+      <li><a href="session8.html">8. Functions & Modular Programming</a></li>
+      <li><a href="session9.html">9. Algorithm Design & Mini-Project</a></li>
+      <li><a href="session10.html">10. Revision & Final Assessment</a></li>
+    </ul>
+    <h3>Slides in this Session</h3>
+    <ol class="slide-list" id="slideList" aria-label="Slide list"></ol>
+  </nav>
+  <main class="content">
+    <div class="slide-viewport" id="slideViewport" role="region" aria-label="Slide content" tabindex="0"></div>
+    <div class="controls">
+      <button id="prevBtn">&#8592; Previous</button>
+      <span class="count" id="countLabel"></span>
+      <button id="nextBtn">Next &#8594;</button>
+    </div>
+  </main>
+</div>
+
+<script>
+const SLIDES = [{"title": "Title", "section": "Opening", "html": "\n<div class=\"title-slide\">\n  <div class=\"badge\">SESSION 3 OF 10</div>\n  <h1>Variables, Data Types &amp; Input/Output</h1>\n  <div class=\"subtitle\">Python Programming Concepts &middot; Diploma Module</div>\n  <div class=\"meta\">Duration: 3 hours &nbsp;|&nbsp; Approach: Flowchart-First, Problem-Solving</div>\n</div>\n"}, {"title": "Learning Objectives", "section": "Opening", "html": "\n<p class=\"slide-eyebrow\">By the end of this session, you will be able to</p>\n<h1>Learning Objectives</h1>\n<ul class=\"obj-list\">\n  <li>Explain what a variable is and how Python creates one.</li>\n  <li>Apply Python's variable naming rules correctly.</li>\n  <li>Identify and use the four basic data types: string, integer, float, and boolean.</li>\n  <li>Convert between data types using int(), float(), and str().</li>\n  <li>Use input() to collect data from a user and combine it with formatted output.</li>\n</ul>\n"}, {"title": "Session Agenda", "section": "Opening", "html": "\n<h1>Today's Agenda (3 Hours)</h1>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Opening &amp; Variables Concept</span></div>\n<div class=\"agenda-item\"><span class=\"time\">25 min</span><span>Variable Names &amp; Data Types</span></div>\n<div class=\"agenda-item\"><span class=\"time\">20 min</span><span>Type Conversion &amp; the input() Function</span></div>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Flowchart for Input-Process-Output</span></div>\n<div class=\"agenda-item\"><span class=\"time\">35 min</span><span>Live Coding Examples</span></div>\n<div class=\"agenda-item\"><span class=\"time\">30 min</span><span>Practice Activities</span></div>\n<div class=\"agenda-item\"><span class=\"time\">20 min</span><span>Activity Review &amp; Discussion</span></div>\n<div class=\"agenda-item\"><span class=\"time\">10 min</span><span>Summary &amp; Homework</span></div>\n"}, {"title": "Hook: Storing Information", "section": "Opening", "html": "\n<h1>Think About This First&hellip;</h1>\n<p>When you fill in a form  your name, age, and address  that information has to be stored <em>somewhere</em> before it can be used or displayed later.</p>\n<div class=\"fact-box\"><span class=\"f-label\">Key Idea</span>In programming, we store pieces of information using <strong>variables</strong>  labelled boxes in the computer's memory that hold a value we can use, change, and reuse throughout our program.</div>\n"}, {"title": "What is a Variable?", "section": "Core Content", "html": "\n<h1>What is a Variable?</h1>\n<p>A <strong>variable</strong> is a named location in the computer's memory used to store a value that can change while the program runs.</p>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">Memory Analogy</div>\n  <pre>\n   \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n   \u2502   age = 20   \u2502   \u2190 the label \"age\" points to the box holding 20\n   \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n   \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n   \u2502 name = \"Nadi\"\u2502   \u2190 the label \"name\" points to the box holding \"Nadi\"\n   \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n  </pre>\n</div>\n<p>Think of a variable as a labelled storage box: the label is the variable name, and inside is the value.</p>\n"}, {"title": "Creating Variables in Python", "section": "Core Content", "html": "\n<h1>Creating Variables</h1>\n<p>Unlike some languages, Python does <strong>not</strong> require you to declare a variable's type in advance. You simply assign a value using <code>=</code>.</p>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>age = 20\nname = \"Kavindu\"\nheight = 1.72\nis_student = True</pre>\n</div>\n<p>The <code>=</code> sign here means \"assign\"  it stores the value on the right into the variable named on the left. It is <strong>not</strong> the same as mathematical equality.</p>\n<div class=\"tip-box\"><span class=\"t-label\">Quick Tip</span>Read <code>x = 5</code> as \"x is assigned the value 5\", not \"x equals 5\".</div>\n"}, {"title": "Variable Naming Rules", "section": "Core Content", "html": "\n<h1>Variable Naming Rules</h1>\n<table class=\"data-table\">\n  <tr><th>Rule</th><th>Valid Example</th><th>Invalid Example</th></tr>\n  <tr><td>Must start with a letter or underscore</td><td><code>student_name</code></td><td><code>1name</code></td></tr>\n  <tr><td>Can contain letters, digits, underscores</td><td><code>score2</code></td><td><code>score-2</code></td></tr>\n  <tr><td>Case-sensitive</td><td><code>Age</code> &ne; <code>age</code></td><td></td></tr>\n  <tr><td>Cannot be a Python keyword</td><td><code>total</code></td><td><code>for</code>, <code>if</code>, <code>print</code></td></tr>\n  <tr><td>No spaces allowed</td><td><code>first_name</code></td><td><code>first name</code></td></tr>\n</table>\n<div class=\"mistake-box\"><span class=\"m-label\">Common Mistake</span>Using reserved keywords like <code>class</code> or <code>print</code> as variable names will cause errors or confusing behaviour.</div>\n"}, {"title": "Python Data Types", "section": "Core Content", "html": "\n<h1>Python Data Types</h1>\n<table class=\"data-table\">\n  <tr><th>Type</th><th>Keyword</th><th>Example</th><th>Used For</th></tr>\n  <tr><td>String</td><td><code>str</code></td><td><code>\"Hello\"</code></td><td>Text</td></tr>\n  <tr><td>Integer</td><td><code>int</code></td><td><code>25</code></td><td>Whole numbers</td></tr>\n  <tr><td>Float</td><td><code>float</code></td><td><code>3.14</code></td><td>Decimal numbers</td></tr>\n  <tr><td>Boolean</td><td><code>bool</code></td><td><code>True</code> / <code>False</code></td><td>Yes/No, on/off logic</td></tr>\n</table>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>print(type(25))       # &lt;class 'int'&gt;\nprint(type(3.14))     # &lt;class 'float'&gt;\nprint(type(\"Hi\"))     # &lt;class 'str'&gt;\nprint(type(True))     # &lt;class 'bool'&gt;</pre>\n</div>\n<div class=\"tip-box\"><span class=\"t-label\">Quick Tip</span>The built-in <code>type()</code> function always tells you exactly what data type a value currently is.</div>\n"}, {"title": "Type Conversion", "section": "Core Content", "html": "\n<h1>Type Conversion</h1>\n<p>Sometimes we need to change a value from one data type to another. Python provides simple conversion functions.</p>\n<table class=\"data-table\">\n  <tr><th>Function</th><th>Converts To</th><th>Example</th><th>Result</th></tr>\n  <tr><td><code>int()</code></td><td>Integer</td><td><code>int(\"25\")</code></td><td><code>25</code></td></tr>\n  <tr><td><code>float()</code></td><td>Float</td><td><code>float(\"3.14\")</code></td><td><code>3.14</code></td></tr>\n  <tr><td><code>str()</code></td><td>String</td><td><code>str(25)</code></td><td><code>\"25\"</code></td></tr>\n</table>\n<div class=\"mistake-box\"><span class=\"m-label\">Common Mistake</span><code>int(\"hello\")</code> raises a <code>ValueError</code>  you can only convert text that actually looks like a number.</div>\n"}, {"title": "Getting User Input", "section": "Core Content", "html": "\n<h1>Getting User Input: input()</h1>\n<p>The <strong>input()</strong> function pauses the program and waits for the user to type something, then returns it <strong>as a string</strong>.</p>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>name = input(\"Enter your name: \")\nprint(\"Hello, \" + name)</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Sample Run</span>Enter your name: Sanduni<br>Hello, Sanduni</div>\n<div class=\"mistake-box\"><span class=\"m-label\">Common Mistake</span><code>input()</code> ALWAYS returns a string, even if the user types a number. To do maths, you must convert it: <code>age = int(input(\"Age: \"))</code>.</div>\n"}, {"title": "Combining Input and Output", "section": "Core Content", "html": "\n<h1>Combining Input and Output</h1>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>name = input(\"What is your name? \")\nage = int(input(\"What is your age? \"))\nprint(\"Hi \" + name + \"! Next year you will be \" + str(age + 1) + \".\")</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Sample Run</span>What is your name? Amaya<br>What is your age? 19<br>Hi Amaya! Next year you will be 20.</div>\n<div class=\"tip-box\"><span class=\"t-label\">Quick Tip</span>You can also use an f-string for cleaner formatting: <code>print(f\"Hi {name}! Next year you will be {age + 1}.\")</code></div>\n"}, {"title": "Flowchart: Input-Process-Output", "section": "Core Content", "html": "\n<h1>Flowchart Template: Input &rarr; Process &rarr; Output</h1>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">General Template for Any I/O Program</div>\n  <pre>\n      ( Start )\n          \u2502\n   \u25b1 Read input value(s)\n          \u2502\n   \u25ad Process / calculate result\n          \u2502\n   \u25b1 Display output\n          \u2502\n      (  End  )\n  </pre>\n</div>\n<p>This is the pattern behind almost every simple program we will write from now on. Recognising it will help you plan any new problem quickly.</p>\n"}, {"title": "Example: User Profile Program", "section": "Core Content", "html": "\n<h1>Live Coding: User Profile Program</h1>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>name = input(\"Enter your name: \")\nage = int(input(\"Enter your age: \"))\nheight = float(input(\"Enter your height in metres: \"))\nis_student = input(\"Are you a student? (yes/no): \")\n\nprint(\"---- Profile ----\")\nprint(\"Name:\", name)\nprint(\"Age:\", age)\nprint(\"Height:\", height, \"m\")\nprint(\"Student:\", is_student)</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Sample Run</span>Enter your name: Ravindu<br>Enter your age: 21<br>Enter your height in metres: 1.68<br>Are you a student? (yes/no): yes<br>---- Profile ----<br>Name: Ravindu<br>Age: 21<br>Height: 1.68 m<br>Student: yes</div>\n"}, {"title": "Common Mistakes with Variables & Types", "section": "Core Content", "html": "\n<h1>Common Mistakes to Avoid</h1>\n<div class=\"mistake-box\"><span class=\"m-label\">Type Mismatch</span><code>age = input(\"Age: \")</code> then <code>age + 1</code> causes a <code>TypeError</code> because <code>age</code> is still text, not a number.</div>\n<div class=\"mistake-box\"><span class=\"m-label\">Incorrect Variable Names</span><code>2total = 0</code> is invalid because variable names cannot start with a digit.</div>\n<div class=\"mistake-box\"><span class=\"m-label\">Overwriting Variables Accidentally</span>Reusing a variable name for a different purpose later in the program can silently overwrite important data.</div>\n"}, {"title": "Checkpoint", "section": "Core Content", "html": "\n<h1>Checkpoint Questions</h1>\n<div class=\"checkpoint-box\"><span class=\"c-label\">Checkpoint 1</span>What data type does input() always return, before conversion?</div>\n<div class=\"checkpoint-box\"><span class=\"c-label\">Checkpoint 2</span>Which function would you use to turn the text \"42\" into the number 42?</div>\n<div class=\"checkpoint-box\"><span class=\"c-label\">Checkpoint 3</span>Is <code>my-name</code> a valid Python variable name? Why or why not?</div>\n"}, {"title": "Activity: Personal Information Program", "section": "Activities & Practice", "html": "\n<h1>Guided Activity: Personal Information Program</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Instructions</span>\n  <p>Write a Python program that asks the user for their name, age, height, and whether they are a student, then prints all four back in a neatly labelled format.</p>\n</div>\n<div class=\"fact-box\"><span class=\"f-label\">Expected Output</span>Four labelled lines of output, matching the values the user typed in, with age treated as an integer and height as a float.</div>\n<div class=\"tip-box\"><span class=\"t-label\">Extension Challenge</span>Add a line that calculates and prints the user's age in 10 years' time.</div>\n"}, {"title": "Activity: Calculator Program", "section": "Activities & Practice", "html": "\n<h1>Independent Practice: Simple Calculator</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Instructions</span>\n  <p>Write a program that asks the user for two numbers and prints their sum.</p>\n  <ol>\n    <li>Ask for the first number using input(), and convert it to a float.</li>\n    <li>Ask for the second number the same way.</li>\n    <li>Add them together and store the result in a new variable.</li>\n    <li>Print the result using an f-string or concatenation.</li>\n  </ol>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Expected Output Example</span>Enter first number: 4<br>Enter second number: 6<br>The sum is 10.0</div>\n"}, {"title": "Activity Review", "section": "Activities & Practice", "html": "\n<h1>Activity Review &amp; Discussion</h1>\n<div class=\"tps-box\"><span class=\"p-label\">Think &middot; Pair &middot; Share</span>Compare your calculator program with a partner's. Did you both convert the input to float, or did one of you use int? Discuss what would happen with decimal input if you had used int().</div>\n<p>We will review 2&ndash;3 volunteer solutions on the projector, discussing variable naming choices and type conversion decisions.</p>\n"}, {"title": "Summary", "section": "Closing", "html": "\n<h1>Summary: Key Takeaways</h1>\n<ul class=\"obj-list\">\n  <li>Variables are labelled storage locations created simply by assignment (<code>=</code>)  no declaration needed.</li>\n  <li>Python's four basic data types: string, integer, float, boolean.</li>\n  <li>int(), float(), and str() convert between types as needed.</li>\n  <li>input() always returns a string; convert it before doing arithmetic.</li>\n  <li>The Input &rarr; Process &rarr; Output template underlies almost every simple program.</li>\n</ul>\n"}, {"title": "Homework", "section": "Closing", "html": "\n<h1>Homework &amp; Preparation for Session 4</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Task 1</span>\n  <p>Finish and test your Calculator Program; make sure it works correctly with decimal numbers.</p>\n</div>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Task 2</span>\n  <p>Write a program that converts a temperature from Celsius to Fahrenheit using the formula F = C &times; 9/5 + 32 (you may look up the formula; we will build on this in Session 4).</p>\n</div>\n"}, {"title": "Additional Resources", "section": "Closing", "html": "\n<h1>Additional Resources</h1>\n<ul>\n  <li>Python docs: search \"Built-in Types\" on docs.python.org for the full list of data types.</li>\n  <li>Practice converting between int, float, and str using the Python shell interactively.</li>\n</ul>\n<div class=\"fact-box\"><span class=\"f-label\">Coming Up in Session 4</span>Operators and expressions  arithmetic, comparison, and logical operators, and how to flowchart calculations.</div>\n"}];
+let current = 0;
+
+const viewport = document.getElementById('slideViewport');
+const listEl = document.getElementById('slideList');
+const countLabel = document.getElementById('countLabel');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function buildList(){
+  listEl.innerHTML = SLIDES.map((s,i)=>`<li data-i="${i}">${s.title}</li>`).join('');
+  listEl.querySelectorAll('li').forEach(li=>{
+    li.addEventListener('click', ()=>{ current = parseInt(li.getAttribute('data-i')); render(); });
+  });
+}
+
+function render(){
+  const s = SLIDES[current];
+  viewport.innerHTML = `<div class="slide-tag">${s.section || ''}</div>` + s.html;
+  countLabel.textContent = `Slide ${current+1} of ${SLIDES.length}`;
+  prevBtn.disabled = current===0;
+  nextBtn.disabled = current===SLIDES.length-1;
+  [...listEl.children].forEach((li,i)=> li.classList.toggle('active', i===current));
+  const activeLi = listEl.children[current];
+  if(activeLi) activeLi.scrollIntoView({block:'nearest'});
+  viewport.scrollTop = 0;
+  viewport.focus({preventScroll:true});
+}
+
+prevBtn.addEventListener('click', ()=>{ if(current>0){current--;render();} });
+nextBtn.addEventListener('click', ()=>{ if(current<SLIDES.length-1){current++;render();} });
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='ArrowRight'){ if(current<SLIDES.length-1){current++;render();} }
+  if(e.key==='ArrowLeft'){ if(current>0){current--;render();} }
+});
+const menuBtn = document.getElementById('menuBtn');
+const sidebar = document.getElementById('sidebar');
+if(window.innerWidth<=850){ menuBtn.style.display='inline-block'; }
+menuBtn.addEventListener('click', ()=> sidebar.classList.toggle('open'));
+
+buildList();
+render();
+</script>
+</body>
+</html>

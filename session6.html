@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 6: Conditional Statements (If, Elif, Else) | Python Programming Concepts</title>
+<style>
+  :root{
+    --navy:#0d47a1;
+    --navy-dark:#0a3578;
+    --teal:#00838f;
+    --teal-light:#e0f4f6;
+    --amber:#ff6f00;
+    --amber-light:#fff3e0;
+    --bg:#f5f6f8;
+    --panel:#ffffff;
+    --text:#212121;
+    --text-soft:#525a63;
+    --code-bg:#263238;
+    --code-text:#e8eef1;
+    --border:#e1e4e8;
+    --danger:#c62828;
+    --danger-light:#fdecea;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    display:flex;
+    flex-direction:column;
+  }
+  .topbar{
+    background:linear-gradient(90deg,var(--navy) 0%, var(--navy-dark) 100%);
+    color:#fff;
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    z-index:20;
+  }
+  .topbar .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .topbar .session-num{
+    background:var(--amber);
+    color:#1a1a1a;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:0.85rem;
+    letter-spacing:0.03em;
+  }
+  .topbar .session-title{font-size:1.05rem;font-weight:600;}
+  .topbar .course-name{font-size:0.75rem;opacity:0.75;}
+  .topbar a.home-link{color:#fff;text-decoration:none;font-size:0.85rem;opacity:0.85;border:1px solid rgba(255,255,255,0.4);padding:4px 10px;border-radius:20px;}
+  .topbar a.home-link:hover{opacity:1;background:rgba(255,255,255,0.12);}
+
+  .app{
+    display:flex;
+    flex:1;
+    min-height:0;
+  }
+  .sidebar{
+    width:270px;
+    min-width:270px;
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    overflow-y:auto;
+    padding:14px 10px 40px;
+  }
+  .sidebar h3{
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--text-soft);
+    margin:14px 8px 6px;
+  }
+  .sidebar ul.session-list{list-style:none;margin:0;padding:0;}
+  .sidebar ul.session-list li a{
+    display:block;
+    padding:7px 10px;
+    font-size:0.82rem;
+    color:var(--text);
+    text-decoration:none;
+    border-radius:6px;
+    margin-bottom:2px;
+  }
+  .sidebar ul.session-list li a:hover{background:var(--teal-light);}
+  .sidebar ul.session-list li a.active{background:var(--navy);color:#fff;font-weight:600;}
+  .sidebar ol.slide-list{list-style:none;margin:0;padding:0;counter-reset:s;}
+  .sidebar ol.slide-list li{
+    counter-increment:s;
+    font-size:0.78rem;
+    padding:6px 8px 6px 6px;
+    border-radius:6px;
+    cursor:pointer;
+    color:var(--text-soft);
+    display:flex;
+    gap:8px;
+  }
+  .sidebar ol.slide-list li::before{
+    content:counter(s);
+    min-width:20px;height:20px;
+    background:var(--border);
+    color:var(--text-soft);
+    border-radius:50%;
+    font-size:0.68rem;
+    display:flex;align-items:center;justify-content:center;
+    flex:none;
+  }
+  .sidebar ol.slide-list li:hover{background:var(--teal-light);color:var(--text);}
+  .sidebar ol.slide-list li.active{background:var(--teal);color:#fff;font-weight:600;}
+  .sidebar ol.slide-list li.active::before{background:var(--amber);color:#1a1a1a;}
+
+  main.content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:22px clamp(12px,4vw,40px) 10px;
+  }
+  .slide-viewport{
+    flex:1;
+    background:var(--panel);
+    border-radius:var(--radius);
+    border:1px solid var(--border);
+    box-shadow:0 2px 10px rgba(20,30,60,0.06);
+    padding:clamp(20px,4vw,48px);
+    overflow-y:auto;
+    position:relative;
+  }
+  .slide-tag{
+    position:absolute;
+    top:16px;right:20px;
+    font-size:0.72rem;
+    color:var(--text-soft);
+    background:var(--bg);
+    border:1px solid var(--border);
+    padding:3px 10px;
+    border-radius:20px;
+  }
+  .slide-eyebrow{
+    color:var(--teal);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-size:0.78rem;
+    font-weight:700;
+    margin:0 0 6px;
+  }
+  .slide-viewport h1{
+    color:var(--navy);
+    font-size:clamp(1.5rem,2.6vw,2.1rem);
+    margin:0 0 14px;
+    border-bottom:3px solid var(--amber);
+    padding-bottom:10px;
+  }
+  .slide-viewport h2{color:var(--navy);font-size:1.25rem;margin:22px 0 10px;}
+  .slide-viewport h3{color:var(--teal);font-size:1.05rem;margin:16px 0 8px;}
+  .slide-viewport p{line-height:1.6;color:var(--text);}
+  .slide-viewport ul,.slide-viewport ol{line-height:1.7;}
+  .title-slide{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    min-height:60vh;
+  }
+  .title-slide .badge{
+    background:var(--amber);
+    color:#1a1a1a;
+    font-weight:700;
+    padding:6px 18px;
+    border-radius:30px;
+    font-size:0.95rem;
+    margin-bottom:18px;
+  }
+  .title-slide h1{
+    border:none;
+    color:var(--navy);
+    font-size:clamp(1.8rem,4vw,2.8rem);
+  }
+  .title-slide .subtitle{color:var(--teal);font-size:1.2rem;font-weight:600;margin-top:6px;}
+  .title-slide .meta{color:var(--text-soft);margin-top:22px;font-size:0.95rem;}
+
+  .obj-list{list-style:none;padding:0;margin:16px 0;}
+  .obj-list li{
+    background:var(--teal-light);
+    border-left:4px solid var(--teal);
+    padding:10px 14px;
+    margin-bottom:8px;
+    border-radius:6px;
+    line-height:1.5;
+  }
+
+  .flowchart-box{
+    background:#fbfcff;
+    border:2px solid var(--navy);
+    border-radius:8px;
+    padding:16px;
+    margin:14px 0;
+  }
+  .flowchart-box .fc-title{font-weight:700;color:var(--navy);margin-bottom:8px;font-size:0.95rem;}
+  .flowchart-box pre{
+    margin:0;
+    font-family:"Consolas","Courier New",monospace;
+    font-size:0.86rem;
+    line-height:1.5;
+    white-space:pre;
+    overflow-x:auto;
+    color:#1a1a2e;
+  }
+
+  .code-block{
+    background:var(--code-bg);
+    color:var(--code-text);
+    border-radius:8px;
+    margin:14px 0;
+    overflow:hidden;
+  }
+  .code-block .code-label{
+    background:#1b262c;
+    color:var(--amber);
+    font-size:0.75rem;
+    font-weight:700;
+    padding:6px 14px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .code-block pre{
+    margin:0;
+    padding:14px 16px;
+    font-family:"Consolas","Courier New",monospace;
+    font-size:0.88rem;
+    line-height:1.55;
+    overflow-x:auto;
+  }
+  .code-block.wrong .code-label{color:#ff8a80;background:#3a1c1c;}
+  .output-block{
+    background:#eef7ee;
+    border:1px dashed #4caf50;
+    border-radius:8px;
+    padding:10px 14px;
+    margin:10px 0;
+    font-family:"Consolas","Courier New",monospace;
+    font-size:0.86rem;
+  }
+  .output-block .out-label{color:#2e7d32;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:4px;font-family:"Segoe UI",Arial,sans-serif;}
+
+  .activity-box{
+    background:var(--amber-light);
+    border-left:5px solid var(--amber);
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .activity-box .a-label{color:#c95a00;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  .checkpoint-box{
+    background:var(--teal-light);
+    border:2px dashed var(--teal);
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .checkpoint-box .c-label{color:var(--teal);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  .mistake-box{
+    background:var(--danger-light);
+    border-left:5px solid var(--danger);
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .mistake-box .m-label{color:var(--danger);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  .tip-box{
+    background:#fff9e6;
+    border-left:5px solid #fbc02d;
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .tip-box .t-label{color:#8a6500;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  .fact-box{
+    background:#eef2ff;
+    border-left:5px solid var(--navy);
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .fact-box .f-label{color:var(--navy);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  .tps-box{
+    background:#f3e8fd;
+    border-left:5px solid #8e24aa;
+    border-radius:8px;
+    padding:14px 18px;
+    margin:16px 0;
+  }
+  .tps-box .p-label{color:#6a1b9a;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
+
+  table.data-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:0.9rem;}
+  table.data-table th{background:var(--navy);color:#fff;padding:8px 12px;text-align:left;}
+  table.data-table td{padding:8px 12px;border-bottom:1px solid var(--border);}
+  table.data-table tr:nth-child(even){background:#f7f9fb;}
+
+  .agenda-item{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);}
+  .agenda-item .time{min-width:80px;font-weight:700;color:var(--amber);}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+
+  .controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    padding:12px 0 4px;
+  }
+  .controls button{
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:10px 22px;
+    border-radius:24px;
+    font-size:0.9rem;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .controls button:hover{background:var(--navy-dark);}
+  .controls button:disabled{background:#b0b8c1;cursor:not-allowed;}
+  .controls .count{font-size:0.85rem;color:var(--text-soft);min-width:110px;text-align:center;}
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-thumb{background:#c3cad3;border-radius:6px;}
+
+  @media print{
+    .sidebar,.topbar,.controls{display:none !important;}
+    main.content{padding:0;}
+    .slide-viewport{box-shadow:none;border:none;overflow:visible;}
+  }
+  @media(max-width:850px){
+    .sidebar{position:fixed;left:-280px;top:56px;bottom:0;transition:left .2s;box-shadow:4px 0 10px rgba(0,0,0,0.15);}
+    .sidebar.open{left:0;}
+    .app{position:relative;}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <button id="menuBtn" aria-label="Toggle menu" style="display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;">☰</button>
+    <span class="session-num">Session 6 / 10</span>
+    <span class="session-title">Conditional Statements (If, Elif, Else)</span>
+    <span class="course-name">Python Programming Concepts &middot; Diploma Module</span>
+  </div>
+  <a class="home-link" href="index.html">🏠 Course Home</a>
+</div>
+<div class="app">
+  <nav class="sidebar" id="sidebar">
+    <h3>Course Sessions</h3>
+    <ul class="session-list">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="session1.html">1. Introduction to Programming & Computer Fundamentals</a></li>
+      <li><a href="session2.html">2. Python Setup, First Program & Flowchart Review</a></li>
+      <li><a href="session3.html">3. Variables, Data Types & Input/Output</a></li>
+      <li><a href="session4.html">4. Operators & Expressions</a></li>
+      <li><a href="session5.html">5. Data Structures: Lists, Tuples & Sets</a></li>
+      <li><a href="session6.html" class="active">6. Conditional Statements (If, Elif, Else)</a></li>
+      <li><a href="session7.html">7. Loops: While & For</a></li>
+      <li><a href="session8.html">8. Functions & Modular Programming</a></li>
+      <li><a href="session9.html">9. Algorithm Design & Mini-Project</a></li>
+      <li><a href="session10.html">10. Revision & Final Assessment</a></li>
+    </ul>
+    <h3>Slides in this Session</h3>
+    <ol class="slide-list" id="slideList" aria-label="Slide list"></ol>
+  </nav>
+  <main class="content">
+    <div class="slide-viewport" id="slideViewport" role="region" aria-label="Slide content" tabindex="0"></div>
+    <div class="controls">
+      <button id="prevBtn">&#8592; Previous</button>
+      <span class="count" id="countLabel"></span>
+      <button id="nextBtn">Next &#8594;</button>
+    </div>
+  </main>
+</div>
+
+<script>
+const SLIDES = [{"title": "Title", "section": "Opening", "html": "\n<div class=\"title-slide\">\n  <div class=\"badge\">SESSION 6 OF 10</div>\n  <h1>Conditional Statements: If, Elif, Else</h1>\n  <div class=\"subtitle\">Python Programming Concepts &middot; Diploma Module</div>\n  <div class=\"meta\">Duration: 3 hours &nbsp;|&nbsp; Approach: Flowchart-First, Problem-Solving</div>\n</div>\n"}, {"title": "Learning Objectives", "section": "Opening", "html": "\n<p class=\"slide-eyebrow\">By the end of this session, you will be able to</p>\n<h1>Learning Objectives</h1>\n<ul class=\"obj-list\">\n  <li>Explain why programs need to make decisions.</li>\n  <li>Write if, elif, and else statements with correct Python syntax and indentation.</li>\n  <li>Design a decision flowchart using diamond symbols before writing code.</li>\n  <li>Nest conditional statements to handle more complex decisions.</li>\n  <li>Combine multiple conditions using logical operators inside an if statement.</li>\n</ul>\n"}, {"title": "Session Agenda", "section": "Opening", "html": "\n<h1>Today's Agenda (3 Hours)</h1>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Opening &amp; Why Decisions?</span></div>\n<div class=\"agenda-item\"><span class=\"time\">20 min</span><span>If Statement (Syntax + Flowchart)</span></div>\n<div class=\"agenda-item\"><span class=\"time\">20 min</span><span>Elif Statement (Syntax + Flowchart)</span></div>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Else Statement (Syntax + Flowchart)</span></div>\n<div class=\"agenda-item\"><span class=\"time\">20 min</span><span>Nested If Statements</span></div>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Multiple Conditions</span></div>\n<div class=\"agenda-item\"><span class=\"time\">35 min</span><span>Live Coding Examples</span></div>\n<div class=\"agenda-item\"><span class=\"time\">30 min</span><span>Practice Activities</span></div>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Activity Review</span></div>\n<div class=\"agenda-item\"><span class=\"time\">10 min</span><span>Summary &amp; Homework</span></div>\n"}, {"title": "Why Conditional Statements?", "section": "Core Content", "html": "\n<h1>Why Conditional Statements?</h1>\n<p>Real programs rarely just run top to bottom  they need to react differently depending on the situation. This is <strong>decision making</strong> in code.</p>\n<div class=\"fact-box\"><span class=\"f-label\">Recall</span>Back in Session 1, the diamond symbol \u25c7 represented exactly this: a Yes/No question that sends the flowchart down one of two paths. In Python, that diamond becomes an <strong>if statement</strong>.</div>\n"}, {"title": "If Statement: Syntax & Flowchart", "section": "Core Content", "html": "\n<h1>The If Statement</h1>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">Flowchart</div>\n  <pre>\n   \u25c7 condition is True?\n     \u2502Yes         \u2502No\n     \u25bc             \u25bc\n \u25ad run this    (skip, continue)\n   code block\n  </pre>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>age = 20\nif age &gt;= 18:\n    print(\"You are eligible to vote.\")</pre>\n</div>\n<div class=\"mistake-box\"><span class=\"m-label\">Common Mistake</span>Forgetting the colon <code>:</code> at the end of the if line, or forgetting to indent the code block underneath it. Python uses indentation to know what belongs inside the if.</div>\n"}, {"title": "Elif Statement: Syntax & Flowchart", "section": "Core Content", "html": "\n<h1>The Elif Statement</h1>\n<p><code>elif</code> (\"else if\") lets you check additional conditions if the first one was False.</p>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">Flowchart</div>\n  <pre>\n  \u25c7 condition1?\n   \u2502Yes    \u2502No\n   \u25bc        \u25bc\n block1   \u25c7 condition2?\n           \u2502Yes   \u2502No\n           \u25bc       \u25bc\n         block2  (continue)\n  </pre>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>marks = 65\nif marks &gt;= 75:\n    print(\"Distinction\")\nelif marks &gt;= 50:\n    print(\"Pass\")</pre>\n</div>\n"}, {"title": "Else Statement: Syntax & Flowchart", "section": "Core Content", "html": "\n<h1>The Else Statement</h1>\n<p><code>else</code> catches every remaining case that didn't match any if or elif above it.</p>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">Flowchart</div>\n  <pre>\n  \u25c7 marks &gt;= 50?\n    \u2502Yes    \u2502No\n    \u25bc        \u25bc\n  \"Pass\"   \"Fail\"\n  </pre>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>marks = 42\nif marks &gt;= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")</pre>\n</div>\n<div class=\"fact-box\"><span class=\"f-label\">Key Idea</span>An if/elif/else chain always runs <strong>exactly one</strong> of its blocks  the first condition that matches, and only that one.</div>\n"}, {"title": "Complete If-Elif-Else Chain", "section": "Core Content", "html": "\n<h1>Putting It All Together: Grade Calculator Logic</h1>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>marks = 82\nif marks &gt;= 75:\n    print(\"Distinction\")\nelif marks &gt;= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Output</span>Distinction</div>\n<p>Python checks each condition top to bottom and stops as soon as one is True  the remaining elif/else branches are skipped entirely.</p>\n"}, {"title": "Nested If Statements", "section": "Core Content", "html": "\n<h1>Nested If Statements</h1>\n<p>A <strong>nested if</strong> is an if statement placed inside another if statement's block, used when a decision only makes sense after an earlier condition is already True.</p>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>age = 20\nhas_ticket = True\n\nif age &gt;= 18:\n    if has_ticket:\n        print(\"Welcome to the movie!\")\n    else:\n        print(\"Please buy a ticket first.\")\nelse:\n    print(\"Sorry, this movie is 18+.\")</pre>\n</div>\n<div class=\"mistake-box\"><span class=\"m-label\">Common Mistake</span>Incorrect indentation in nested ifs is the most common source of bugs here  each level of nesting needs its own consistent indent.</div>\n"}, {"title": "Multiple Conditions with Logical Operators", "section": "Core Content", "html": "\n<h1>Multiple Conditions with Logical Operators</h1>\n<p>Instead of nesting, you can often combine conditions directly using <code>and</code> / <code>or</code> (recall Session 4).</p>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre># Same logic as the nested example, written more compactly\nage = 20\nhas_ticket = True\n\nif age &gt;= 18 and has_ticket:\n    print(\"Welcome to the movie!\")\nelif age &gt;= 18 and not has_ticket:\n    print(\"Please buy a ticket first.\")\nelse:\n    print(\"Sorry, this movie is 18+.\")</pre>\n</div>\n<div class=\"tip-box\"><span class=\"t-label\">Quick Tip</span>Both nested-if and combined-condition versions are valid; choose whichever reads more clearly for your specific problem.</div>\n"}, {"title": "Flowchart-First: Decision Problems", "section": "Core Content", "html": "\n<h1>Flowchart-First: Decision Problems</h1>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">Flowchart: Leap Year Checker</div>\n  <pre>\n        ( Start )\n            \u2502\n    \u25b1 Read year\n            \u2502\n    \u25c7 year % 4 == 0 AND\n      (year % 100 != 0 OR year % 400 == 0) ?\n       \u2502Yes             \u2502No\n       \u25bc                 \u25bc\n  \u25b1 \"Leap Year\"    \u25b1 \"Not a Leap Year\"\n       \u2502                 \u2502\n       \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n                \u25bc\n            (  End  )\n  </pre>\n</div>\n<p>This is a great example of a real rule that <em>requires</em> combined logical conditions  it would be very awkward to write with nested ifs alone.</p>\n"}, {"title": "Example: Grade Calculator", "section": "Core Content", "html": "\n<h1>Live Coding: Grade Calculator</h1>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>marks = float(input(\"Enter your marks: \"))\n\nif marks &gt;= 75:\n    grade = \"A\"\nelif marks &gt;= 65:\n    grade = \"B\"\nelif marks &gt;= 50:\n    grade = \"C\"\nelse:\n    grade = \"F\"\n\nprint(\"Your grade is:\", grade)</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Sample Run</span>Enter your marks: 68<br>Your grade is: B</div>\n"}, {"title": "Example: Leap Year Checker", "section": "Core Content", "html": "\n<h1>Live Coding: Leap Year Checker</h1>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>year = int(input(\"Enter a year: \"))\n\nif year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):\n    print(year, \"is a leap year\")\nelse:\n    print(year, \"is not a leap year\")</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Sample Run</span>Enter a year: 2024<br>2024 is a leap year</div>\n"}, {"title": "Example: Voting Eligibility", "section": "Core Content", "html": "\n<h1>Live Coding: Voting Eligibility</h1>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>age = int(input(\"Enter your age: \"))\nis_citizen = input(\"Are you a citizen? (yes/no): \")\n\nif age &gt;= 18 and is_citizen == \"yes\":\n    print(\"You are eligible to vote.\")\nelse:\n    print(\"You are not eligible to vote.\")</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Sample Run</span>Enter your age: 19<br>Are you a citizen? (yes/no): yes<br>You are eligible to vote.</div>\n"}, {"title": "Common Mistakes with Conditionals", "section": "Core Content", "html": "\n<h1>Common Mistakes to Avoid</h1>\n<div class=\"mistake-box\"><span class=\"m-label\">Indentation Errors</span>Python uses indentation, not braces, to define blocks. Inconsistent spacing causes an <code>IndentationError</code>.</div>\n<div class=\"mistake-box\"><span class=\"m-label\">Missing Colon</span>Every if, elif, and else line must end with a colon <code>:</code>.</div>\n<div class=\"mistake-box\"><span class=\"m-label\">Using = Instead of ==</span><code>if age = 18:</code> is invalid syntax  comparisons always use <code>==</code>.</div>\n"}, {"title": "Checkpoint", "section": "Core Content", "html": "\n<h1>Checkpoint Questions</h1>\n<div class=\"checkpoint-box\"><span class=\"c-label\">Checkpoint 1</span>In an if/elif/else chain, how many blocks actually run for a given input?</div>\n<div class=\"checkpoint-box\"><span class=\"c-label\">Checkpoint 2</span>What Python symbol must end every if, elif, and else line?</div>\n<div class=\"checkpoint-box\"><span class=\"c-label\">Checkpoint 3</span>Rewrite <code>if age &gt;= 18: if has_id: ...</code> as a single combined condition.</div>\n"}, {"title": "Activity: Even/Odd Checker (Flowchart + Code)", "section": "Activities & Practice", "html": "\n<h1>Guided Activity: Even/Odd Checker, Revisited</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Instructions</span>\n  <p>Recall Flowchart 3 from Session 1. Redraw it, then write the full Python program from scratch (without looking back at Session 2's version) using an if/else statement.</p>\n</div>\n<div class=\"fact-box\"><span class=\"f-label\">Expected Output</span>The program correctly prints \"Even\" or \"Odd\" for at least 3 different test numbers, including 0 and a negative number.</div>\n<div class=\"tip-box\"><span class=\"t-label\">Extension Challenge</span>Add a special case: if the number is exactly 0, print \"Zero is even\" instead.</div>\n"}, {"title": "Activity: Largest of 3 Numbers", "section": "Activities & Practice", "html": "\n<h1>Independent Practice: Largest of 3 Numbers</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Instructions</span>\n  <p>Recall Flowchart 4 from Session 1. Write the Python program that reads three numbers and prints the largest, using if/elif/else.</p>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Expected Output Example</span>Enter A: 4<br>Enter B: 9<br>Enter C: 7<br>The largest number is 9</div>\n<div class=\"tip-box\"><span class=\"t-label\">Extension Challenge</span>Handle the case where two or more numbers are tied for largest, and print a message noting the tie.</div>\n"}, {"title": "Summary", "section": "Closing", "html": "\n<h1>Summary: Key Takeaways</h1>\n<ul class=\"obj-list\">\n  <li>if, elif, and else let programs branch and make decisions, directly mirroring the diamond symbol in a flowchart.</li>\n  <li>Only one block in an if/elif/else chain ever runs, for any given input.</li>\n  <li>Nested ifs and combined logical conditions can express the same logic; choose whichever is clearer.</li>\n  <li>Correct indentation and colons are essential Python syntax requirements.</li>\n</ul>\n"}, {"title": "Homework", "section": "Closing", "html": "\n<h1>Homework &amp; Preparation for Session 7</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Task 1</span>\n  <p>Finish and test the Largest of 3 Numbers program, including the tie-handling extension.</p>\n</div>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Task 2</span>\n  <p>Write an if/elif/else chain that categorises a temperature as \"Cold\" (below 15), \"Mild\" (15-25), or \"Hot\" (above 25).</p>\n</div>\n"}, {"title": "Additional Resources", "section": "Closing", "html": "\n<h1>Additional Resources</h1>\n<ul>\n  <li>Python docs: search \"if Statements\" on docs.python.org for further reading.</li>\n  <li>Practice: rewrite 2 of today's programs using nested ifs instead of combined conditions, and vice versa.</li>\n</ul>\n<div class=\"fact-box\"><span class=\"f-label\">Coming Up in Session 7</span>Loops  while and for  to repeat actions without rewriting code.</div>\n"}];
+let current = 0;
+
+const viewport = document.getElementById('slideViewport');
+const listEl = document.getElementById('slideList');
+const countLabel = document.getElementById('countLabel');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function buildList(){
+  listEl.innerHTML = SLIDES.map((s,i)=>`<li data-i="${i}">${s.title}</li>`).join('');
+  listEl.querySelectorAll('li').forEach(li=>{
+    li.addEventListener('click', ()=>{ current = parseInt(li.getAttribute('data-i')); render(); });
+  });
+}
+
+function render(){
+  const s = SLIDES[current];
+  viewport.innerHTML = `<div class="slide-tag">${s.section || ''}</div>` + s.html;
+  countLabel.textContent = `Slide ${current+1} of ${SLIDES.length}`;
+  prevBtn.disabled = current===0;
+  nextBtn.disabled = current===SLIDES.length-1;
+  [...listEl.children].forEach((li,i)=> li.classList.toggle('active', i===current));
+  const activeLi = listEl.children[current];
+  if(activeLi) activeLi.scrollIntoView({block:'nearest'});
+  viewport.scrollTop = 0;
+  viewport.focus({preventScroll:true});
+}
+
+prevBtn.addEventListener('click', ()=>{ if(current>0){current--;render();} });
+nextBtn.addEventListener('click', ()=>{ if(current<SLIDES.length-1){current++;render();} });
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='ArrowRight'){ if(current<SLIDES.length-1){current++;render();} }
+  if(e.key==='ArrowLeft'){ if(current>0){current--;render();} }
+});
+const menuBtn = document.getElementById('menuBtn');
+const sidebar = document.getElementById('sidebar');
+if(window.innerWidth<=850){ menuBtn.style.display='inline-block'; }
+menuBtn.addEventListener('click', ()=> sidebar.classList.toggle('open'));
+
+buildList();
+render();
+</script>
+</body>
+</html>

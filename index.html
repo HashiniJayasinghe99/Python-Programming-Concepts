@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Programming Concepts | Diploma Module</title>
+<style>
+  :root{
+    --navy:#0d47a1; --navy-dark:#0a3578; --teal:#00838f; --teal-light:#e0f4f6;
+    --amber:#ff6f00; --amber-light:#fff3e0; --bg:#f5f6f8; --panel:#ffffff;
+    --text:#212121; --text-soft:#525a63; --border:#e1e4e8; --radius:12px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);}
+  header{
+    background:linear-gradient(120deg,var(--navy) 0%, var(--navy-dark) 100%);
+    color:#fff;padding:56px 24px 44px;text-align:center;
+  }
+  header .eyebrow{
+    display:inline-block;background:var(--amber);color:#1a1a1a;font-weight:700;
+    padding:5px 16px;border-radius:20px;font-size:0.82rem;letter-spacing:0.04em;margin-bottom:16px;
+  }
+  header h1{margin:0 0 10px;font-size:clamp(1.8rem,4vw,2.6rem);}
+  header p{margin:0 auto;max-width:640px;color:#dce6f5;font-size:1.05rem;line-height:1.6;}
+  .method-strip{
+    max-width:960px;margin:-28px auto 0;background:var(--panel);border-radius:var(--radius);
+    box-shadow:0 6px 20px rgba(20,30,60,0.12);padding:22px 28px;display:flex;
+    align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;position:relative;z-index:2;
+    font-size:0.92rem;font-weight:600;color:var(--navy);
+  }
+  .method-strip span.step{background:var(--teal-light);color:var(--teal);padding:6px 14px;border-radius:20px;}
+  .method-strip span.arrow{color:var(--text-soft);font-weight:400;}
+  main{max-width:1100px;margin:0 auto;padding:48px 24px 70px;}
+  h2.section-title{color:var(--navy);font-size:1.3rem;margin:0 0 20px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+  a.card{
+    display:block;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px 22px 20px;text-decoration:none;color:var(--text);
+    box-shadow:0 2px 8px rgba(20,30,60,0.05);transition:transform .15s, box-shadow .15s;
+  }
+  a.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,30,60,0.13);}
+  a.card .num{
+    display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:0.78rem;
+    padding:3px 12px;border-radius:20px;margin-bottom:12px;
+  }
+  a.card.revision .num{background:var(--amber);color:#1a1a1a;}
+  a.card h3{margin:0 0 8px;font-size:1.08rem;color:var(--navy);}
+  a.card p{margin:0;font-size:0.86rem;color:var(--text-soft);line-height:1.5;}
+  footer{text-align:center;padding:26px;color:var(--text-soft);font-size:0.82rem;}
+  @media print{ body{background:#fff;} }
+</style>
+</head>
+<body>
+<header>
+  <span class="eyebrow">DIPLOMA MODULE &middot; 10 SESSIONS &middot; 3 HOURS EACH</span>
+  <h1>Python Programming Concepts</h1>
+  <p>A complete, presentation-ready slide deck built around a Flowchart-First, problem-solving teaching methodology designed for beginners with no prior programming experience.</p>
+</header>
+<div class="method-strip">
+  <span class="step">Real-World Problem</span><span class="arrow">&rarr;</span>
+  <span class="step">Flowchart Design</span><span class="arrow">&rarr;</span>
+  <span class="step">Algorithm</span><span class="arrow">&rarr;</span>
+  <span class="step">Python Code</span><span class="arrow">&rarr;</span>
+  <span class="step">Execution &amp; Verification</span>
+</div>
+<main>
+  <h2 class="section-title">Course Sessions</h2>
+  <div class="grid">
+    <a class="card" href="session1.html"><span class="num">SESSION 1</span><h3>Introduction to Programming &amp; Computer Fundamentals</h3><p>What is programming, how computers work, and your first 5 flowcharts.</p></a>
+    <a class="card" href="session2.html"><span class="num">SESSION 2</span><h3>Python Setup, First Program &amp; Flowchart Review</h3><p>Installing Python, print(), comments, and translating a flowchart into code.</p></a>
+    <a class="card" href="session3.html"><span class="num">SESSION 3</span><h3>Variables, Data Types &amp; Input/Output</h3><p>Storing data, the four basic types, type conversion, and input().</p></a>
+    <a class="card" href="session4.html"><span class="num">SESSION 4</span><h3>Operators &amp; Expressions</h3><p>Arithmetic, comparison, and logical operators; operator precedence.</p></a>
+    <a class="card" href="session5.html"><span class="num">SESSION 5</span><h3>Data Structures: Lists, Tuples &amp; Sets</h3><p>Storing and processing collections of values.</p></a>
+    <a class="card" href="session6.html"><span class="num">SESSION 6</span><h3>Conditional Statements (If, Elif, Else)</h3><p>Teaching programs to make decisions, one diamond at a time.</p></a>
+    <a class="card" href="session7.html"><span class="num">SESSION 7</span><h3>Loops: While &amp; For</h3><p>Repetition, range(), break, continue, and nested loops.</p></a>
+    <a class="card" href="session8.html"><span class="num">SESSION 8</span><h3>Functions &amp; Modular Programming</h3><p>Defining, calling, parameters, return values, and scope.</p></a>
+    <a class="card" href="session9.html"><span class="num">SESSION 9</span><h3>Algorithm Design &amp; Mini-Project</h3><p>The full problem-solving cycle and a menu-driven calculator project.</p></a>
+    <a class="card revision" href="session10.html"><span class="num">REVISION</span><h3>Session 10: Revision &amp; Final Assessment</h3><p>Full course recap, practice problems, common mistakes, and final assessment.</p></a>
+  </div>
+</main>
+<footer>Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
+</body>
+</html>
