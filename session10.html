@@ -13,441 +13,74 @@
 
   gtag('config', 'G-9C2FG6R9BR');
 </script>
-<style>
-  :root{
-    --navy:#0d47a1;
-    --navy-dark:#0a3578;
-    --teal:#00838f;
-    --teal-light:#e0f4f6;
-    --amber:#ff6f00;
-    --amber-light:#fff3e0;
-    --bg:#f5f6f8;
-    --panel:#ffffff;
-    --text:#212121;
-    --text-soft:#525a63;
-    --code-bg:#263238;
-    --code-text:#e8eef1;
-    --border:#e1e4e8;
-    --danger:#c62828;
-    --danger-light:#fdecea;
-    --radius:10px;
-  }
-  *{box-sizing:border-box;}
-  html,body{height:100%;}
-  body{
-    margin:0;
-    font-family:"Segoe UI", Arial, Helvetica, sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    display:flex;
-    flex-direction:column;
-  }
-  .topbar{
-    background:linear-gradient(90deg,var(--navy) 0%, var(--navy-dark) 100%);
-    color:#fff;
-    padding:12px 20px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:8px;
-    box-shadow:0 2px 6px rgba(0,0,0,0.15);
-    z-index:20;
-  }
-  .topbar .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
-  .topbar .session-num{
-    background:var(--amber);
-    color:#1a1a1a;
-    font-weight:700;
-    padding:3px 10px;
-    border-radius:20px;
-    font-size:0.85rem;
-    letter-spacing:0.03em;
-  }
-  .topbar .session-title{font-size:1.05rem;font-weight:600;}
-  .topbar .course-name{font-size:0.75rem;opacity:0.75;}
-  .topbar a.home-link{color:#fff;text-decoration:none;font-size:0.85rem;opacity:0.85;border:1px solid rgba(255,255,255,0.4);padding:4px 10px;border-radius:20px;}
-  .topbar a.home-link:hover{opacity:1;background:rgba(255,255,255,0.12);}
-
-  .app{
-    display:flex;
-    flex:1;
-    min-height:0;
-  }
-  .sidebar{
-    width:270px;
-    min-width:270px;
-    background:var(--panel);
-    border-right:1px solid var(--border);
-    overflow-y:auto;
-    padding:14px 10px 40px;
-  }
-  .sidebar h3{
-    font-size:0.72rem;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    color:var(--text-soft);
-    margin:14px 8px 6px;
-  }
-  .sidebar ul.session-list{list-style:none;margin:0;padding:0;}
-  .sidebar ul.session-list li a{
-    display:block;
-    padding:7px 10px;
-    font-size:0.82rem;
-    color:var(--text);
-    text-decoration:none;
-    border-radius:6px;
-    margin-bottom:2px;
-  }
-  .sidebar ul.session-list li a:hover{background:var(--teal-light);}
-  .sidebar ul.session-list li a.active{background:var(--navy);color:#fff;font-weight:600;}
-  .sidebar ol.slide-list{list-style:none;margin:0;padding:0;counter-reset:s;}
-  .sidebar ol.slide-list li{
-    counter-increment:s;
-    font-size:0.78rem;
-    padding:6px 8px 6px 6px;
-    border-radius:6px;
-    cursor:pointer;
-    color:var(--text-soft);
-    display:flex;
-    gap:8px;
-  }
-  .sidebar ol.slide-list li::before{
-    content:counter(s);
-    min-width:20px;height:20px;
-    background:var(--border);
-    color:var(--text-soft);
-    border-radius:50%;
-    font-size:0.68rem;
-    display:flex;align-items:center;justify-content:center;
-    flex:none;
-  }
-  .sidebar ol.slide-list li:hover{background:var(--teal-light);color:var(--text);}
-  .sidebar ol.slide-list li.active{background:var(--teal);color:#fff;font-weight:600;}
-  .sidebar ol.slide-list li.active::before{background:var(--amber);color:#1a1a1a;}
-
-  main.content{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    min-width:0;
-    padding:22px clamp(12px,4vw,40px) 10px;
-  }
-  .slide-viewport{
-    flex:1;
-    background:var(--panel);
-    border-radius:var(--radius);
-    border:1px solid var(--border);
-    box-shadow:0 2px 10px rgba(20,30,60,0.06);
-    padding:clamp(20px,4vw,48px);
-    overflow-y:auto;
-    position:relative;
-  }
-  .slide-tag{
-    position:absolute;
-    top:16px;right:20px;
-    font-size:0.72rem;
-    color:var(--text-soft);
-    background:var(--bg);
-    border:1px solid var(--border);
-    padding:3px 10px;
-    border-radius:20px;
-  }
-  .slide-eyebrow{
-    color:var(--teal);
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    font-size:0.78rem;
-    font-weight:700;
-    margin:0 0 6px;
-  }
-  .slide-viewport h1{
-    color:var(--navy);
-    font-size:clamp(1.5rem,2.6vw,2.1rem);
-    margin:0 0 14px;
-    border-bottom:3px solid var(--amber);
-    padding-bottom:10px;
-  }
-  .slide-viewport h2{color:var(--navy);font-size:1.25rem;margin:22px 0 10px;}
-  .slide-viewport h3{color:var(--teal);font-size:1.05rem;margin:16px 0 8px;}
-  .slide-viewport p{line-height:1.6;color:var(--text);}
-  .slide-viewport ul,.slide-viewport ol{line-height:1.7;}
-  .title-slide{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    min-height:60vh;
-  }
-  .title-slide .badge{
-    background:var(--amber);
-    color:#1a1a1a;
-    font-weight:700;
-    padding:6px 18px;
-    border-radius:30px;
-    font-size:0.95rem;
-    margin-bottom:18px;
-  }
-  .title-slide h1{
-    border:none;
-    color:var(--navy);
-    font-size:clamp(1.8rem,4vw,2.8rem);
-  }
-  .title-slide .subtitle{color:var(--teal);font-size:1.2rem;font-weight:600;margin-top:6px;}
-  .title-slide .meta{color:var(--text-soft);margin-top:22px;font-size:0.95rem;}
-
-  .obj-list{list-style:none;padding:0;margin:16px 0;}
-  .obj-list li{
-    background:var(--teal-light);
-    border-left:4px solid var(--teal);
-    padding:10px 14px;
-    margin-bottom:8px;
-    border-radius:6px;
-    line-height:1.5;
-  }
-
-  .flowchart-box{
-    background:#fbfcff;
-    border:2px solid var(--navy);
-    border-radius:8px;
-    padding:16px;
-    margin:14px 0;
-  }
-  .flowchart-box .fc-title{font-weight:700;color:var(--navy);margin-bottom:8px;font-size:0.95rem;}
-  .flowchart-box pre{
-    margin:0;
-    font-family:"Consolas","Courier New",monospace;
-    font-size:0.86rem;
-    line-height:1.5;
-    white-space:pre;
-    overflow-x:auto;
-    color:#1a1a2e;
-  }
-
-  .code-block{
-    background:var(--code-bg);
-    color:var(--code-text);
-    border-radius:8px;
-    margin:14px 0;
-    overflow:hidden;
-  }
-  .code-block .code-label{
-    background:#1b262c;
-    color:var(--amber);
-    font-size:0.75rem;
-    font-weight:700;
-    padding:6px 14px;
-    letter-spacing:0.04em;
-    text-transform:uppercase;
-  }
-  .code-block pre{
-    margin:0;
-    padding:14px 16px;
-    font-family:"Consolas","Courier New",monospace;
-    font-size:0.88rem;
-    line-height:1.55;
-    overflow-x:auto;
-  }
-  .code-block.wrong .code-label{color:#ff8a80;background:#3a1c1c;}
-  .output-block{
-    background:#eef7ee;
-    border:1px dashed #4caf50;
-    border-radius:8px;
-    padding:10px 14px;
-    margin:10px 0;
-    font-family:"Consolas","Courier New",monospace;
-    font-size:0.86rem;
-  }
-  .output-block .out-label{color:#2e7d32;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:4px;font-family:"Segoe UI",Arial,sans-serif;}
-
-  .activity-box{
-    background:var(--amber-light);
-    border-left:5px solid var(--amber);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .activity-box .a-label{color:#c95a00;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .checkpoint-box{
-    background:var(--teal-light);
-    border:2px dashed var(--teal);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .checkpoint-box .c-label{color:var(--teal);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .mistake-box{
-    background:var(--danger-light);
-    border-left:5px solid var(--danger);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .mistake-box .m-label{color:var(--danger);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .tip-box{
-    background:#fff9e6;
-    border-left:5px solid #fbc02d;
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .tip-box .t-label{color:#8a6500;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .fact-box{
-    background:#eef2ff;
-    border-left:5px solid var(--navy);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .fact-box .f-label{color:var(--navy);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .tps-box{
-    background:#f3e8fd;
-    border-left:5px solid #8e24aa;
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .tps-box .p-label{color:#6a1b9a;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  table.data-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:0.9rem;}
-  table.data-table th{background:var(--navy);color:#fff;padding:8px 12px;text-align:left;}
-  table.data-table td{padding:8px 12px;border-bottom:1px solid var(--border);}
-  table.data-table tr:nth-child(even){background:#f7f9fb;}
-
-  .agenda-item{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);}
-  .agenda-item .time{min-width:80px;font-weight:700;color:var(--amber);}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-  @media(max-width:700px){.two-col{grid-template-columns:1fr;}}
-
-  .controls{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:18px;
-    padding:12px 0 4px;
-  }
-  .controls button{
-    background:var(--navy);
-    color:#fff;
-    border:none;
-    padding:10px 22px;
-    border-radius:24px;
-    font-size:0.9rem;
-    cursor:pointer;
-    font-weight:600;
-  }
-  .controls button:hover{background:var(--navy-dark);}
-  .controls button:disabled{background:#b0b8c1;cursor:not-allowed;}
-  .controls .count{font-size:0.85rem;color:var(--text-soft);min-width:110px;text-align:center;}
-
-  ::-webkit-scrollbar{width:10px;}
-  ::-webkit-scrollbar-thumb{background:#c3cad3;border-radius:6px;}
-
-  @media print{
-    .sidebar,.topbar,.controls{display:none !important;}
-    main.content{padding:0;}
-    .slide-viewport{box-shadow:none;border:none;overflow:visible;}
-  }
-  @media(max-width:850px){
-    .sidebar{position:fixed;left:-280px;top:56px;bottom:0;transition:left .2s;box-shadow:4px 0 10px rgba(0,0,0,0.15);}
-    .sidebar.open{left:0;}
-    .app{position:relative;}
-  }
-</style>
+<meta name="description" content="Session 10 of 10, Python Programming Concepts (Diploma Module): Revision &amp; Final Assessment.">
+<meta name="theme-color" content="#0a2f6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8f00'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial' font-size='28' font-weight='900' text-anchor='middle' fill='%231a1a1a'%3EPy%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/session.css">
 </head>
-<body>
-<div class="topbar">
+<body data-session="10" data-total="10" data-phase="rev">
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Open course menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="logo" href="index.html" aria-label="Course home">Py</a>
   <div class="brand">
-    <button id="menuBtn" aria-label="Toggle menu" style="display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;">☰</button>
-    <span class="session-num">Session 10 / 10</span>
-    <span class="session-title">Revision & Final Assessment</span>
-    <span class="course-name">Python Programming Concepts &middot; Diploma Module</span>
-  </div>
-  <a class="home-link" href="index.html">🏠 Course Home</a>
-</div>
-<div class="app">
-  <nav class="sidebar" id="sidebar">
-    <h3>Course Sessions</h3>
-    <ul class="session-list">
-      <li><a href="index.html">🏠 Home</a></li>
-      <li><a href="session1.html">1. Introduction to Programming & Computer Fundamentals</a></li>
-      <li><a href="session2.html">2. Python Setup, First Program & Flowchart Review</a></li>
-      <li><a href="session3.html">3. Variables, Data Types & Input/Output</a></li>
-      <li><a href="session4.html">4. Operators & Expressions</a></li>
-      <li><a href="session5.html">5. Data Structures: Lists, Tuples & Sets</a></li>
-      <li><a href="session6.html">6. Conditional Statements (If, Elif, Else)</a></li>
-      <li><a href="session7.html">7. Loops: While & For</a></li>
-      <li><a href="session8.html">8. Functions & Modular Programming</a></li>
-      <li><a href="session9.html">9. Algorithm Design & Mini-Project</a></li>
-      <li><a href="session10.html" class="active">10. Revision & Final Assessment</a></li>
-    </ul>
-    <h3>Assessment</h3>
-    <ul class="session-list">
-      <li><a href="quiz.html?s=10">📝 Session 10 Quiz (1 hour)</a></li>
-      <li><a href="quizzes.html">All Session Quizzes</a></li>
-    </ul>
-    <h3>Slides in this Session</h3>
-    <ol class="slide-list" id="slideList" aria-label="Slide list"></ol>
-  </nav>
-  <main class="content">
-    <div class="slide-viewport" id="slideViewport" role="region" aria-label="Slide content" tabindex="0"></div>
-    <div class="controls">
-      <button id="prevBtn">&#8592; Previous</button>
-      <span class="count" id="countLabel"></span>
-      <button id="nextBtn">Next &#8594;</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Python Programming Concepts</a><span class="sep">/</span><span>Revision</span></nav>
+    <div class="title-row">
+      <span class="session-num"><span class="dot"></span>Session 10 / 10</span>
+      <div class="session-title">Revision &amp; Final Assessment</div>
     </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost" id="presentBtn" type="button" aria-pressed="false" title="Presentation mode (F)"><span>⛶</span><span class="lbl-long">Present</span></button>
+    <a class="btn ghost" href="index.html"><span>⌂</span><span class="lbl-long">Course Home</span></a>
+    <a class="btn primary" href="quiz.html?s=10"><span>📝</span><span><span class="lbl-long">Session </span>Quiz</span></a>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<div class="app">
+  <nav class="sidebar" id="sidebar" aria-label="Course navigation">
+    <div class="side-label">In this session <small>21 slides</small></div>
+    <div id="slideList" aria-label="Slide list"></div>
+
+    <div class="side-label">Course sessions</div>
+    <ul class="session-list">
+      <li><a href="session1.html" data-s="1" data-phase="found" title="Introduction to Programming &amp; Computer Fundamentals"><span class="num">01</span><span class="txt">Introduction to Programming &amp; Computer Fundamentals</span></a></li>
+      <li><a href="session2.html" data-s="2" data-phase="found" title="Python Setup, First Program &amp; Flowchart Review"><span class="num">02</span><span class="txt">Python Setup, First Program &amp; Flowchart Review</span></a></li>
+      <li><a href="session3.html" data-s="3" data-phase="core" title="Variables, Data Types &amp; Input/Output"><span class="num">03</span><span class="txt">Variables, Data Types &amp; Input/Output</span></a></li>
+      <li><a href="session4.html" data-s="4" data-phase="core" title="Operators &amp; Expressions"><span class="num">04</span><span class="txt">Operators &amp; Expressions</span></a></li>
+      <li><a href="session5.html" data-s="5" data-phase="core" title="Data Structures: Lists, Tuples &amp; Sets"><span class="num">05</span><span class="txt">Data Structures: Lists, Tuples &amp; Sets</span></a></li>
+      <li><a href="session6.html" data-s="6" data-phase="core" title="Conditional Statements (If, Elif, Else)"><span class="num">06</span><span class="txt">Conditional Statements (If, Elif, Else)</span></a></li>
+      <li><a href="session7.html" data-s="7" data-phase="core" title="Loops: While &amp; For"><span class="num">07</span><span class="txt">Loops: While &amp; For</span></a></li>
+      <li><a href="session8.html" data-s="8" data-phase="apply" title="Functions &amp; Modular Programming"><span class="num">08</span><span class="txt">Functions &amp; Modular Programming</span></a></li>
+      <li><a href="session9.html" data-s="9" data-phase="apply" title="Algorithm Design &amp; Mini-Project"><span class="num">09</span><span class="txt">Algorithm Design &amp; Mini-Project</span></a></li>
+      <li><a href="session10.html" data-s="10" data-phase="rev" class="active" aria-current="page" title="Revision &amp; Final Assessment"><span class="num">10</span><span class="txt">Revision &amp; Final Assessment</span></a></li>
+    </ul>
+
+    <div class="side-label">Assessment</div>
+    <ul class="session-list compact">
+      <li><a href="quiz.html?s=10"><span class="num">✎</span><span class="txt">Session 10 Quiz (1 hour)</span></a></li>
+      <li><a href="quizzes.html"><span class="num">☰</span><span class="txt">All Session Quizzes</span></a></li>
+    </ul>
+  </nav>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="content">
+    <div class="slide-viewport" id="slideViewport" role="region" aria-label="Slide content" aria-live="polite" tabindex="0"></div>
+    <div class="controls">
+      <button class="nav-btn" id="prevBtn" type="button">← <span class="lbl">Previous</span></button>
+      <div class="center">
+        <span class="count" id="countLabel"></span>
+        <span class="hint"><kbd>←</kbd><kbd>→</kbd> navigate · <kbd>F</kbd> present</span>
+      </div>
+      <button class="nav-btn" id="nextBtn" type="button"><span class="lbl">Next</span> →</button>
+    </div>
+    <footer class="site-foot">Python Programming Concepts · Diploma Module · © 2026 Hashini Nishadi Jayasinghe</footer>
   </main>
 </div>
 
 <script>
 const SLIDES = [{"title": "Title", "section": "Opening", "html": "\n<div class=\"title-slide\">\n  <div class=\"badge\">SESSION 10 OF 10</div>\n  <h1>Revision &amp; Final Assessment</h1>\n  <div class=\"subtitle\">Python Programming Concepts &middot; Diploma Module</div>\n  <div class=\"meta\">Duration: 3 hours &nbsp;|&nbsp; Approach: Flowchart-First, Problem-Solving</div>\n</div>\n"}, {"title": "Learning Objectives", "section": "Opening", "html": "\n<p class=\"slide-eyebrow\">By the end of this session, you will be able to</p>\n<h1>Learning Objectives</h1>\n<ul class=\"obj-list\">\n  <li>Recall and summarise every major concept covered across the module.</li>\n  <li>Confidently translate a new flowchart into working Python code under time pressure.</li>\n  <li>Identify and correct the most common beginner mistakes on sight.</li>\n  <li>Demonstrate your learning in a final assessment.</li>\n</ul>\n"}, {"title": "Session Agenda", "section": "Opening", "html": "\n<h1>Today's Agenda (3 Hours)</h1>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Opening &amp; Course Recap</span></div>\n<div class=\"agenda-item\"><span class=\"time\">30 min</span><span>Quick Review of All Topics</span></div>\n<div class=\"agenda-item\"><span class=\"time\">30 min</span><span>Flowchart-to-Code Practice (Group)</span></div>\n<div class=\"agenda-item\"><span class=\"time\">30 min</span><span>Common Mistakes &amp; Solutions</span></div>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Q&amp;A Session</span></div>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Break</span></div>\n<div class=\"agenda-item\"><span class=\"time\">60 min</span><span>Final Assessment</span></div>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Assessment Review &amp; Feedback</span></div>\n<div class=\"agenda-item\"><span class=\"time\">10 min</span><span>Closing &amp; Next Steps</span></div>\n"}, {"title": "Course Journey Recap", "section": "Opening", "html": "\n<h1>Course Journey Recap</h1>\n<table class=\"data-table\">\n  <tr><th>Session</th><th>Topic</th></tr>\n  <tr><td>1</td><td>Programming Fundamentals &amp; Flowcharts</td></tr>\n  <tr><td>2</td><td>Python Setup, print(), Comments</td></tr>\n  <tr><td>3</td><td>Variables, Data Types, Input/Output</td></tr>\n  <tr><td>4</td><td>Operators &amp; Expressions</td></tr>\n  <tr><td>5</td><td>Lists, Tuples &amp; Sets</td></tr>\n  <tr><td>6</td><td>Conditional Statements (if/elif/else)</td></tr>\n  <tr><td>7</td><td>Loops (while/for)</td></tr>\n  <tr><td>8</td><td>Functions &amp; Modular Programming</td></tr>\n  <tr><td>9</td><td>Algorithm Design &amp; Mini-Project</td></tr>\n</table>\n<div class=\"fact-box\"><span class=\"f-label\">Look How Far You've Come</span>You started by drawing a flowchart for making tea. You now design, code, and test a multi-feature program from scratch.</div>\n"}, {"title": "Quick Reference: Variables & Data Types", "section": "Core Content", "html": "\n<h1>Quick Reference: Variables &amp; Data Types</h1>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>name = \"Kasun\"        # str\nage = 21               # int\nheight = 1.75          # float\nis_student = True      # bool\n\nage_text = str(age)         # int \u2192 str\nage_number = int(\"21\")      # str \u2192 int</pre>\n</div>\n<p>Variables are created by assignment (no declaration needed); the four basic types are string, integer, float, and boolean.</p>\n"}, {"title": "Quick Reference: Operators", "section": "Core Content", "html": "\n<h1>Quick Reference: Operators</h1>\n<table class=\"data-table\">\n  <tr><th>Family</th><th>Operators</th></tr>\n  <tr><td>Arithmetic</td><td>+  -  *  /  //  %  **</td></tr>\n  <tr><td>Comparison</td><td>==  !=  &gt;  &lt;  &gt;=  &lt;=</td></tr>\n  <tr><td>Logical</td><td>and &nbsp; or &nbsp; not</td></tr>\n</table>\n<div class=\"tip-box\"><span class=\"t-label\">Quick Tip</span>Remember: <code>=</code> assigns, <code>==</code> compares. Modulo (%) is the key to even/odd and clock-style problems.</div>\n"}, {"title": "Quick Reference: Data Structures", "section": "Core Content", "html": "\n<h1>Quick Reference: Lists, Tuples &amp; Sets</h1>\n<table class=\"data-table\">\n  <tr><th>Structure</th><th>Brackets</th><th>Ordered?</th><th>Changeable?</th><th>Unique Only?</th></tr>\n  <tr><td>List</td><td>[ ]</td><td>Yes</td><td>Yes</td><td>No</td></tr>\n  <tr><td>Tuple</td><td>( )</td><td>Yes</td><td>No</td><td>No</td></tr>\n  <tr><td>Set</td><td>{ }</td><td>No</td><td>Yes</td><td>Yes</td></tr>\n</table>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>my_list = [1, 2, 3]\nmy_list.append(4)\nprint(my_list[0], my_list[-1])</pre>\n</div>\n"}, {"title": "Quick Reference: Conditional Statements", "section": "Core Content", "html": "\n<h1>Quick Reference: Conditional Statements</h1>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>if condition1:\n    # runs if condition1 is True\nelif condition2:\n    # runs if condition1 False, condition2 True\nelse:\n    # runs if none of the above were True</pre>\n</div>\n<p>Maps directly to the diamond \u25c7 symbol from our flowcharts: exactly one branch runs.</p>\n"}, {"title": "Quick Reference: Loops", "section": "Core Content", "html": "\n<h1>Quick Reference: Loops</h1>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre># While loop \u2014 repeats based on a condition\ncount = 1\nwhile count &lt;= 5:\n    print(count)\n    count += 1\n\n# For loop \u2014 repeats over a known sequence\nfor i in range(1, 6):\n    print(i)</pre>\n</div>\n<p>break exits a loop entirely; continue skips to the next iteration. Always ensure a while loop's condition can become False.</p>\n"}, {"title": "Quick Reference: Functions & Algorithms", "section": "Core Content", "html": "\n<h1>Quick Reference: Functions &amp; Algorithms</h1>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>def calculate_area(length, width):\n    return length * width\n\narea = calculate_area(5, 3)\nprint(area)</pre>\n</div>\n<p>Functions take parameters, run a task, and can return a value. The problem-solving cycle: Understand &rarr; Plan &rarr; Flowchart &rarr; Algorithm &rarr; Code &rarr; Test &rarr; Debug.</p>\n"}, {"title": "Flowchart-to-Code Practice 1", "section": "Activities & Practice", "html": "\n<h1>Group Practice 1: Positive, Negative, or Zero</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Problem</span>\n  <p>Design a flowchart, then write Python code, that reads a number and prints whether it is positive, negative, or zero.</p>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Model Answer (reveal after group attempt)</div>\n  <pre>n = float(input(\"Enter a number: \"))\nif n &gt; 0:\n    print(\"Positive\")\nelif n &lt; 0:\n    print(\"Negative\")\nelse:\n    print(\"Zero\")</pre>\n</div>\n"}, {"title": "Flowchart-to-Code Practice 2", "section": "Activities & Practice", "html": "\n<h1>Group Practice 2: Sum of All Numbers in a List</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Problem</span>\n  <p>Given a list of numbers, write code to calculate and print their total sum using a loop (not the built-in sum() function).</p>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Model Answer (reveal after group attempt)</div>\n  <pre>numbers = [4, 8, 15, 16, 23, 42]\ntotal = 0\nfor value in numbers:\n    total = total + value\nprint(\"Total:\", total)</pre>\n</div>\n"}, {"title": "Flowchart-to-Code Practice 3", "section": "Activities & Practice", "html": "\n<h1>Group Practice 3: Largest of 3 Numbers (With Flowchart)</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Problem</span>\n  <p>Draw the flowchart, then write the code, to find the largest of three user-entered numbers. (This revisits Flowchart 4 from Session 1 and the full cycle example from Session 9.)</p>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Model Answer</div>\n  <pre>a = float(input(\"Enter a: \"))\nb = float(input(\"Enter b: \"))\nc = float(input(\"Enter c: \"))\nif a &gt; b and a &gt; c:\n    print(\"Largest:\", a)\nelif b &gt; c:\n    print(\"Largest:\", b)\nelse:\n    print(\"Largest:\", c)</pre>\n</div>\n"}, {"title": "Flowchart-to-Code Practice 4", "section": "Activities & Practice", "html": "\n<h1>Group Practice 4: Multiplication Table</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Problem</span>\n  <p>Write code that asks for a number and prints its multiplication table from 1 to 10, using a for loop.</p>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Model Answer</div>\n  <pre>n = int(input(\"Enter a number: \"))\nfor i in range(1, 11):\n    print(n, \"x\", i, \"=\", n * i)</pre>\n</div>\n"}, {"title": "Flowchart-to-Code Practice 5", "section": "Activities & Practice", "html": "\n<h1>Group Practice 5: Simple Calculator With Functions</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Problem</span>\n  <p>Write a function <code>calculate(a, b, operation)</code> that returns the result of add, subtract, multiply, or divide based on the operation string passed in.</p>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Model Answer</div>\n  <pre>def calculate(a, b, operation):\n    if operation == \"add\":\n        return a + b\n    elif operation == \"subtract\":\n        return a - b\n    elif operation == \"multiply\":\n        return a * b\n    elif operation == \"divide\":\n        if b == 0:\n            return \"Error: cannot divide by zero\"\n        return a / b\n\nprint(calculate(10, 5, \"multiply\"))</pre>\n</div>\n"}, {"title": "Common Mistakes & How to Fix Them", "section": "Core Content", "html": "\n<h1>Common Mistakes &amp; How to Fix Them</h1>\n<table class=\"data-table\">\n  <tr><th>Mistake</th><th>Fix</th></tr>\n  <tr><td>IndentationError</td><td>Ensure consistent spacing for every line inside a block</td></tr>\n  <tr><td>Missing colon</td><td>Every if/elif/else/for/while/def line must end with :</td></tr>\n  <tr><td>TypeError (mixing str and int)</td><td>Convert with int(), float(), or str() before combining</td></tr>\n  <tr><td>Infinite loops</td><td>Make sure the while condition can become False</td></tr>\n  <tr><td>Scope issues</td><td>Use parameters and return values instead of relying on globals</td></tr>\n</table>\n"}, {"title": "Q&A Session", "section": "Core Content", "html": "\n<h1>Open Q&amp;A Session</h1>\n<div class=\"tps-box\">\n  <span class=\"p-label\">Your Turn</span>\n  <p>What topic from the last 9 sessions would you like revisited before the assessment? Raise your hand or write your question down  no question is too basic.</p>\n</div>\n"}, {"title": "Exam Format & Tips", "section": "Core Content", "html": "\n<h1>Exam Format &amp; Tips</h1>\n<ul>\n  <li>The assessment will include a mix of: short concept questions, a flowchart-reading question, and a coding problem.</li>\n  <li>Read each question fully before starting to answer.</li>\n  <li>For coding questions, plan briefly with pseudocode or a quick flowchart sketch before writing Python.</li>\n  <li>Trace through your code by hand with a sample input before considering it finished.</li>\n</ul>\n<div class=\"tip-box\"><span class=\"t-label\">Quick Tip</span>If you get stuck on one question, move on and come back to it  don't let one problem use up all your time.</div>\n"}, {"title": "Final Assessment", "section": "Activities & Practice", "html": "\n<h1>Final Assessment (60&ndash;90 minutes)</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Instructions</span>\n  <p>You will now complete the final assessment individually. It covers concepts from all 9 teaching sessions: fundamentals, variables, operators, data structures, conditionals, loops, functions, and algorithm design.</p>\n</div>\n<div class=\"fact-box\"><span class=\"f-label\">Reminder</span>Use the Flowchart-First approach: for any coding question, sketch your logic before writing code. Good luck  you have prepared thoroughly for this!</div>\n"}, {"title": "Assessment Review & Feedback", "section": "Closing", "html": "\n<h1>Assessment Review &amp; Feedback</h1>\n<p>We will briefly go over the assessment's model answers as a class, focusing on the questions most students found challenging.</p>\n<div class=\"tps-box\"><span class=\"p-label\">Course Feedback</span><p>Please share one thing that worked well in this course, and one thing you'd change, using the feedback form provided.</p></div>\n"}, {"title": "Closing & Next Steps", "section": "Closing", "html": "\n<h1>Closing &amp; Next Steps</h1>\n<h3>Congratulations on completing Python Programming Concepts!</h3>\n<ul class=\"obj-list\">\n  <li>You can now design a flowchart, write an algorithm, and translate both into working Python code.</li>\n  <li>You understand variables, data types, operators, data structures, conditionals, loops, and functions.</li>\n  <li>You have built a complete, multi-feature mini-project from scratch.</li>\n</ul>\n<h3>Where to Go From Here</h3>\n<ul>\n  <li>Explore Python libraries relevant to your interests (e.g. data analysis, web development, automation).</li>\n  <li>Keep practicing the Flowchart-First approach on new problems you encounter.</li>\n  <li>Consider building a small personal project using everything you've learned.</li>\n</ul>\n"}];
-let current = 0;
-
-const viewport = document.getElementById('slideViewport');
-const listEl = document.getElementById('slideList');
-const countLabel = document.getElementById('countLabel');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-
-function buildList(){
-  listEl.innerHTML = SLIDES.map((s,i)=>`<li data-i="${i}">${s.title}</li>`).join('');
-  listEl.querySelectorAll('li').forEach(li=>{
-    li.addEventListener('click', ()=>{ current = parseInt(li.getAttribute('data-i')); render(); });
-  });
-}
-
-function render(){
-  const s = SLIDES[current];
-  viewport.innerHTML = `<div class="slide-tag">${s.section || ''}</div>` + s.html;
-  countLabel.textContent = `Slide ${current+1} of ${SLIDES.length}`;
-  prevBtn.disabled = current===0;
-  nextBtn.disabled = current===SLIDES.length-1;
-  [...listEl.children].forEach((li,i)=> li.classList.toggle('active', i===current));
-  const activeLi = listEl.children[current];
-  if(activeLi) activeLi.scrollIntoView({block:'nearest'});
-  viewport.scrollTop = 0;
-  viewport.focus({preventScroll:true});
-}
-
-prevBtn.addEventListener('click', ()=>{ if(current>0){current--;render();} });
-nextBtn.addEventListener('click', ()=>{ if(current<SLIDES.length-1){current++;render();} });
-document.addEventListener('keydown', (e)=>{
-  if(e.key==='ArrowRight'){ if(current<SLIDES.length-1){current++;render();} }
-  if(e.key==='ArrowLeft'){ if(current>0){current--;render();} }
-});
-const menuBtn = document.getElementById('menuBtn');
-const sidebar = document.getElementById('sidebar');
-if(window.innerWidth<=850){ menuBtn.style.display='inline-block'; }
-menuBtn.addEventListener('click', ()=> sidebar.classList.toggle('open'));
-
-buildList();
-render();
 </script>
+<script src="js/session.js"></script>
 </body>
 </html>

@@ -13,441 +13,74 @@
 
   gtag('config', 'G-9C2FG6R9BR');
 </script>
-<style>
-  :root{
-    --navy:#0d47a1;
-    --navy-dark:#0a3578;
-    --teal:#00838f;
-    --teal-light:#e0f4f6;
-    --amber:#ff6f00;
-    --amber-light:#fff3e0;
-    --bg:#f5f6f8;
-    --panel:#ffffff;
-    --text:#212121;
-    --text-soft:#525a63;
-    --code-bg:#263238;
-    --code-text:#e8eef1;
-    --border:#e1e4e8;
-    --danger:#c62828;
-    --danger-light:#fdecea;
-    --radius:10px;
-  }
-  *{box-sizing:border-box;}
-  html,body{height:100%;}
-  body{
-    margin:0;
-    font-family:"Segoe UI", Arial, Helvetica, sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    display:flex;
-    flex-direction:column;
-  }
-  .topbar{
-    background:linear-gradient(90deg,var(--navy) 0%, var(--navy-dark) 100%);
-    color:#fff;
-    padding:12px 20px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:8px;
-    box-shadow:0 2px 6px rgba(0,0,0,0.15);
-    z-index:20;
-  }
-  .topbar .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
-  .topbar .session-num{
-    background:var(--amber);
-    color:#1a1a1a;
-    font-weight:700;
-    padding:3px 10px;
-    border-radius:20px;
-    font-size:0.85rem;
-    letter-spacing:0.03em;
-  }
-  .topbar .session-title{font-size:1.05rem;font-weight:600;}
-  .topbar .course-name{font-size:0.75rem;opacity:0.75;}
-  .topbar a.home-link{color:#fff;text-decoration:none;font-size:0.85rem;opacity:0.85;border:1px solid rgba(255,255,255,0.4);padding:4px 10px;border-radius:20px;}
-  .topbar a.home-link:hover{opacity:1;background:rgba(255,255,255,0.12);}
-
-  .app{
-    display:flex;
-    flex:1;
-    min-height:0;
-  }
-  .sidebar{
-    width:270px;
-    min-width:270px;
-    background:var(--panel);
-    border-right:1px solid var(--border);
-    overflow-y:auto;
-    padding:14px 10px 40px;
-  }
-  .sidebar h3{
-    font-size:0.72rem;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    color:var(--text-soft);
-    margin:14px 8px 6px;
-  }
-  .sidebar ul.session-list{list-style:none;margin:0;padding:0;}
-  .sidebar ul.session-list li a{
-    display:block;
-    padding:7px 10px;
-    font-size:0.82rem;
-    color:var(--text);
-    text-decoration:none;
-    border-radius:6px;
-    margin-bottom:2px;
-  }
-  .sidebar ul.session-list li a:hover{background:var(--teal-light);}
-  .sidebar ul.session-list li a.active{background:var(--navy);color:#fff;font-weight:600;}
-  .sidebar ol.slide-list{list-style:none;margin:0;padding:0;counter-reset:s;}
-  .sidebar ol.slide-list li{
-    counter-increment:s;
-    font-size:0.78rem;
-    padding:6px 8px 6px 6px;
-    border-radius:6px;
-    cursor:pointer;
-    color:var(--text-soft);
-    display:flex;
-    gap:8px;
-  }
-  .sidebar ol.slide-list li::before{
-    content:counter(s);
-    min-width:20px;height:20px;
-    background:var(--border);
-    color:var(--text-soft);
-    border-radius:50%;
-    font-size:0.68rem;
-    display:flex;align-items:center;justify-content:center;
-    flex:none;
-  }
-  .sidebar ol.slide-list li:hover{background:var(--teal-light);color:var(--text);}
-  .sidebar ol.slide-list li.active{background:var(--teal);color:#fff;font-weight:600;}
-  .sidebar ol.slide-list li.active::before{background:var(--amber);color:#1a1a1a;}
-
-  main.content{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    min-width:0;
-    padding:22px clamp(12px,4vw,40px) 10px;
-  }
-  .slide-viewport{
-    flex:1;
-    background:var(--panel);
-    border-radius:var(--radius);
-    border:1px solid var(--border);
-    box-shadow:0 2px 10px rgba(20,30,60,0.06);
-    padding:clamp(20px,4vw,48px);
-    overflow-y:auto;
-    position:relative;
-  }
-  .slide-tag{
-    position:absolute;
-    top:16px;right:20px;
-    font-size:0.72rem;
-    color:var(--text-soft);
-    background:var(--bg);
-    border:1px solid var(--border);
-    padding:3px 10px;
-    border-radius:20px;
-  }
-  .slide-eyebrow{
-    color:var(--teal);
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    font-size:0.78rem;
-    font-weight:700;
-    margin:0 0 6px;
-  }
-  .slide-viewport h1{
-    color:var(--navy);
-    font-size:clamp(1.5rem,2.6vw,2.1rem);
-    margin:0 0 14px;
-    border-bottom:3px solid var(--amber);
-    padding-bottom:10px;
-  }
-  .slide-viewport h2{color:var(--navy);font-size:1.25rem;margin:22px 0 10px;}
-  .slide-viewport h3{color:var(--teal);font-size:1.05rem;margin:16px 0 8px;}
-  .slide-viewport p{line-height:1.6;color:var(--text);}
-  .slide-viewport ul,.slide-viewport ol{line-height:1.7;}
-  .title-slide{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    min-height:60vh;
-  }
-  .title-slide .badge{
-    background:var(--amber);
-    color:#1a1a1a;
-    font-weight:700;
-    padding:6px 18px;
-    border-radius:30px;
-    font-size:0.95rem;
-    margin-bottom:18px;
-  }
-  .title-slide h1{
-    border:none;
-    color:var(--navy);
-    font-size:clamp(1.8rem,4vw,2.8rem);
-  }
-  .title-slide .subtitle{color:var(--teal);font-size:1.2rem;font-weight:600;margin-top:6px;}
-  .title-slide .meta{color:var(--text-soft);margin-top:22px;font-size:0.95rem;}
-
-  .obj-list{list-style:none;padding:0;margin:16px 0;}
-  .obj-list li{
-    background:var(--teal-light);
-    border-left:4px solid var(--teal);
-    padding:10px 14px;
-    margin-bottom:8px;
-    border-radius:6px;
-    line-height:1.5;
-  }
-
-  .flowchart-box{
-    background:#fbfcff;
-    border:2px solid var(--navy);
-    border-radius:8px;
-    padding:16px;
-    margin:14px 0;
-  }
-  .flowchart-box .fc-title{font-weight:700;color:var(--navy);margin-bottom:8px;font-size:0.95rem;}
-  .flowchart-box pre{
-    margin:0;
-    font-family:"Consolas","Courier New",monospace;
-    font-size:0.86rem;
-    line-height:1.5;
-    white-space:pre;
-    overflow-x:auto;
-    color:#1a1a2e;
-  }
-
-  .code-block{
-    background:var(--code-bg);
-    color:var(--code-text);
-    border-radius:8px;
-    margin:14px 0;
-    overflow:hidden;
-  }
-  .code-block .code-label{
-    background:#1b262c;
-    color:var(--amber);
-    font-size:0.75rem;
-    font-weight:700;
-    padding:6px 14px;
-    letter-spacing:0.04em;
-    text-transform:uppercase;
-  }
-  .code-block pre{
-    margin:0;
-    padding:14px 16px;
-    font-family:"Consolas","Courier New",monospace;
-    font-size:0.88rem;
-    line-height:1.55;
-    overflow-x:auto;
-  }
-  .code-block.wrong .code-label{color:#ff8a80;background:#3a1c1c;}
-  .output-block{
-    background:#eef7ee;
-    border:1px dashed #4caf50;
-    border-radius:8px;
-    padding:10px 14px;
-    margin:10px 0;
-    font-family:"Consolas","Courier New",monospace;
-    font-size:0.86rem;
-  }
-  .output-block .out-label{color:#2e7d32;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:4px;font-family:"Segoe UI",Arial,sans-serif;}
-
-  .activity-box{
-    background:var(--amber-light);
-    border-left:5px solid var(--amber);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .activity-box .a-label{color:#c95a00;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .checkpoint-box{
-    background:var(--teal-light);
-    border:2px dashed var(--teal);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .checkpoint-box .c-label{color:var(--teal);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .mistake-box{
-    background:var(--danger-light);
-    border-left:5px solid var(--danger);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .mistake-box .m-label{color:var(--danger);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .tip-box{
-    background:#fff9e6;
-    border-left:5px solid #fbc02d;
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .tip-box .t-label{color:#8a6500;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .fact-box{
-    background:#eef2ff;
-    border-left:5px solid var(--navy);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .fact-box .f-label{color:var(--navy);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .tps-box{
-    background:#f3e8fd;
-    border-left:5px solid #8e24aa;
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .tps-box .p-label{color:#6a1b9a;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  table.data-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:0.9rem;}
-  table.data-table th{background:var(--navy);color:#fff;padding:8px 12px;text-align:left;}
-  table.data-table td{padding:8px 12px;border-bottom:1px solid var(--border);}
-  table.data-table tr:nth-child(even){background:#f7f9fb;}
-
-  .agenda-item{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);}
-  .agenda-item .time{min-width:80px;font-weight:700;color:var(--amber);}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-  @media(max-width:700px){.two-col{grid-template-columns:1fr;}}
-
-  .controls{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:18px;
-    padding:12px 0 4px;
-  }
-  .controls button{
-    background:var(--navy);
-    color:#fff;
-    border:none;
-    padding:10px 22px;
-    border-radius:24px;
-    font-size:0.9rem;
-    cursor:pointer;
-    font-weight:600;
-  }
-  .controls button:hover{background:var(--navy-dark);}
-  .controls button:disabled{background:#b0b8c1;cursor:not-allowed;}
-  .controls .count{font-size:0.85rem;color:var(--text-soft);min-width:110px;text-align:center;}
-
-  ::-webkit-scrollbar{width:10px;}
-  ::-webkit-scrollbar-thumb{background:#c3cad3;border-radius:6px;}
-
-  @media print{
-    .sidebar,.topbar,.controls{display:none !important;}
-    main.content{padding:0;}
-    .slide-viewport{box-shadow:none;border:none;overflow:visible;}
-  }
-  @media(max-width:850px){
-    .sidebar{position:fixed;left:-280px;top:56px;bottom:0;transition:left .2s;box-shadow:4px 0 10px rgba(0,0,0,0.15);}
-    .sidebar.open{left:0;}
-    .app{position:relative;}
-  }
-</style>
+<meta name="description" content="Session 9 of 10, Python Programming Concepts (Diploma Module): Algorithm Design &amp; Mini-Project.">
+<meta name="theme-color" content="#0a2f6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8f00'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial' font-size='28' font-weight='900' text-anchor='middle' fill='%231a1a1a'%3EPy%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/session.css">
 </head>
-<body>
-<div class="topbar">
+<body data-session="9" data-total="10" data-phase="apply">
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Open course menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="logo" href="index.html" aria-label="Course home">Py</a>
   <div class="brand">
-    <button id="menuBtn" aria-label="Toggle menu" style="display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;">☰</button>
-    <span class="session-num">Session 9 / 10</span>
-    <span class="session-title">Algorithm Design & Mini-Project</span>
-    <span class="course-name">Python Programming Concepts &middot; Diploma Module</span>
-  </div>
-  <a class="home-link" href="index.html">🏠 Course Home</a>
-</div>
-<div class="app">
-  <nav class="sidebar" id="sidebar">
-    <h3>Course Sessions</h3>
-    <ul class="session-list">
-      <li><a href="index.html">🏠 Home</a></li>
-      <li><a href="session1.html">1. Introduction to Programming & Computer Fundamentals</a></li>
-      <li><a href="session2.html">2. Python Setup, First Program & Flowchart Review</a></li>
-      <li><a href="session3.html">3. Variables, Data Types & Input/Output</a></li>
-      <li><a href="session4.html">4. Operators & Expressions</a></li>
-      <li><a href="session5.html">5. Data Structures: Lists, Tuples & Sets</a></li>
-      <li><a href="session6.html">6. Conditional Statements (If, Elif, Else)</a></li>
-      <li><a href="session7.html">7. Loops: While & For</a></li>
-      <li><a href="session8.html">8. Functions & Modular Programming</a></li>
-      <li><a href="session9.html" class="active">9. Algorithm Design & Mini-Project</a></li>
-      <li><a href="session10.html">10. Revision & Final Assessment</a></li>
-    </ul>
-    <h3>Assessment</h3>
-    <ul class="session-list">
-      <li><a href="quiz.html?s=9">📝 Session 9 Quiz (1 hour)</a></li>
-      <li><a href="quizzes.html">All Session Quizzes</a></li>
-    </ul>
-    <h3>Slides in this Session</h3>
-    <ol class="slide-list" id="slideList" aria-label="Slide list"></ol>
-  </nav>
-  <main class="content">
-    <div class="slide-viewport" id="slideViewport" role="region" aria-label="Slide content" tabindex="0"></div>
-    <div class="controls">
-      <button id="prevBtn">&#8592; Previous</button>
-      <span class="count" id="countLabel"></span>
-      <button id="nextBtn">Next &#8594;</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Python Programming Concepts</a><span class="sep">/</span><span>Applying It</span></nav>
+    <div class="title-row">
+      <span class="session-num"><span class="dot"></span>Session 9 / 10</span>
+      <div class="session-title">Algorithm Design &amp; Mini-Project</div>
     </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost" id="presentBtn" type="button" aria-pressed="false" title="Presentation mode (F)"><span>⛶</span><span class="lbl-long">Present</span></button>
+    <a class="btn ghost" href="index.html"><span>⌂</span><span class="lbl-long">Course Home</span></a>
+    <a class="btn primary" href="quiz.html?s=9"><span>📝</span><span><span class="lbl-long">Session </span>Quiz</span></a>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<div class="app">
+  <nav class="sidebar" id="sidebar" aria-label="Course navigation">
+    <div class="side-label">In this session <small>21 slides</small></div>
+    <div id="slideList" aria-label="Slide list"></div>
+
+    <div class="side-label">Course sessions</div>
+    <ul class="session-list">
+      <li><a href="session1.html" data-s="1" data-phase="found" title="Introduction to Programming &amp; Computer Fundamentals"><span class="num">01</span><span class="txt">Introduction to Programming &amp; Computer Fundamentals</span></a></li>
+      <li><a href="session2.html" data-s="2" data-phase="found" title="Python Setup, First Program &amp; Flowchart Review"><span class="num">02</span><span class="txt">Python Setup, First Program &amp; Flowchart Review</span></a></li>
+      <li><a href="session3.html" data-s="3" data-phase="core" title="Variables, Data Types &amp; Input/Output"><span class="num">03</span><span class="txt">Variables, Data Types &amp; Input/Output</span></a></li>
+      <li><a href="session4.html" data-s="4" data-phase="core" title="Operators &amp; Expressions"><span class="num">04</span><span class="txt">Operators &amp; Expressions</span></a></li>
+      <li><a href="session5.html" data-s="5" data-phase="core" title="Data Structures: Lists, Tuples &amp; Sets"><span class="num">05</span><span class="txt">Data Structures: Lists, Tuples &amp; Sets</span></a></li>
+      <li><a href="session6.html" data-s="6" data-phase="core" title="Conditional Statements (If, Elif, Else)"><span class="num">06</span><span class="txt">Conditional Statements (If, Elif, Else)</span></a></li>
+      <li><a href="session7.html" data-s="7" data-phase="core" title="Loops: While &amp; For"><span class="num">07</span><span class="txt">Loops: While &amp; For</span></a></li>
+      <li><a href="session8.html" data-s="8" data-phase="apply" title="Functions &amp; Modular Programming"><span class="num">08</span><span class="txt">Functions &amp; Modular Programming</span></a></li>
+      <li><a href="session9.html" data-s="9" data-phase="apply" class="active" aria-current="page" title="Algorithm Design &amp; Mini-Project"><span class="num">09</span><span class="txt">Algorithm Design &amp; Mini-Project</span></a></li>
+      <li><a href="session10.html" data-s="10" data-phase="rev" title="Revision &amp; Final Assessment"><span class="num">10</span><span class="txt">Revision &amp; Final Assessment</span></a></li>
+    </ul>
+
+    <div class="side-label">Assessment</div>
+    <ul class="session-list compact">
+      <li><a href="quiz.html?s=9"><span class="num">✎</span><span class="txt">Session 9 Quiz (1 hour)</span></a></li>
+      <li><a href="quizzes.html"><span class="num">☰</span><span class="txt">All Session Quizzes</span></a></li>
+    </ul>
+  </nav>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="content">
+    <div class="slide-viewport" id="slideViewport" role="region" aria-label="Slide content" aria-live="polite" tabindex="0"></div>
+    <div class="controls">
+      <button class="nav-btn" id="prevBtn" type="button">← <span class="lbl">Previous</span></button>
+      <div class="center">
+        <span class="count" id="countLabel"></span>
+        <span class="hint"><kbd>←</kbd><kbd>→</kbd> navigate · <kbd>F</kbd> present</span>
+      </div>
+      <button class="nav-btn" id="nextBtn" type="button"><span class="lbl">Next</span> →</button>
+    </div>
+    <footer class="site-foot">Python Programming Concepts · Diploma Module · © 2026 Hashini Nishadi Jayasinghe</footer>
   </main>
 </div>
 
 <script>
 const SLIDES = [{"title": "Title", "section": "Opening", "html": "\n<div class=\"title-slide\">\n  <div class=\"badge\">SESSION 9 OF 10</div>\n  <h1>Algorithm Design &amp; Mini-Project</h1>\n  <div class=\"subtitle\">Python Programming Concepts &middot; Diploma Module</div>\n  <div class=\"meta\">Duration: 3 hours &nbsp;|&nbsp; Approach: Flowchart-First, Problem-Solving</div>\n</div>\n"}, {"title": "Learning Objectives", "section": "Opening", "html": "\n<p class=\"slide-eyebrow\">By the end of this session, you will be able to</p>\n<h1>Learning Objectives</h1>\n<ul class=\"obj-list\">\n  <li>Define what an algorithm is and describe its key characteristics.</li>\n  <li>Distinguish between an algorithm, a flowchart, pseudocode, and code.</li>\n  <li>Apply the complete problem-solving cycle to a new problem from scratch.</li>\n  <li>Design and begin building a menu-driven mini-project that combines functions, conditionals, and loops.</li>\n  <li>Plan and structure a multi-feature program before writing all of the code.</li>\n</ul>\n"}, {"title": "Session Agenda", "section": "Opening", "html": "\n<h1>Today's Agenda (3 Hours)</h1>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Opening &amp; Algorithm Concept</span></div>\n<div class=\"agenda-item\"><span class=\"time\">20 min</span><span>The Problem-Solving Cycle</span></div>\n<div class=\"agenda-item\"><span class=\"time\">25 min</span><span>Example 1: Largest of 3 (Full Cycle)</span></div>\n<div class=\"agenda-item\"><span class=\"time\">25 min</span><span>Example 2: Sum of Even Numbers (Full Cycle)</span></div>\n<div class=\"agenda-item\"><span class=\"time\">20 min</span><span>Example 3: Factorial (Full Cycle)</span></div>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Mini-Project Introduction</span></div>\n<div class=\"agenda-item\"><span class=\"time\">45 min</span><span>Mini-Project Work Session</span></div>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Review &amp; Planning for Next Session</span></div>\n<div class=\"agenda-item\"><span class=\"time\">10 min</span><span>Summary &amp; Homework</span></div>\n"}, {"title": "What is an Algorithm?", "section": "Core Content", "html": "\n<h1>What is an Algorithm?</h1>\n<p>An <strong>algorithm</strong> is a clear, step-by-step, ordered procedure for solving a problem or completing a task.</p>\n<div class=\"fact-box\"><span class=\"f-label\">Key Idea</span>You've been writing algorithms since Session 1  every flowchart's underlying logic <em>is</em> an algorithm. Today we name this idea explicitly and practice writing it as structured plain-language steps (pseudocode).</div>\n"}, {"title": "Algorithm Characteristics", "section": "Core Content", "html": "\n<h1>Algorithm Characteristics</h1>\n<table class=\"data-table\">\n  <tr><th>Characteristic</th><th>Meaning</th></tr>\n  <tr><td>Clear</td><td>Each step is unambiguous  no room for confusing interpretation.</td></tr>\n  <tr><td>Definite</td><td>The steps happen in a specific, well-defined order.</td></tr>\n  <tr><td>Finite</td><td>The algorithm must eventually stop  not run forever.</td></tr>\n  <tr><td>Effective</td><td>Each step must be something that can actually be carried out.</td></tr>\n  <tr><td>Has Output</td><td>It must produce at least one result.</td></tr>\n</table>\n"}, {"title": "Algorithm vs Flowchart vs Pseudocode vs Code", "section": "Core Content", "html": "\n<h1>Algorithm vs Flowchart vs Pseudocode vs Code</h1>\n<table class=\"data-table\">\n  <tr><th>Representation</th><th>Form</th><th>Purpose</th></tr>\n  <tr><td>Algorithm</td><td>Concept / plan</td><td>The general idea of the ordered logical steps</td></tr>\n  <tr><td>Flowchart</td><td>Diagram (shapes &amp; arrows)</td><td>Visualise the logic and structure</td></tr>\n  <tr><td>Pseudocode</td><td>Plain-language steps</td><td>Bridge between the flowchart and real code</td></tr>\n  <tr><td>Code</td><td>Python syntax</td><td>What the computer actually executes</td></tr>\n</table>\n<div class=\"fact-box\"><span class=\"f-label\">Key Idea</span>All four describe the <strong>same</strong> underlying solution  just at different levels of detail and formality.</div>\n"}, {"title": "The Complete Problem-Solving Cycle", "section": "Core Content", "html": "\n<h1>The Complete Problem-Solving Cycle</h1>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">Our Method, Stated in Full</div>\n  <pre>\n 1. Understand the Problem\n         \u2502\n 2. Plan the Solution\n         \u2502\n 3. Draw the Flowchart\n         \u2502\n 4. Write the Algorithm / Pseudocode\n         \u2502\n 5. Write the Code\n         \u2502\n 6. Test the Program\n         \u2502\n 7. Debug (fix any issues found)\n  </pre>\n</div>\n<p>This is the exact cycle we have been practicing all module, just now made fully explicit as a repeatable process for any new problem you meet.</p>\n"}, {"title": "Algorithm Design Strategies", "section": "Core Content", "html": "\n<h1>Algorithm Design Strategies</h1>\n<ul>\n  <li><strong>Break the problem down:</strong> split a large task into smaller sub-tasks (this is exactly what functions from Session 8 let us do).</li>\n  <li><strong>Work through an example by hand first:</strong> before coding, solve one specific case on paper to confirm your logic.</li>\n  <li><strong>Identify inputs, outputs, and processing steps</strong> before writing a single line of code.</li>\n  <li><strong>Reuse known patterns:</strong> loops for repetition, conditionals for decisions, functions for reusable steps.</li>\n</ul>\n"}, {"title": "Problem 1: Largest of 3 Numbers (Full Cycle)", "section": "Core Content", "html": "\n<h1>Full Cycle Example 1: Largest of 3 Numbers</h1>\n<p><strong>1. Understand:</strong> given three numbers, find which is largest.</p>\n<p><strong>2. Algorithm (Pseudocode):</strong></p>\n<div class=\"flowchart-box\">\n  <pre>\n START\n READ a, b, c\n IF a &gt; b AND a &gt; c THEN largest = a\n ELSE IF b &gt; c THEN largest = b\n ELSE largest = c\n PRINT largest\n END\n  </pre>\n</div>\n<p><strong>3. Code:</strong></p>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>a = float(input(\"Enter a: \"))\nb = float(input(\"Enter b: \"))\nc = float(input(\"Enter c: \"))\n\nif a &gt; b and a &gt; c:\n    largest = a\nelif b &gt; c:\n    largest = b\nelse:\n    largest = c\n\nprint(\"Largest:\", largest)</pre>\n</div>\n"}, {"title": "Problem 2: Sum of Even Numbers (Full Cycle)", "section": "Core Content", "html": "\n<h1>Full Cycle Example 2: Sum of Even Numbers 1 to N</h1>\n<p><strong>1. Understand:</strong> given N, add up every even number from 1 to N.</p>\n<p><strong>2. Algorithm (Pseudocode):</strong></p>\n<div class=\"flowchart-box\">\n  <pre>\n START\n READ n\n SET total = 0\n FOR i FROM 1 TO n\n     IF i % 2 == 0 THEN total = total + i\n PRINT total\n END\n  </pre>\n</div>\n<p><strong>3. Code:</strong></p>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>n = int(input(\"Enter n: \"))\ntotal = 0\n\nfor i in range(1, n + 1):\n    if i % 2 == 0:\n        total = total + i\n\nprint(\"Sum of even numbers:\", total)</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Sample Run</span>Enter n: 10<br>Sum of even numbers: 30</div>\n"}, {"title": "Problem 3: Factorial Calculation (Full Cycle)", "section": "Core Content", "html": "\n<h1>Full Cycle Example 3: Factorial of N</h1>\n<p><strong>1. Understand:</strong> N! = N &times; (N-1) &times; &hellip; &times; 1, with 0! defined as 1.</p>\n<p><strong>2. Algorithm (Pseudocode):</strong></p>\n<div class=\"flowchart-box\">\n  <pre>\n START\n READ n\n SET result = 1\n FOR i FROM 1 TO n\n     result = result * i\n PRINT result\n END\n  </pre>\n</div>\n<p><strong>3. Code (as a reusable function):</strong></p>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>def factorial(n):\n    result = 1\n    for i in range(1, n + 1):\n        result = result * i\n    return result\n\nprint(factorial(5))   # 120</pre>\n</div>\n"}, {"title": "Mini-Project Introduction", "section": "Core Content", "html": "\n<h1>Mini-Project: Menu-Driven Calculator</h1>\n<p>You will now build a complete, multi-feature program that brings together everything from Sessions 1&ndash;8: variables, operators, conditionals, loops, and functions.</p>\n<div class=\"fact-box\"><span class=\"f-label\">Project Requirements</span>\n  <ul>\n    <li>Display a menu with options: Add, Subtract, Multiply, Divide, Exit.</li>\n    <li>Use a loop so the menu keeps appearing until the user chooses Exit.</li>\n    <li>Use a separate function for each arithmetic operation.</li>\n    <li>Handle invalid menu choices gracefully.</li>\n  </ul>\n</div>\n"}, {"title": "Mini-Project: Flowchart First", "section": "Core Content", "html": "\n<h1>Mini-Project Flowchart</h1>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">Flowchart: Menu-Driven Calculator</div>\n  <pre>\n        ( Start )\n            \u2502\n  \u250c\u2500\u2500\u25b6 \u25b1 Display menu, read choice\n  \u2502           \u2502\n  \u2502    \u25c7 choice == Exit?\n  \u2502      \u2502Yes        \u2502No\n  \u2502      \u25bc             \u25bc\n  \u2502  ( End )   \u25b1 Read two numbers\n  \u2502                    \u2502\n  \u2502            \u25c7 choice == Add/Sub/Mul/Div?\n  \u2502                    \u2502\n  \u2502            \u25ad call matching function\n  \u2502                    \u2502\n  \u2502            \u25b1 Print result\n  \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n  </pre>\n</div>\n"}, {"title": "Mini-Project: Building the Functions", "section": "Activities & Practice", "html": "\n<h1>Mini-Project Work Session: Step 1  Functions</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Instructions</span>\n  <p>Start by writing four functions, one per operation:</p>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>def add(a, b):\n    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n    return a * b\n\ndef divide(a, b):\n    if b == 0:\n        return \"Error: cannot divide by zero\"\n    return a / b</pre>\n</div>\n<div class=\"tip-box\"><span class=\"t-label\">Quick Tip</span>Test each function individually with a simple print(add(2,3)) style call before moving on  confirm each piece works before assembling the whole project.</div>\n"}, {"title": "Mini-Project: Building the Menu Loop", "section": "Activities & Practice", "html": "\n<h1>Mini-Project Work Session: Step 2  The Menu Loop</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Instructions</span>\n  <p>Now wrap your functions in a menu loop using while, if/elif/else, and input().</p>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code (Skeleton to Complete)</div>\n  <pre>while True:\n    print(\"1. Add  2. Subtract  3. Multiply  4. Divide  5. Exit\")\n    choice = input(\"Choose an option: \")\n\n    if choice == \"5\":\n        print(\"Goodbye!\")\n        break\n    elif choice in (\"1\", \"2\", \"3\", \"4\"):\n        x = float(input(\"Enter first number: \"))\n        y = float(input(\"Enter second number: \"))\n        # TODO: call the matching function and print the result\n    else:\n        print(\"Invalid choice, please try again.\")</pre>\n</div>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Your Task</span>\n  <p>Complete the TODO section so each numbered choice calls the correct function and prints its result.</p>\n</div>\n"}, {"title": "Project Planning Tips", "section": "Activities & Practice", "html": "\n<h1>Project Planning Tips</h1>\n<ul>\n  <li>Build and test one small piece at a time  don't try to write the entire program in one go.</li>\n  <li>Use meaningful variable and function names so your code reads clearly.</li>\n  <li>Add comments explaining any tricky logic, especially around invalid input handling.</li>\n  <li>Run your program after every small change to catch errors early.</li>\n</ul>\n"}, {"title": "Working in Pairs", "section": "Activities & Practice", "html": "\n<h1>Working in Pairs</h1>\n<div class=\"tps-box\">\n  <span class=\"p-label\">Pair Programming</span>\n  <p>One person types while the other reviews each line out loud before it's run (\"driver and navigator\"). Swap roles halfway through the work session.</p>\n</div>\n<p>Pair programming helps catch small mistakes (missing colons, wrong indentation) immediately, and builds the habit of explaining your logic clearly  a skill you'll need throughout your career.</p>\n"}, {"title": "Submission Requirements", "section": "Activities & Practice", "html": "\n<h1>Submission Requirements</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">What to Submit</span>\n  <ul>\n    <li>Your completed .py file for the Menu-Driven Calculator.</li>\n    <li>A short screenshot or transcript showing all 4 operations tested successfully.</li>\n    <li>One test showing your division-by-zero handling works correctly.</li>\n  </ul>\n</div>\n<div class=\"fact-box\"><span class=\"f-label\">Deadline</span>Bring your completed project to Session 10 for a brief peer review before the final revision session begins.</div>\n"}, {"title": "Summary", "section": "Closing", "html": "\n<h1>Summary: Key Takeaways</h1>\n<ul class=\"obj-list\">\n  <li>An algorithm is a clear, definite, finite, effective set of steps that produces output.</li>\n  <li>Algorithm, flowchart, pseudocode, and code represent the same solution at different levels of formality.</li>\n  <li>The full problem-solving cycle: Understand &rarr; Plan &rarr; Flowchart &rarr; Algorithm &rarr; Code &rarr; Test &rarr; Debug.</li>\n  <li>Breaking a big project into small, testable functions makes even a multi-feature program manageable.</li>\n</ul>\n"}, {"title": "Homework", "section": "Closing", "html": "\n<h1>Homework: Finish the Mini-Project</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Task</span>\n  <p>Complete your Menu-Driven Calculator, fully tested with all four operations and the exit option. Bring your finished, working file to Session 10.</p>\n</div>\n<div class=\"tip-box\"><span class=\"t-label\">Extension Challenge</span>Add a 6th menu option for calculating a number's factorial, reusing your factorial() function from Session 8's homework.</div>\n"}, {"title": "Additional Resources", "section": "Closing", "html": "\n<h1>Additional Resources</h1>\n<ul>\n  <li>Review Sessions 6 (conditionals), 7 (loops), and 8 (functions) if any part of the mini-project feels unfamiliar.</li>\n  <li>Practice: try designing the full cycle (problem &rarr; flowchart &rarr; pseudocode &rarr; code) for a problem of your own choosing.</li>\n</ul>\n<div class=\"fact-box\"><span class=\"f-label\">Coming Up in Session 10</span>A full course revision, flowchart-to-code practice problems, common mistakes review, and the final assessment.</div>\n"}];
-let current = 0;
-
-const viewport = document.getElementById('slideViewport');
-const listEl = document.getElementById('slideList');
-const countLabel = document.getElementById('countLabel');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-
-function buildList(){
-  listEl.innerHTML = SLIDES.map((s,i)=>`<li data-i="${i}">${s.title}</li>`).join('');
-  listEl.querySelectorAll('li').forEach(li=>{
-    li.addEventListener('click', ()=>{ current = parseInt(li.getAttribute('data-i')); render(); });
-  });
-}
-
-function render(){
-  const s = SLIDES[current];
-  viewport.innerHTML = `<div class="slide-tag">${s.section || ''}</div>` + s.html;
-  countLabel.textContent = `Slide ${current+1} of ${SLIDES.length}`;
-  prevBtn.disabled = current===0;
-  nextBtn.disabled = current===SLIDES.length-1;
-  [...listEl.children].forEach((li,i)=> li.classList.toggle('active', i===current));
-  const activeLi = listEl.children[current];
-  if(activeLi) activeLi.scrollIntoView({block:'nearest'});
-  viewport.scrollTop = 0;
-  viewport.focus({preventScroll:true});
-}
-
-prevBtn.addEventListener('click', ()=>{ if(current>0){current--;render();} });
-nextBtn.addEventListener('click', ()=>{ if(current<SLIDES.length-1){current++;render();} });
-document.addEventListener('keydown', (e)=>{
-  if(e.key==='ArrowRight'){ if(current<SLIDES.length-1){current++;render();} }
-  if(e.key==='ArrowLeft'){ if(current>0){current--;render();} }
-});
-const menuBtn = document.getElementById('menuBtn');
-const sidebar = document.getElementById('sidebar');
-if(window.innerWidth<=850){ menuBtn.style.display='inline-block'; }
-menuBtn.addEventListener('click', ()=> sidebar.classList.toggle('open'));
-
-buildList();
-render();
 </script>
+<script src="js/session.js"></script>
 </body>
 </html>

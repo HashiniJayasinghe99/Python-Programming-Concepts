@@ -13,441 +13,74 @@
 
   gtag('config', 'G-9C2FG6R9BR');
 </script>
-<style>
-  :root{
-    --navy:#0d47a1;
-    --navy-dark:#0a3578;
-    --teal:#00838f;
-    --teal-light:#e0f4f6;
-    --amber:#ff6f00;
-    --amber-light:#fff3e0;
-    --bg:#f5f6f8;
-    --panel:#ffffff;
-    --text:#212121;
-    --text-soft:#525a63;
-    --code-bg:#263238;
-    --code-text:#e8eef1;
-    --border:#e1e4e8;
-    --danger:#c62828;
-    --danger-light:#fdecea;
-    --radius:10px;
-  }
-  *{box-sizing:border-box;}
-  html,body{height:100%;}
-  body{
-    margin:0;
-    font-family:"Segoe UI", Arial, Helvetica, sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    display:flex;
-    flex-direction:column;
-  }
-  .topbar{
-    background:linear-gradient(90deg,var(--navy) 0%, var(--navy-dark) 100%);
-    color:#fff;
-    padding:12px 20px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:8px;
-    box-shadow:0 2px 6px rgba(0,0,0,0.15);
-    z-index:20;
-  }
-  .topbar .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
-  .topbar .session-num{
-    background:var(--amber);
-    color:#1a1a1a;
-    font-weight:700;
-    padding:3px 10px;
-    border-radius:20px;
-    font-size:0.85rem;
-    letter-spacing:0.03em;
-  }
-  .topbar .session-title{font-size:1.05rem;font-weight:600;}
-  .topbar .course-name{font-size:0.75rem;opacity:0.75;}
-  .topbar a.home-link{color:#fff;text-decoration:none;font-size:0.85rem;opacity:0.85;border:1px solid rgba(255,255,255,0.4);padding:4px 10px;border-radius:20px;}
-  .topbar a.home-link:hover{opacity:1;background:rgba(255,255,255,0.12);}
-
-  .app{
-    display:flex;
-    flex:1;
-    min-height:0;
-  }
-  .sidebar{
-    width:270px;
-    min-width:270px;
-    background:var(--panel);
-    border-right:1px solid var(--border);
-    overflow-y:auto;
-    padding:14px 10px 40px;
-  }
-  .sidebar h3{
-    font-size:0.72rem;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    color:var(--text-soft);
-    margin:14px 8px 6px;
-  }
-  .sidebar ul.session-list{list-style:none;margin:0;padding:0;}
-  .sidebar ul.session-list li a{
-    display:block;
-    padding:7px 10px;
-    font-size:0.82rem;
-    color:var(--text);
-    text-decoration:none;
-    border-radius:6px;
-    margin-bottom:2px;
-  }
-  .sidebar ul.session-list li a:hover{background:var(--teal-light);}
-  .sidebar ul.session-list li a.active{background:var(--navy);color:#fff;font-weight:600;}
-  .sidebar ol.slide-list{list-style:none;margin:0;padding:0;counter-reset:s;}
-  .sidebar ol.slide-list li{
-    counter-increment:s;
-    font-size:0.78rem;
-    padding:6px 8px 6px 6px;
-    border-radius:6px;
-    cursor:pointer;
-    color:var(--text-soft);
-    display:flex;
-    gap:8px;
-  }
-  .sidebar ol.slide-list li::before{
-    content:counter(s);
-    min-width:20px;height:20px;
-    background:var(--border);
-    color:var(--text-soft);
-    border-radius:50%;
-    font-size:0.68rem;
-    display:flex;align-items:center;justify-content:center;
-    flex:none;
-  }
-  .sidebar ol.slide-list li:hover{background:var(--teal-light);color:var(--text);}
-  .sidebar ol.slide-list li.active{background:var(--teal);color:#fff;font-weight:600;}
-  .sidebar ol.slide-list li.active::before{background:var(--amber);color:#1a1a1a;}
-
-  main.content{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    min-width:0;
-    padding:22px clamp(12px,4vw,40px) 10px;
-  }
-  .slide-viewport{
-    flex:1;
-    background:var(--panel);
-    border-radius:var(--radius);
-    border:1px solid var(--border);
-    box-shadow:0 2px 10px rgba(20,30,60,0.06);
-    padding:clamp(20px,4vw,48px);
-    overflow-y:auto;
-    position:relative;
-  }
-  .slide-tag{
-    position:absolute;
-    top:16px;right:20px;
-    font-size:0.72rem;
-    color:var(--text-soft);
-    background:var(--bg);
-    border:1px solid var(--border);
-    padding:3px 10px;
-    border-radius:20px;
-  }
-  .slide-eyebrow{
-    color:var(--teal);
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    font-size:0.78rem;
-    font-weight:700;
-    margin:0 0 6px;
-  }
-  .slide-viewport h1{
-    color:var(--navy);
-    font-size:clamp(1.5rem,2.6vw,2.1rem);
-    margin:0 0 14px;
-    border-bottom:3px solid var(--amber);
-    padding-bottom:10px;
-  }
-  .slide-viewport h2{color:var(--navy);font-size:1.25rem;margin:22px 0 10px;}
-  .slide-viewport h3{color:var(--teal);font-size:1.05rem;margin:16px 0 8px;}
-  .slide-viewport p{line-height:1.6;color:var(--text);}
-  .slide-viewport ul,.slide-viewport ol{line-height:1.7;}
-  .title-slide{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    min-height:60vh;
-  }
-  .title-slide .badge{
-    background:var(--amber);
-    color:#1a1a1a;
-    font-weight:700;
-    padding:6px 18px;
-    border-radius:30px;
-    font-size:0.95rem;
-    margin-bottom:18px;
-  }
-  .title-slide h1{
-    border:none;
-    color:var(--navy);
-    font-size:clamp(1.8rem,4vw,2.8rem);
-  }
-  .title-slide .subtitle{color:var(--teal);font-size:1.2rem;font-weight:600;margin-top:6px;}
-  .title-slide .meta{color:var(--text-soft);margin-top:22px;font-size:0.95rem;}
-
-  .obj-list{list-style:none;padding:0;margin:16px 0;}
-  .obj-list li{
-    background:var(--teal-light);
-    border-left:4px solid var(--teal);
-    padding:10px 14px;
-    margin-bottom:8px;
-    border-radius:6px;
-    line-height:1.5;
-  }
-
-  .flowchart-box{
-    background:#fbfcff;
-    border:2px solid var(--navy);
-    border-radius:8px;
-    padding:16px;
-    margin:14px 0;
-  }
-  .flowchart-box .fc-title{font-weight:700;color:var(--navy);margin-bottom:8px;font-size:0.95rem;}
-  .flowchart-box pre{
-    margin:0;
-    font-family:"Consolas","Courier New",monospace;
-    font-size:0.86rem;
-    line-height:1.5;
-    white-space:pre;
-    overflow-x:auto;
-    color:#1a1a2e;
-  }
-
-  .code-block{
-    background:var(--code-bg);
-    color:var(--code-text);
-    border-radius:8px;
-    margin:14px 0;
-    overflow:hidden;
-  }
-  .code-block .code-label{
-    background:#1b262c;
-    color:var(--amber);
-    font-size:0.75rem;
-    font-weight:700;
-    padding:6px 14px;
-    letter-spacing:0.04em;
-    text-transform:uppercase;
-  }
-  .code-block pre{
-    margin:0;
-    padding:14px 16px;
-    font-family:"Consolas","Courier New",monospace;
-    font-size:0.88rem;
-    line-height:1.55;
-    overflow-x:auto;
-  }
-  .code-block.wrong .code-label{color:#ff8a80;background:#3a1c1c;}
-  .output-block{
-    background:#eef7ee;
-    border:1px dashed #4caf50;
-    border-radius:8px;
-    padding:10px 14px;
-    margin:10px 0;
-    font-family:"Consolas","Courier New",monospace;
-    font-size:0.86rem;
-  }
-  .output-block .out-label{color:#2e7d32;font-weight:700;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:4px;font-family:"Segoe UI",Arial,sans-serif;}
-
-  .activity-box{
-    background:var(--amber-light);
-    border-left:5px solid var(--amber);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .activity-box .a-label{color:#c95a00;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .checkpoint-box{
-    background:var(--teal-light);
-    border:2px dashed var(--teal);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .checkpoint-box .c-label{color:var(--teal);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .mistake-box{
-    background:var(--danger-light);
-    border-left:5px solid var(--danger);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .mistake-box .m-label{color:var(--danger);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .tip-box{
-    background:#fff9e6;
-    border-left:5px solid #fbc02d;
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .tip-box .t-label{color:#8a6500;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .fact-box{
-    background:#eef2ff;
-    border-left:5px solid var(--navy);
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .fact-box .f-label{color:var(--navy);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  .tps-box{
-    background:#f3e8fd;
-    border-left:5px solid #8e24aa;
-    border-radius:8px;
-    padding:14px 18px;
-    margin:16px 0;
-  }
-  .tps-box .p-label{color:#6a1b9a;font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;display:block;}
-
-  table.data-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:0.9rem;}
-  table.data-table th{background:var(--navy);color:#fff;padding:8px 12px;text-align:left;}
-  table.data-table td{padding:8px 12px;border-bottom:1px solid var(--border);}
-  table.data-table tr:nth-child(even){background:#f7f9fb;}
-
-  .agenda-item{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);}
-  .agenda-item .time{min-width:80px;font-weight:700;color:var(--amber);}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-  @media(max-width:700px){.two-col{grid-template-columns:1fr;}}
-
-  .controls{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:18px;
-    padding:12px 0 4px;
-  }
-  .controls button{
-    background:var(--navy);
-    color:#fff;
-    border:none;
-    padding:10px 22px;
-    border-radius:24px;
-    font-size:0.9rem;
-    cursor:pointer;
-    font-weight:600;
-  }
-  .controls button:hover{background:var(--navy-dark);}
-  .controls button:disabled{background:#b0b8c1;cursor:not-allowed;}
-  .controls .count{font-size:0.85rem;color:var(--text-soft);min-width:110px;text-align:center;}
-
-  ::-webkit-scrollbar{width:10px;}
-  ::-webkit-scrollbar-thumb{background:#c3cad3;border-radius:6px;}
-
-  @media print{
-    .sidebar,.topbar,.controls{display:none !important;}
-    main.content{padding:0;}
-    .slide-viewport{box-shadow:none;border:none;overflow:visible;}
-  }
-  @media(max-width:850px){
-    .sidebar{position:fixed;left:-280px;top:56px;bottom:0;transition:left .2s;box-shadow:4px 0 10px rgba(0,0,0,0.15);}
-    .sidebar.open{left:0;}
-    .app{position:relative;}
-  }
-</style>
+<meta name="description" content="Session 2 of 10, Python Programming Concepts (Diploma Module): Python Setup, First Program &amp; Flowchart Review.">
+<meta name="theme-color" content="#0a2f6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8f00'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial' font-size='28' font-weight='900' text-anchor='middle' fill='%231a1a1a'%3EPy%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/session.css">
 </head>
-<body>
-<div class="topbar">
+<body data-session="2" data-total="10" data-phase="found">
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Open course menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+  <a class="logo" href="index.html" aria-label="Course home">Py</a>
   <div class="brand">
-    <button id="menuBtn" aria-label="Toggle menu" style="display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;">☰</button>
-    <span class="session-num">Session 2 / 10</span>
-    <span class="session-title">Python Setup, First Program & Flowchart Review</span>
-    <span class="course-name">Python Programming Concepts &middot; Diploma Module</span>
-  </div>
-  <a class="home-link" href="index.html">🏠 Course Home</a>
-</div>
-<div class="app">
-  <nav class="sidebar" id="sidebar">
-    <h3>Course Sessions</h3>
-    <ul class="session-list">
-      <li><a href="index.html">🏠 Home</a></li>
-      <li><a href="session1.html">1. Introduction to Programming & Computer Fundamentals</a></li>
-      <li><a href="session2.html" class="active">2. Python Setup, First Program & Flowchart Review</a></li>
-      <li><a href="session3.html">3. Variables, Data Types & Input/Output</a></li>
-      <li><a href="session4.html">4. Operators & Expressions</a></li>
-      <li><a href="session5.html">5. Data Structures: Lists, Tuples & Sets</a></li>
-      <li><a href="session6.html">6. Conditional Statements (If, Elif, Else)</a></li>
-      <li><a href="session7.html">7. Loops: While & For</a></li>
-      <li><a href="session8.html">8. Functions & Modular Programming</a></li>
-      <li><a href="session9.html">9. Algorithm Design & Mini-Project</a></li>
-      <li><a href="session10.html">10. Revision & Final Assessment</a></li>
-    </ul>
-    <h3>Assessment</h3>
-    <ul class="session-list">
-      <li><a href="quiz.html?s=2">📝 Session 2 Quiz (1 hour)</a></li>
-      <li><a href="quizzes.html">All Session Quizzes</a></li>
-    </ul>
-    <h3>Slides in this Session</h3>
-    <ol class="slide-list" id="slideList" aria-label="Slide list"></ol>
-  </nav>
-  <main class="content">
-    <div class="slide-viewport" id="slideViewport" role="region" aria-label="Slide content" tabindex="0"></div>
-    <div class="controls">
-      <button id="prevBtn">&#8592; Previous</button>
-      <span class="count" id="countLabel"></span>
-      <button id="nextBtn">Next &#8594;</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Python Programming Concepts</a><span class="sep">/</span><span>Foundations</span></nav>
+    <div class="title-row">
+      <span class="session-num"><span class="dot"></span>Session 2 / 10</span>
+      <div class="session-title">Python Setup, First Program &amp; Flowchart Review</div>
     </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost" id="presentBtn" type="button" aria-pressed="false" title="Presentation mode (F)"><span>⛶</span><span class="lbl-long">Present</span></button>
+    <a class="btn ghost" href="index.html"><span>⌂</span><span class="lbl-long">Course Home</span></a>
+    <a class="btn primary" href="quiz.html?s=2"><span>📝</span><span><span class="lbl-long">Session </span>Quiz</span></a>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<div class="app">
+  <nav class="sidebar" id="sidebar" aria-label="Course navigation">
+    <div class="side-label">In this session <small>20 slides</small></div>
+    <div id="slideList" aria-label="Slide list"></div>
+
+    <div class="side-label">Course sessions</div>
+    <ul class="session-list">
+      <li><a href="session1.html" data-s="1" data-phase="found" title="Introduction to Programming &amp; Computer Fundamentals"><span class="num">01</span><span class="txt">Introduction to Programming &amp; Computer Fundamentals</span></a></li>
+      <li><a href="session2.html" data-s="2" data-phase="found" class="active" aria-current="page" title="Python Setup, First Program &amp; Flowchart Review"><span class="num">02</span><span class="txt">Python Setup, First Program &amp; Flowchart Review</span></a></li>
+      <li><a href="session3.html" data-s="3" data-phase="core" title="Variables, Data Types &amp; Input/Output"><span class="num">03</span><span class="txt">Variables, Data Types &amp; Input/Output</span></a></li>
+      <li><a href="session4.html" data-s="4" data-phase="core" title="Operators &amp; Expressions"><span class="num">04</span><span class="txt">Operators &amp; Expressions</span></a></li>
+      <li><a href="session5.html" data-s="5" data-phase="core" title="Data Structures: Lists, Tuples &amp; Sets"><span class="num">05</span><span class="txt">Data Structures: Lists, Tuples &amp; Sets</span></a></li>
+      <li><a href="session6.html" data-s="6" data-phase="core" title="Conditional Statements (If, Elif, Else)"><span class="num">06</span><span class="txt">Conditional Statements (If, Elif, Else)</span></a></li>
+      <li><a href="session7.html" data-s="7" data-phase="core" title="Loops: While &amp; For"><span class="num">07</span><span class="txt">Loops: While &amp; For</span></a></li>
+      <li><a href="session8.html" data-s="8" data-phase="apply" title="Functions &amp; Modular Programming"><span class="num">08</span><span class="txt">Functions &amp; Modular Programming</span></a></li>
+      <li><a href="session9.html" data-s="9" data-phase="apply" title="Algorithm Design &amp; Mini-Project"><span class="num">09</span><span class="txt">Algorithm Design &amp; Mini-Project</span></a></li>
+      <li><a href="session10.html" data-s="10" data-phase="rev" title="Revision &amp; Final Assessment"><span class="num">10</span><span class="txt">Revision &amp; Final Assessment</span></a></li>
+    </ul>
+
+    <div class="side-label">Assessment</div>
+    <ul class="session-list compact">
+      <li><a href="quiz.html?s=2"><span class="num">✎</span><span class="txt">Session 2 Quiz (1 hour)</span></a></li>
+      <li><a href="quizzes.html"><span class="num">☰</span><span class="txt">All Session Quizzes</span></a></li>
+    </ul>
+  </nav>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main class="content">
+    <div class="slide-viewport" id="slideViewport" role="region" aria-label="Slide content" aria-live="polite" tabindex="0"></div>
+    <div class="controls">
+      <button class="nav-btn" id="prevBtn" type="button">← <span class="lbl">Previous</span></button>
+      <div class="center">
+        <span class="count" id="countLabel"></span>
+        <span class="hint"><kbd>←</kbd><kbd>→</kbd> navigate · <kbd>F</kbd> present</span>
+      </div>
+      <button class="nav-btn" id="nextBtn" type="button"><span class="lbl">Next</span> →</button>
+    </div>
+    <footer class="site-foot">Python Programming Concepts · Diploma Module · © 2026 Hashini Nishadi Jayasinghe</footer>
   </main>
 </div>
 
 <script>
 const SLIDES = [{"title": "Title", "section": "Opening", "html": "\n<div class=\"title-slide\">\n  <div class=\"badge\">SESSION 2 OF 10</div>\n  <h1>Python Setup, First Program &amp; Flowchart Review</h1>\n  <div class=\"subtitle\">Python Programming Concepts &middot; Diploma Module</div>\n  <div class=\"meta\">Duration: 3 hours &nbsp;|&nbsp; Approach: Flowchart-First, Problem-Solving</div>\n</div>\n"}, {"title": "Learning Objectives", "section": "Opening", "html": "\n<p class=\"slide-eyebrow\">By the end of this session, you will be able to</p>\n<h1>Learning Objectives</h1>\n<ul class=\"obj-list\">\n  <li>Explain why Python is a popular first programming language.</li>\n  <li>Set up a Python interpreter and a code editor on your own computer.</li>\n  <li>Write, save, and run your first Python program using print().</li>\n  <li>Use comments to document code.</li>\n  <li>Translate a flowchart from Session 1 into working Python code.</li>\n</ul>\n"}, {"title": "Session Agenda", "section": "Opening", "html": "\n<h1>Today's Agenda (3 Hours)</h1>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Opening &amp; Why Python?</span></div>\n<div class=\"agenda-item\"><span class=\"time\">30 min</span><span>Python Installation &amp; IDE Setup (demonstration)</span></div>\n<div class=\"agenda-item\"><span class=\"time\">20 min</span><span>Your First Program: print() and Comments</span></div>\n<div class=\"agenda-item\"><span class=\"time\">30 min</span><span>Review: The 5 Flowcharts From Session 1</span></div>\n<div class=\"agenda-item\"><span class=\"time\">45 min</span><span>Translating a Flowchart to Code (Live Demo)</span></div>\n<div class=\"agenda-item\"><span class=\"time\">25 min</span><span>Practice Activity</span></div>\n<div class=\"agenda-item\"><span class=\"time\">15 min</span><span>Q&amp;A &amp; Closing</span></div>\n"}, {"title": "Recap: Session 1", "section": "Opening", "html": "\n<h1>Quick Recap: Where We Left Off</h1>\n<ul>\n  <li>A program is a precise set of instructions for a computer.</li>\n  <li>Computers process data using Input &rarr; Processing &rarr; Output.</li>\n  <li>Flowcharts let us design the logic of a solution before writing any code.</li>\n  <li>We drew 5 flowcharts: Morning Routine, Making Tea, Even/Odd Checker, Largest of 3, and Print 1 to 10.</li>\n</ul>\n<div class=\"fact-box\"><span class=\"f-label\">Today's Big Step</span>We finally turn our drawings into a real, running program  using Python.</div>\n"}, {"title": "Why Python?", "section": "Core Content", "html": "\n<h1>Why Python?</h1>\n<div class=\"two-col\">\n  <div>\n    <h3>Easy to Read</h3>\n    <p>Python code reads almost like plain English, which makes it an excellent first language.</p>\n  </div>\n  <div>\n    <h3>Widely Used</h3>\n    <p>Python powers web applications, data analysis, automation, and artificial intelligence across countless industries.</p>\n  </div>\n</div>\n<h3>Career Relevance</h3>\n<ul>\n  <li>Software development, data analysis, automation/testing, and AI/machine learning all commonly use Python.</li>\n  <li>A large, active global community means abundant learning resources and library support.</li>\n</ul>\n<div class=\"fact-box\"><span class=\"f-label\">Did You Know?</span>Python was named after the British comedy group \"Monty Python\", not the snake!</div>\n"}, {"title": "Installing Python", "section": "Core Content", "html": "\n<h1>Python Installation Guide</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Instructor Demonstration</span>\n  <p>Follow along as we install Python together, step by step.</p>\n</div>\n<ol>\n  <li>Go to <strong>python.org/downloads</strong> in your browser.</li>\n  <li>Click the yellow \"Download Python\" button for your operating system (Windows/Mac).</li>\n  <li>Run the downloaded installer.</li>\n  <li><strong>Important:</strong> On Windows, tick the checkbox \"Add Python to PATH\" before clicking Install.</li>\n  <li>Once installation completes, open a terminal/command prompt and type <code>python --version</code> to confirm.</li>\n</ol>\n<div class=\"mistake-box\"><span class=\"m-label\">Common Mistake</span>Forgetting to tick \"Add Python to PATH\" is the single most common setup error  it means the terminal won't recognise the <code>python</code> command.</div>\n"}, {"title": "Choosing an Editor / IDE", "section": "Core Content", "html": "\n<h1>IDE Options: Where You'll Write Code</h1>\n<table class=\"data-table\">\n  <tr><th>Tool</th><th>Best For</th></tr>\n  <tr><td>IDLE</td><td>Comes bundled with Python; simplest option for absolute beginners</td></tr>\n  <tr><td>VS Code</td><td>Free, powerful, industry-standard editor with Python extensions</td></tr>\n  <tr><td>PyCharm (Community)</td><td>Full-featured IDE, good for larger projects</td></tr>\n  <tr><td>Replit / online editors</td><td>No installation needed; runs Python in the browser</td></tr>\n</table>\n<div class=\"tip-box\"><span class=\"t-label\">Our Choice for This Course</span>We will primarily use VS Code (or IDLE if VS Code is unavailable) so that the file-saving and running steps stay consistent across the whole module.</div>\n"}, {"title": "Your First Python Program", "section": "Core Content", "html": "\n<h1>Your First Python Program</h1>\n<p>The <strong>print()</strong> function displays text or values on the screen. This is usually the very first thing every programmer learns.</p>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre>print(\"Hello, World!\")</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Output</span>Hello, World!</div>\n<h3>How to Run It</h3>\n<ol>\n  <li>Open your editor and create a new file named <code>hello.py</code>.</li>\n  <li>Type the line of code above exactly, including the quotation marks.</li>\n  <li>Save the file, then run it (in VS Code: Run &rarr; Run Without Debugging, or type <code>python hello.py</code> in the terminal).</li>\n</ol>\n"}, {"title": "Comments in Python", "section": "Core Content", "html": "\n<h1>Comments in Python</h1>\n<p>A <strong>comment</strong> is a line of text in your code that Python ignores when running the program. Comments are notes for humans, not instructions for the computer.</p>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre># This program greets the user\nprint(\"Hello, World!\")  # prints text to the screen</pre>\n</div>\n<ul>\n  <li>Anything after a <code>#</code> on a line is a comment.</li>\n  <li>Use comments to explain <em>why</em> you wrote something a certain way, especially for tricky logic.</li>\n</ul>\n<div class=\"tip-box\"><span class=\"t-label\">Quick Tip</span>Good programmers comment generously  your future self (and your teammates) will thank you.</div>\n"}, {"title": "Review: The 5 Flowcharts", "section": "Core Content", "html": "\n<h1>Review: The 5 Flowcharts From Session 1</h1>\n<table class=\"data-table\">\n  <tr><th>#</th><th>Flowchart</th><th>Structure Type</th></tr>\n  <tr><td>1</td><td>Morning Routine</td><td>Sequence</td></tr>\n  <tr><td>2</td><td>Making Tea/Coffee</td><td>Sequence + Decision</td></tr>\n  <tr><td>3</td><td>Even or Odd Checker</td><td>Decision</td></tr>\n  <tr><td>4</td><td>Largest of 3 Numbers</td><td>Multiple Decisions</td></tr>\n  <tr><td>5</td><td>Print Numbers 1 to 10</td><td>Loop</td></tr>\n</table>\n<div class=\"checkpoint-box\"><span class=\"c-label\">Checkpoint</span>Which of these 5 flowcharts do you think will be easiest to turn into Python code? Which will be hardest? Why?</div>\n"}, {"title": "From Flowchart to Code: The Process", "section": "Core Content", "html": "\n<h1>The Flowchart-to-Code Translation Process</h1>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">General Translation Rules</div>\n  <pre>\n Oval (Start/End)      \u2192  nothing to write / end of file\n Parallelogram (I/O)   \u2192  print()  or  input()\n Rectangle (Process)   \u2192  a calculation or variable assignment\n Diamond (Decision)    \u2192  an if statement\n Loop-back arrow       \u2192  a while or for loop\n  </pre>\n</div>\n<p>Every shape in a flowchart has a natural \"home\" in Python syntax. Once you can read a flowchart fluently, code becomes a matter of vocabulary, not logic.</p>\n"}, {"title": "Translating Flowchart 3: Even/Odd", "section": "Core Content", "html": "\n<h1>Live Demo: Even/Odd Checker in Python</h1>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">Recall: Flowchart 3</div>\n  <pre>\n   \u25b1 Read number N\n        \u2502\n   \u25c7 Is N % 2 == 0 ?\n   \u2502Yes        \u2502No\n   \u25bc            \u25bc\n\u25b1 \"Even\"     \u25b1 \"Odd\"\n  </pre>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Python Code</div>\n  <pre># Even or Odd checker\nn = int(input(\"Enter a number: \"))   # \u25b1 Read number N\n\nif n % 2 == 0:                        # \u25c7 Is N % 2 == 0 ?\n    print(\"Even\")                     # \u25b1 Print \"Even\"\nelse:\n    print(\"Odd\")                      # \u25b1 Print \"Odd\"</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Sample Output</span>Enter a number: 7<br>Odd</div>\n<div class=\"fact-box\"><span class=\"f-label\">Notice</span>Every line of code maps directly back to a shape in the flowchart. We haven't invented anything new  we've translated our design.</div>\n"}, {"title": "Running Python Code", "section": "Core Content", "html": "\n<h1>Running Your Code</h1>\n<ol>\n  <li>Save your file with a <code>.py</code> extension, e.g. <code>evenodd.py</code>.</li>\n  <li>In VS Code, click the Run (&#9654;) button, or right-click and choose \"Run Python File\".</li>\n  <li>In IDLE, press <strong>F5</strong>.</li>\n  <li>In a terminal, type <code>python evenodd.py</code> and press Enter.</li>\n</ol>\n<div class=\"tip-box\"><span class=\"t-label\">Quick Tip</span>Always save your file before running it  Python runs the version saved on disk, not what's on your screen.</div>\n"}, {"title": "Troubleshooting Common Errors", "section": "Core Content", "html": "\n<h1>Troubleshooting Common Beginner Errors</h1>\n<div class=\"code-block wrong\">\n  <div class=\"code-label\">Incorrect</div>\n  <pre>print(\"Hello World)</pre>\n</div>\n<div class=\"mistake-box\"><span class=\"m-label\">Error: SyntaxError</span>Missing closing quotation mark. Python cannot tell where the text ends.</div>\n<div class=\"code-block wrong\">\n  <div class=\"code-label\">Incorrect</div>\n  <pre>Print(\"Hello World\")</pre>\n</div>\n<div class=\"mistake-box\"><span class=\"m-label\">Error: NameError</span>Python is case-sensitive: <code>print</code> works, but <code>Print</code> does not exist.</div>\n<div class=\"tip-box\"><span class=\"t-label\">Quick Tip</span>Read error messages from the bottom up  the last line usually tells you exactly what went wrong and on which line.</div>\n"}, {"title": "Activity: Translate Flowchart 5", "section": "Activities & Practice", "html": "\n<h1>Guided Activity: Print 1 to 10 in Python</h1>\n<div class=\"flowchart-box\">\n  <div class=\"fc-title\">Recall: Flowchart 5</div>\n  <pre>\n \u25ad counter = 1\n      \u2502\n\u250c\u2500\u2500\u25b6 \u25c7 counter &lt;= 10 ?\n\u2502    \u2502Yes      \u2502No\n\u2502    \u25bc          \u25bc\n\u2502 \u25b1 Print   ( End )\n\u2502 counter\n\u2502    \u2502\n\u2502 \u25ad counter = counter + 1\n\u2514\u2500\u2500\u2500\u2500\u2500\u2518\n  </pre>\n</div>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Your Task</span>\n  <p>Working alone, translate this flowchart into Python using a <code>while</code> loop. We will reveal the model answer after 10 minutes.</p>\n</div>\n<div class=\"code-block\">\n  <div class=\"code-label\">Model Answer (reveal after attempt)</div>\n  <pre>counter = 1\nwhile counter &lt;= 10:\n    print(counter)\n    counter = counter + 1</pre>\n</div>\n<div class=\"output-block\"><span class=\"out-label\">Output</span>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10</div>\n"}, {"title": "Independent Practice", "section": "Activities & Practice", "html": "\n<h1>Independent Practice</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Instructions</span>\n  <p>In pairs, write and run a Python program that:</p>\n  <ul>\n    <li>Prints your name using print().</li>\n    <li>Includes at least one comment explaining what the program does.</li>\n    <li>Prints a second line saying which programming language you are learning.</li>\n  </ul>\n</div>\n<div class=\"fact-box\"><span class=\"f-label\">Expected Output</span>Two lines of correctly formatted text appear in the terminal/output window when the file is run without errors.</div>\n"}, {"title": "Checkpoint", "section": "Activities & Practice", "html": "\n<h1>Checkpoint Questions</h1>\n<div class=\"checkpoint-box\"><span class=\"c-label\">Checkpoint 1</span>What symbol starts a comment in Python?</div>\n<div class=\"checkpoint-box\"><span class=\"c-label\">Checkpoint 2</span>Why did our even/odd program run without errors, but <code>Print(\"Hi\")</code> caused one?</div>\n<div class=\"tps-box\"><span class=\"p-label\">Think &middot; Pair &middot; Share</span>Which part of today's flowchart-to-code translation felt the most natural? Which felt confusing? Discuss with a partner.</div>\n"}, {"title": "Summary", "section": "Closing", "html": "\n<h1>Summary: Key Takeaways</h1>\n<ul class=\"obj-list\">\n  <li>Python is a beginner-friendly, widely-used, industry-relevant language.</li>\n  <li>print() displays output; comments (#) document code without affecting execution.</li>\n  <li>Every flowchart shape maps to a Python construct: I/O \u2192 print()/input(), Process \u2192 assignment, Decision \u2192 if, Loop \u2192 while/for.</li>\n  <li>Errors are normal \u2014 read them carefully, from the bottom up, to find the cause.</li>\n</ul>\n"}, {"title": "Homework", "section": "Closing", "html": "\n<h1>Homework &amp; Preparation for Session 3</h1>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Task 1</span>\n  <p>Make sure Python and your chosen editor are fully installed and working on your own device.</p>\n</div>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Task 2</span>\n  <p>Translate Flowchart 2 (Making Tea/Coffee) from Session 1 into Python code, using input() to ask the user's choice (we will formally learn input() next session  try your best with what you know!).</p>\n</div>\n<div class=\"activity-box\">\n  <span class=\"a-label\">Task 3</span>\n  <p>Write down 3 pieces of personal information (name, age, favourite subject) you might want a program to store  we'll use these in Session 3.</p>\n</div>\n"}, {"title": "Additional Resources", "section": "Closing", "html": "\n<h1>Additional Resources</h1>\n<ul>\n  <li>Official Python installation guide: docs.python.org (search \"Using Python on&hellip;\" for your OS).</li>\n  <li>VS Code Python extension: search \"Python\" in the VS Code Extensions panel.</li>\n  <li>Practice site: replit.com  run Python in your browser, no installation required.</li>\n</ul>\n<div class=\"fact-box\"><span class=\"f-label\">Coming Up in Session 3</span>Variables, data types, and how to make programs interactive using input() and output formatting.</div>\n"}];
-let current = 0;
-
-const viewport = document.getElementById('slideViewport');
-const listEl = document.getElementById('slideList');
-const countLabel = document.getElementById('countLabel');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-
-function buildList(){
-  listEl.innerHTML = SLIDES.map((s,i)=>`<li data-i="${i}">${s.title}</li>`).join('');
-  listEl.querySelectorAll('li').forEach(li=>{
-    li.addEventListener('click', ()=>{ current = parseInt(li.getAttribute('data-i')); render(); });
-  });
-}
-
-function render(){
-  const s = SLIDES[current];
-  viewport.innerHTML = `<div class="slide-tag">${s.section || ''}</div>` + s.html;
-  countLabel.textContent = `Slide ${current+1} of ${SLIDES.length}`;
-  prevBtn.disabled = current===0;
-  nextBtn.disabled = current===SLIDES.length-1;
-  [...listEl.children].forEach((li,i)=> li.classList.toggle('active', i===current));
-  const activeLi = listEl.children[current];
-  if(activeLi) activeLi.scrollIntoView({block:'nearest'});
-  viewport.scrollTop = 0;
-  viewport.focus({preventScroll:true});
-}
-
-prevBtn.addEventListener('click', ()=>{ if(current>0){current--;render();} });
-nextBtn.addEventListener('click', ()=>{ if(current<SLIDES.length-1){current++;render();} });
-document.addEventListener('keydown', (e)=>{
-  if(e.key==='ArrowRight'){ if(current<SLIDES.length-1){current++;render();} }
-  if(e.key==='ArrowLeft'){ if(current>0){current--;render();} }
-});
-const menuBtn = document.getElementById('menuBtn');
-const sidebar = document.getElementById('sidebar');
-if(window.innerWidth<=850){ menuBtn.style.display='inline-block'; }
-menuBtn.addEventListener('click', ()=> sidebar.classList.toggle('open'));
-
-buildList();
-render();
 </script>
+<script src="js/session.js"></script>
 </body>
 </html>

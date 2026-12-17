@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Python Programming Concepts | Diploma Module</title>
@@ -16,87 +15,254 @@
 </script>
 <style>
   :root{
-    --navy:#0d47a1; --navy-dark:#0a3578; --teal:#00838f; --teal-light:#e0f4f6;
-    --amber:#ff6f00; --amber-light:#fff3e0; --bg:#f5f6f8; --panel:#ffffff;
-    --text:#212121; --text-soft:#525a63; --border:#e1e4e8; --radius:12px;
+    --navy:#0d47a1; --navy-dark:#0a2f6b; --navy-deep:#071f4a;
+    --teal:#00838f; --teal-light:#e0f4f6;
+    --amber:#ff8f00; --amber-light:#fff3e0;
+    --bg:#f4f6fa; --panel:#ffffff;
+    --text:#1c2430; --text-soft:#5a6472; --border:#e3e7ee;
+    --code-bg:#1e2a33; --radius:14px; --ok:#2e7d32;
   }
   *{box-sizing:border-box;}
-  body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);}
-  header{
-    background:linear-gradient(120deg,var(--navy) 0%, var(--navy-dark) 100%);
-    color:#fff;padding:56px 24px 44px;text-align:center;
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;}
+  a{color:inherit;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(900px 400px at 85% -10%, rgba(0,131,143,.55), transparent 60%),
+      radial-gradient(700px 380px at -10% 110%, rgba(255,143,0,.22), transparent 60%),
+      linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 55%,var(--navy-deep) 100%);
+    padding:64px 24px 96px;
   }
-  header .eyebrow{
-    display:inline-block;background:var(--amber);color:#1a1a1a;font-weight:700;
-    padding:5px 16px;border-radius:20px;font-size:0.82rem;letter-spacing:0.04em;margin-bottom:16px;
+  .hero::before{ /* subtle grid */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:36px 36px;
+    mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);
   }
-  header h1{margin:0 0 10px;font-size:clamp(1.8rem,4vw,2.6rem);}
-  header p{margin:0 auto;max-width:640px;color:#dce6f5;font-size:1.05rem;line-height:1.6;}
-  .method-strip{
-    max-width:960px;margin:-28px auto 0;background:var(--panel);border-radius:var(--radius);
-    box-shadow:0 6px 20px rgba(20,30,60,0.12);padding:22px 28px;display:flex;
-    align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;position:relative;z-index:2;
-    font-size:0.92rem;font-weight:600;color:var(--navy);
+  .hero-inner{position:relative;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    color:#fff;font-weight:600;padding:6px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
   }
-  .method-strip span.step{background:var(--teal-light);color:var(--teal);padding:6px 14px;border-radius:20px;}
-  .method-strip span.arrow{color:var(--text-soft);font-weight:400;}
-  main{max-width:1100px;margin:0 auto;padding:48px 24px 70px;}
-  h2.section-title{color:var(--navy);font-size:1.3rem;margin:0 0 20px;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(255,143,0,.25);}
+  .hero h1{margin:18px 0 14px;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.1;letter-spacing:-.02em;}
+  .hero h1 .accent{background:linear-gradient(90deg,#ffd54f,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.lead{margin:0 0 28px;max-width:560px;color:#d6e2f5;font-size:1.08rem;}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:700;font-size:.95rem;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;}
+  .btn.primary{background:var(--amber);color:#1a1a1a;box-shadow:0 6px 18px rgba(255,143,0,.35);}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,143,0,.45);}
+  .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35);}
+  .btn.ghost:hover{background:rgba(255,255,255,.16);}
+
+  .stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap;}
+  .stats div b{display:block;font-size:1.6rem;line-height:1;}
+  .stats div span{font-size:.8rem;color:#b9cbe6;text-transform:uppercase;letter-spacing:.06em;}
+
+  /* Code window */
+  .codewin{background:var(--code-bg);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.08);overflow:hidden;transform:rotate(1.2deg);}
+  .codewin .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06);}
+  .codewin .bar i{width:11px;height:11px;border-radius:50%;display:block;}
+  .codewin .bar i:nth-child(1){background:#ff5f57}.codewin .bar i:nth-child(2){background:#febc2e}.codewin .bar i:nth-child(3){background:#28c840}
+  .codewin .bar span{margin-left:8px;font-size:.78rem;color:#8fa3b3;font-family:Consolas,"Courier New",monospace;}
+  .codewin pre{margin:0;padding:18px 20px 22px;font-family:Consolas,"Cascadia Code","Courier New",monospace;font-size:.9rem;line-height:1.7;color:#e8eef1;overflow-x:auto;}
+  .c-com{color:#7f97a6;font-style:italic}.c-kw{color:#ff9e64}.c-fn{color:#7dcfff}.c-str{color:#a5e075}.c-num{color:#f7c96b}
+  .cursor{display:inline-block;width:8px;height:1.05em;background:#ffd54f;vertical-align:-2px;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- Method strip ---------- */
+  .method{max-width:1120px;margin:-56px auto 0;position:relative;z-index:2;padding:0 24px;}
+  .method-card{background:var(--panel);border-radius:var(--radius);box-shadow:0 14px 40px rgba(16,34,72,.14);padding:24px 28px;}
+  .method-card h2{margin:0 0 16px;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:s;}
+  .steps li{list-style:none;position:relative;padding:12px 12px 12px 14px;border-radius:10px;background:var(--bg);font-weight:600;color:var(--navy);font-size:.9rem;}
+  .steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:.78rem;margin-bottom:8px;}
+  .steps li small{display:block;font-weight:400;color:var(--text-soft);font-size:.78rem;margin-top:2px;}
+  .steps li:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:#9aa6b6;font-size:1rem;z-index:1;}
+  .steps{padding:0;margin:0;}
+
+  /* ---------- Sessions ---------- */
+  main{max-width:1120px;margin:0 auto;padding:56px 24px 40px;}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;}
+  .section-head h2{margin:0;font-size:1.55rem;color:var(--navy-dark);letter-spacing:-.01em;}
+  .section-head p{margin:4px 0 0;color:var(--text-soft);font-size:.95rem;}
+  .legend{display:flex;gap:14px;font-size:.8rem;color:var(--text-soft);flex-wrap:wrap;}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
   a.card{
-    display:block;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-    padding:22px 22px 20px;text-decoration:none;color:var(--text);
-    box-shadow:0 2px 8px rgba(20,30,60,0.05);transition:transform .15s, box-shadow .15s;
+    --c:var(--navy);
+    position:relative;display:flex;gap:16px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px;text-decoration:none;color:var(--text);overflow:hidden;
+    box-shadow:0 1px 3px rgba(16,34,72,.04);transition:transform .18s,box-shadow .18s,border-color .18s;
   }
-  a.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,30,60,0.13);}
-  a.card .num{
-    display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:0.78rem;
-    padding:3px 12px;border-radius:20px;margin-bottom:12px;
+  a.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);opacity:.85;}
+  a.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,34,72,.12);border-color:transparent;}
+  a.card:focus-visible{outline:3px solid var(--amber);outline-offset:2px;}
+  a.card[data-phase="found"]{--c:var(--teal);}
+  a.card[data-phase="core"]{--c:var(--navy);}
+  a.card[data-phase="apply"]{--c:#6a3fb5;}
+  a.card[data-phase="rev"]{--c:var(--amber);}
+  .card .n{
+    flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);font-weight:800;font-size:1.3rem;
   }
-  a.card.revision .num{background:var(--amber);color:#1a1a1a;}
-  a.card.quiz-banner{border-left:6px solid var(--amber);background:linear-gradient(90deg,var(--amber-light) 0%,var(--panel) 60%);}
-  a.card.quiz-banner .num{background:var(--teal);}
-  a.card h3{margin:0 0 8px;font-size:1.08rem;color:var(--navy);}
-  a.card p{margin:0;font-size:0.86rem;color:var(--text-soft);line-height:1.5;}
-  footer{text-align:center;padding:26px;color:var(--text-soft);font-size:0.82rem;}
-  @media print{ body{background:#fff;} }
+  .card .body{display:flex;flex-direction:column;min-width:0;flex:1;}
+  .card .label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);}
+  .card h3{margin:3px 0 6px;font-size:1.05rem;line-height:1.3;color:var(--text);}
+  .card p{margin:0;font-size:.86rem;color:var(--text-soft);flex:1;}
+  .card .meta{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:.78rem;color:var(--text-soft);}
+  .card .open{font-weight:700;color:var(--c);transition:transform .15s;}
+  a.card:hover .open{transform:translateX(3px);}
+  .badge{display:none;padding:2px 9px;border-radius:999px;font-weight:600;font-size:.72rem;}
+  .badge.done{display:inline-block;background:#e8f5e9;color:var(--ok);}
+  .badge.prog{display:inline-block;background:var(--amber-light);color:#b25e00;}
+
+  /* ---------- Quiz banner ---------- */
+  .quiz{
+    margin-top:48px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;
+    background:linear-gradient(120deg,#fff 0%,var(--amber-light) 100%);
+    border:1px solid #ffe0b2;border-radius:18px;padding:30px 32px;position:relative;overflow:hidden;
+  }
+  .quiz::after{content:"?";position:absolute;right:170px;top:-40px;font-size:11rem;font-weight:900;color:rgba(255,143,0,.08);pointer-events:none;}
+  .quiz .label{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b25e00;}
+  .quiz h2{margin:6px 0 8px;font-size:1.45rem;color:var(--navy-dark);}
+  .quiz p{margin:0 0 14px;color:var(--text-soft);max-width:640px;}
+  .parts{display:flex;gap:10px;flex-wrap:wrap;}
+  .parts span{background:#fff;border:1px solid #ffe0b2;border-radius:8px;padding:6px 12px;font-size:.82rem;}
+  .parts b{color:var(--navy);}
+  .quiz .btn{position:relative;z-index:1;}
+
+  footer{text-align:center;padding:30px 24px 40px;color:var(--text-soft);font-size:.82rem;}
+
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;}
+    .codewin{transform:none;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .steps li:not(:last-child)::after{display:none;}
+    .quiz{grid-template-columns:1fr;}
+    .quiz::after{display:none;}
+  }
+  @media (max-width:520px){
+    .hero{padding:44px 18px 88px;}
+    .steps{grid-template-columns:1fr;}
+    .stats{gap:20px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+  @media print{ body{background:#fff;} .hero{background:var(--navy);} .codewin{display:none;} }
 </style>
 </head>
 <body>
-<header>
-  <span class="eyebrow">DIPLOMA MODULE &middot; 10 SESSIONS &middot; 3 HOURS EACH</span></header></span>
-  <h1>Python Programming Concepts</h1>
-  <p>A complete, presentation-ready slide deck built around a Flowchart-First, problem-solving teaching methodology designed for beginners with no prior programming experience.</p>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Diploma Module</span>
+      <h1>Python Programming <span class="accent">Concepts</span></h1>
+      <p class="lead">A beginner-friendly course built on a <b>Flowchart-First</b> problem-solving method. No prior programming experience needed. You will learn to think through a problem before you write any code.</p>
+      <div class="cta">
+        <a class="btn primary" href="session1.html">Start Session 1 →</a>
+        <a class="btn ghost" href="quizzes.html">📝 Session Quizzes</a>
+      </div>
+      <div class="stats">
+        <div><b>10</b><span>Sessions</span></div>
+        <div><b>3 hrs</b><span>Per session</span></div>
+        <div><b>10</b><span>Timed quizzes</span></div>
+      </div>
+    </div>
+
+    <div class="codewin" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>grade_checker.py</span></div>
+<pre><span class="c-com"># Flowchart → Algorithm → Code</span>
+mark = <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class="c-str">"Enter mark: "</span>))
+
+<span class="c-kw">if</span> mark >= <span class="c-num">75</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"Grade A"</span>)
+<span class="c-kw">elif</span> mark >= <span class="c-num">50</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"Pass"</span>)
+<span class="c-kw">else</span>:
+    <span class="c-fn">print</span>(<span class="c-str">"Try again!"</span>)
+<span class="cursor"></span></pre>
+    </div>
+  </div>
 </header>
-<div class="method-strip">
-  <span class="step">Real-World Problem</span><span class="arrow">&rarr;</span>
-  <span class="step">Flowchart Design</span><span class="arrow">&rarr;</span>
-  <span class="step">Algorithm</span><span class="arrow">&rarr;</span>
-  <span class="step">Python Code</span><span class="arrow">&rarr;</span>
-  <span class="step">Execution &amp; Verification</span>
-</div>
+
+<section class="method" aria-label="Teaching method">
+  <div class="method-card">
+    <h2>The Flowchart-First Method</h2>
+    <ol class="steps">
+      <li>Real-World Problem<small>Understand what is needed</small></li>
+      <li>Flowchart Design<small>Draw the logic visually</small></li>
+      <li>Algorithm<small>Write the steps in plain words</small></li>
+      <li>Python Code<small>Translate the steps into code</small></li>
+      <li>Execute &amp; Verify<small>Test it and fix it</small></li>
+    </ol>
+  </div>
+</section>
+
 <main>
-  <h2 class="section-title">Course Sessions</h2>
-  <div class="grid">
-    <a class="card" href="session1.html"><span class="num">SESSION 1</span><h3>Introduction to Programming &amp; Computer Fundamentals</h3><p>What is programming, how computers work, and your first 5 flowcharts.</p></a>
-    <a class="card" href="session2.html"><span class="num">SESSION 2</span><h3>Python Setup, First Program &amp; Flowchart Review</h3><p>Installing Python, print(), comments, and translating a flowchart into code.</p></a>
-    <a class="card" href="session3.html"><span class="num">SESSION 3</span><h3>Variables, Data Types &amp; Input/Output</h3><p>Storing data, the four basic types, type conversion, and input().</p></a>
-    <a class="card" href="session4.html"><span class="num">SESSION 4</span><h3>Operators &amp; Expressions</h3><p>Arithmetic, comparison, and logical operators; operator precedence.</p></a>
-    <a class="card" href="session5.html"><span class="num">SESSION 5</span><h3>Data Structures: Lists, Tuples &amp; Sets</h3><p>Storing and processing collections of values.</p></a>
-    <a class="card" href="session6.html"><span class="num">SESSION 6</span><h3>Conditional Statements (If, Elif, Else)</h3><p>Teaching programs to make decisions, one diamond at a time.</p></a>
-    <a class="card" href="session7.html"><span class="num">SESSION 7</span><h3>Loops: While &amp; For</h3><p>Repetition, range(), break, continue, and nested loops.</p></a>
-    <a class="card" href="session8.html"><span class="num">SESSION 8</span><h3>Functions &amp; Modular Programming</h3><p>Defining, calling, parameters, return values, and scope.</p></a>
-    <a class="card" href="session9.html"><span class="num">SESSION 9</span><h3>Algorithm Design &amp; Mini-Project</h3><p>The full problem-solving cycle and a menu-driven calculator project.</p></a>
-    <a class="card revision" href="session10.html"><span class="num">REVISION</span><h3>Session 10: Revision &amp; Final Assessment</h3><p>Full course recap, practice problems, common mistakes, and final assessment.</p></a>
+  <div class="section-head">
+    <div>
+      <h2>Course Sessions</h2>
+      <p>Work through them in order. Each session builds on the one before.</p>
+    </div>
+    <div class="legend">
+      <span style="--c:var(--teal)">Foundations</span>
+      <span style="--c:var(--navy)">Core Python</span>
+      <span style="--c:#6a3fb5">Applying It</span>
+      <span style="--c:var(--amber)">Revision</span>
+    </div>
   </div>
 
-  <h2 class="section-title" style="margin-top:44px;">Session Quizzes</h2>
-  <a class="card quiz-banner" href="quizzes.html">
-    <span class="num">ASSESSMENT &middot; 1 HOUR PER SESSION</span>
-    <h3>📝 Test Yourself After Every Session</h3>
-    <p>Ten timed quizzes, one for each session, each worth 100 marks: <b>Part A</b> multiple-choice questions (auto-marked), <b>Part B</b> structured essay questions and <b>Part C</b> practical programming tasks, with model answers and marking guides.</p>
-  </a>
+  <div class="grid">
+    <a class="card" data-phase="found" data-s="1" href="session1.html"><div class="n">01</div><div class="body"><span class="label">Session 1</span><h3>Introduction to Programming &amp; Computer Fundamentals</h3><p>What programming is, how computers work, and your first 5 flowcharts.</p><div class="meta"><span class="badge"></span><span class="open">Open →</span></div></div></a>
+    <a class="card" data-phase="found" data-s="2" href="session2.html"><div class="n">02</div><div class="body"><span class="label">Session 2</span><h3>Python Setup, First Program &amp; Flowchart Review</h3><p>Installing Python, print(), comments, and turning a flowchart into code.</p><div class="meta"><span class="badge"></span><span class="open">Open →</span></div></div></a>
+    <a class="card" data-phase="core" data-s="3" href="session3.html"><div class="n">03</div><div class="body"><span class="label">Session 3</span><h3>Variables, Data Types &amp; Input/Output</h3><p>Storing data, the four basic types, type conversion, and input().</p><div class="meta"><span class="badge"></span><span class="open">Open →</span></div></div></a>
+    <a class="card" data-phase="core" data-s="4" href="session4.html"><div class="n">04</div><div class="body"><span class="label">Session 4</span><h3>Operators &amp; Expressions</h3><p>Arithmetic, comparison and logical operators, and operator precedence.</p><div class="meta"><span class="badge"></span><span class="open">Open →</span></div></div></a>
+    <a class="card" data-phase="core" data-s="5" href="session5.html"><div class="n">05</div><div class="body"><span class="label">Session 5</span><h3>Data Structures: Lists, Tuples &amp; Sets</h3><p>Storing and processing collections of values.</p><div class="meta"><span class="badge"></span><span class="open">Open →</span></div></div></a>
+    <a class="card" data-phase="core" data-s="6" href="session6.html"><div class="n">06</div><div class="body"><span class="label">Session 6</span><h3>Conditional Statements (If, Elif, Else)</h3><p>Teaching programs to make decisions, one diamond at a time.</p><div class="meta"><span class="badge"></span><span class="open">Open →</span></div></div></a>
+    <a class="card" data-phase="core" data-s="7" href="session7.html"><div class="n">07</div><div class="body"><span class="label">Session 7</span><h3>Loops: While &amp; For</h3><p>Repetition, range(), break, continue, and nested loops.</p><div class="meta"><span class="badge"></span><span class="open">Open →</span></div></div></a>
+    <a class="card" data-phase="apply" data-s="8" href="session8.html"><div class="n">08</div><div class="body"><span class="label">Session 8</span><h3>Functions &amp; Modular Programming</h3><p>Defining and calling functions, parameters, return values, and scope.</p><div class="meta"><span class="badge"></span><span class="open">Open →</span></div></div></a>
+    <a class="card" data-phase="apply" data-s="9" href="session9.html"><div class="n">09</div><div class="body"><span class="label">Session 9</span><h3>Algorithm Design &amp; Mini-Project</h3><p>The full problem-solving cycle and a menu-driven calculator project.</p><div class="meta"><span class="badge"></span><span class="open">Open →</span></div></div></a>
+    <a class="card" data-phase="rev" data-s="10" href="session10.html"><div class="n">10</div><div class="body"><span class="label">Revision</span><h3>Revision &amp; Final Assessment</h3><p>Full course recap, practice problems, common mistakes, and the final assessment.</p><div class="meta"><span class="badge"></span><span class="open">Open →</span></div></div></a>
+  </div>
+
+  <section class="quiz">
+    <div>
+      <span class="label">Assessment · 1 hour per session</span>
+      <h2>📝 Test yourself after every session</h2>
+      <p>There are ten timed quizzes, one for each session, and each is worth 100 marks. Part A is marked automatically. Parts B and C come with model answers and marking guides.</p>
+      <div class="parts">
+        <span><b>Part A</b> · Multiple choice</span>
+        <span><b>Part B</b> · Structured essay</span>
+        <span><b>Part C</b> · Practical programming</span>
+      </div>
+    </div>
+    <a class="btn primary" href="quizzes.html">Go to Quizzes →</a>
+  </section>
 </main>
+
 <footer>Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
+
+<script>
+  // Show quiz progress (saved by quiz.html in this browser) on each session card
+  document.querySelectorAll("a.card[data-s]").forEach(card=>{
+    try{
+      const s = JSON.parse(localStorage.getItem("ppcQuiz:"+card.dataset.s));
+      const b = card.querySelector(".badge");
+      if(s && s.submitted){
+        const t = s.summary || {total:0,grade:"F"};
+        b.className = "badge done";
+        b.textContent = "✔ Quiz " + (Number.isInteger(t.total)?t.total:t.total.toFixed(1)) + "/100 (" + t.grade + ")";
+      } else if(s && s.startedAt){
+        b.className = "badge prog";
+        b.textContent = "● Quiz in progress";
+      }
+    }catch(e){}
+  });
+</script>
 </body>
 </html>
