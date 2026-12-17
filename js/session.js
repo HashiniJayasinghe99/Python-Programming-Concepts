@@ -106,6 +106,8 @@
       }
     });
     enhanceCode(root);
+    if (window.Flowchart) window.Flowchart.renderAll(root);
+    if (window.Devices) window.Devices.renderAll(root);
   }
 
   /* ---------- Sidebar slide list, grouped by section ---------- */
@@ -121,6 +123,8 @@
     });
     if (section !== null) html += "</ol></div>";
     listEl.innerHTML = html;
+    const countEl = document.querySelector(".side-label small");
+    if (countEl) countEl.textContent = `${N} slides`;
     listEl.querySelectorAll("li").forEach((li) => {
       const go = () => { goTo(parseInt(li.dataset.i, 10)); closeMenu(); };
       li.addEventListener("click", go);

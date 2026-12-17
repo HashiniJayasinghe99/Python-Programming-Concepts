@@ -13,72 +13,46 @@
 
   gtag('config', 'G-9C2FG6R9BR');
 </script>
-<style>
-  :root{
-    --navy:#0d47a1; --navy-dark:#0a3578; --teal:#00838f; --teal-light:#e0f4f6;
-    --amber:#ff6f00; --amber-light:#fff3e0; --bg:#f5f6f8; --panel:#ffffff;
-    --text:#212121; --text-soft:#525a63; --border:#e1e4e8; --radius:12px; --ok:#2e7d32;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);}
-  header{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-dark) 100%);color:#fff;padding:48px 24px 52px;text-align:center;}
-  header .eyebrow{display:inline-block;background:var(--amber);color:#1a1a1a;font-weight:700;padding:5px 16px;border-radius:20px;font-size:.82rem;letter-spacing:.04em;margin-bottom:16px;}
-  header h1{margin:0 0 10px;font-size:clamp(1.7rem,4vw,2.4rem);}
-  header p{margin:0 auto;max-width:660px;color:#dce6f5;font-size:1.02rem;line-height:1.6;}
-  header a.back{display:inline-block;margin-top:18px;color:#fff;text-decoration:none;font-size:.85rem;border:1px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:20px;}
-  header a.back:hover{background:rgba(255,255,255,.12);}
-  .format{
-    max-width:960px;margin:-28px auto 0;background:var(--panel);border-radius:var(--radius);
-    box-shadow:0 6px 20px rgba(20,30,60,.12);padding:18px 24px;position:relative;z-index:2;
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;
-  }
-  .format div{border-left:4px solid var(--teal);padding:4px 12px;}
-  .format b{display:block;color:var(--navy);font-size:.95rem;}
-  .format span{font-size:.82rem;color:var(--text-soft);}
-  main{max-width:1100px;margin:0 auto;padding:40px 24px 70px;}
-  h2.section-title{color:var(--navy);font-size:1.3rem;margin:0 0 20px;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;}
-  a.card{
-    display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-    padding:20px 22px 18px;text-decoration:none;color:var(--text);box-shadow:0 2px 8px rgba(20,30,60,.05);transition:transform .15s,box-shadow .15s;
-  }
-  a.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(20,30,60,.13);}
-  a.card .num{align-self:flex-start;background:var(--navy);color:#fff;font-weight:700;font-size:.76rem;padding:3px 12px;border-radius:20px;margin-bottom:10px;}
-  a.card.revision .num{background:var(--amber);color:#1a1a1a;}
-  a.card h3{margin:0 0 8px;font-size:1.04rem;color:var(--navy);}
-  a.card p{margin:0 0 12px;font-size:.84rem;color:var(--text-soft);line-height:1.5;flex:1;}
-  .status{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding-top:10px;font-size:.8rem;}
-  .status .st{font-weight:600;color:var(--text-soft);}
-  .status .st.done{color:var(--ok);}
-  .status .st.prog{color:#c95a00;}
-  .status .go{color:var(--navy);font-weight:700;}
-  .tip{max-width:1100px;margin:26px auto 0;background:#fff9e6;border-left:5px solid #fbc02d;border-radius:8px;padding:14px 18px;font-size:.9rem;line-height:1.55;}
-  footer{text-align:center;padding:26px;color:var(--text-soft);font-size:.82rem;}
-</style>
+<meta name="theme-color" content="#0a2f6b">
+<link rel="stylesheet" href="css/quiz.css">
 </head>
 <body>
-<header>
-  <span class="eyebrow">ASSESSMENT &middot; 10 QUIZZES &middot; 1 HOUR EACH</span>
-  <h1>Session Quizzes</h1>
-  <p>Test yourself after each session. Every quiz covers everything taught in that session, with multiple-choice questions, structured essay questions and hands-on practical tasks.</p>
-  <a class="back" href="index.html">🏠 Back to Course Home</a>
+<header class="list-hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow"><span class="dot"></span>Assessment &middot; 10 quizzes &middot; 1 hour each</span>
+    <h1>Session <span class="accent">Quizzes</span></h1>
+    <p>Test yourself after each session. Every quiz covers everything taught in that session, with multiple-choice questions, structured essay questions and hands-on practical tasks.</p>
+    <div class="cta">
+      <a class="tbtn" href="index.html"><span>⌂</span><span>Back to Course Home</span></a>
+    </div>
+  </div>
 </header>
-<div class="format">
-  <div><b>Part A · MCQ</b><span>15 questions · 30 marks · ~15 min · marked automatically</span></div>
-  <div><b>Part B · Structured Essay</b><span>3 questions · 30 marks · ~20 min</span></div>
-  <div><b>Part C · Practical</b><span>2 tasks · 40 marks · ~25 min</span></div>
-  <div><b>Total · 100 marks</b><span>60-minute timer · A ≥ 75 · B ≥ 65 · C ≥ 50</span></div>
-</div>
-<main>
-  <h2 class="section-title">Choose a Quiz</h2>
-  <div class="grid" id="grid"></div>
+
+<section class="format-wrap" aria-label="Quiz format">
+  <div class="format">
+    <div><b>Part A &middot; MCQ</b><span>15 questions &middot; 30 marks &middot; ~15 min &middot; marked automatically</span></div>
+    <div><b>Part B &middot; Structured Essay</b><span>3 questions &middot; 30 marks &middot; ~20 min</span></div>
+    <div><b>Part C &middot; Practical</b><span>2 tasks &middot; 40 marks &middot; ~25 min</span></div>
+    <div><b>Total &middot; 100 marks</b><span>60-minute timer &middot; A &ge; 75 &middot; B &ge; 65 &middot; C &ge; 50</span></div>
+  </div>
+</section>
+
+<main class="list">
+  <div class="section-head">
+    <div>
+      <h2>Choose a Quiz</h2>
+      <p>Take each quiz after finishing its session. Your progress is saved in this browser.</p>
+    </div>
+  </div>
+  <div class="qgrid" id="grid"></div>
   <div class="tip"><b>How marking works:</b> Part A is marked instantly. After you submit, Parts B and C show model answers and a marking guide, so you can award your own marks or hand your work to your lecturer. Your progress is saved in this browser only. <b>Lecturers:</b> use <i>Print Question Paper</i> on any quiz's start screen to run it as a paper-based test.</div>
 </main>
-<footer>Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
+<footer class="site-foot">Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
 
 <script src="quiz-data.js"></script>
 <script>
   const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const phase = n => n<=2 ? "found" : n<=7 ? "core" : n<=9 ? "apply" : "rev";
   const grid = document.getElementById("grid");
   grid.innerHTML = Object.keys(window.QUIZ_DATA).map(Number).sort((a,b)=>a-b).map(n=>{
     const q = window.QUIZ_DATA[n];
@@ -87,7 +61,7 @@
       const s = JSON.parse(localStorage.getItem("ppcQuiz:"+n));
       if(s && s.submitted){
         const t = s.summary || {total:0, grade:"F"};
-        st = `<span class="st done">✔ Submitted · ${Number.isInteger(t.total)?t.total:t.total.toFixed(1)}/100 (${t.grade})</span>`; go = "Review →";
+        st = `<span class="st done">✔ ${Number.isInteger(t.total)?t.total:t.total.toFixed(1)}/100 (${t.grade})</span>`; go = "Review →";
       } else if(s && s.startedAt){
         const left = Math.max(0, s.startedAt + 3600000 - Date.now());
         st = left>0 ? `<span class="st prog">● In progress · ${Math.ceil(left/60000)} min left</span>` : `<span class="st prog">● Time up · view results</span>`;
@@ -95,9 +69,8 @@
       }
     }catch(e){}
     const preview = q.topics.slice(0,4).join(" · ") + (q.topics.length>4 ? " …" : "");
-    return `<a class="card${n===10?" revision":""}" href="quiz.html?s=${n}">
-      <span class="num">${n===10?"FINAL REVISION QUIZ":"SESSION "+n+" QUIZ"}</span>
-      <h3>${esc(q.title)}</h3>
+    return `<a class="qcard" data-phase="${phase(n)}" href="quiz.html?s=${n}">
+      <div class="top"><span class="n">${String(n).padStart(2,"0")}</span><div><span class="num">${n===10?"Final revision quiz":"Session "+n+" quiz"}</span><h3>${esc(q.title)}</h3></div></div>
       <p>${esc(preview)}</p>
       <div class="status">${st}<span class="go">${go}</span></div>
     </a>`;

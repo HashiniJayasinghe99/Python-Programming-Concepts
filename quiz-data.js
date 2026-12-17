@@ -41,13 +41,12 @@ window.QUIZ_DATA = {
       { q: "Describe the program execution cycle, from source code to output.", m: 3, ans: "The programmer writes source code (1) → a compiler/interpreter translates it into machine language (1) → the computer executes it and the result (output) is shown to the user (1)." },
       { q: "Python uses an interpreter. Explain why this makes Python beginner-friendly.", m: 3, ans: "An interpreter reads and executes code line by line (1) rather than translating the whole program at once (1), so beginners see results and error messages immediately and can fix problems quickly (1)." }
     ]},
-    { q: "Flowcharts", code: `   ▭ Read mark
-        │
-   ▭ Is mark >= 50 ?
-        │ Yes
-   ▱ Print "Pass"
-        │
-    (  End  )`, codeLabel: "A student's flowchart", parts: [
+    { q: "Flowcharts", code: `@flowchart
+process Read mark
+process Is mark >= 50 ?
+label Yes
+io Print "Pass"
+end`, codeLabel: "A student's flowchart", parts: [
       { q: "Name the FIVE standard flowchart symbols and state what each one represents.", m: 5, ans: "1 mark each:\nOval: Start / End.\nParallelogram: Input / Output.\nRectangle: Process / calculation / action.\nDiamond: Decision (Yes/No question).\nArrow: Flow of control / direction." },
       { q: "Give TWO reasons why we design a flowchart before writing code.", m: 2, ans: "Any two, 1 mark each:\n- Forces you to think about the logic, not the syntax.\n- It is language-independent (same flowchart → Python, Java, C++).\n- Logic mistakes become visible early, before they become bugs.\n- Easier to discuss and correct as a group than code." },
       { q: "The flowchart above is meant to print Pass or Fail for a mark. Identify THREE mistakes in it.", m: 3, ans: "Any three, 1 mark each:\n- There is no Start oval.\n- \"Read mark\" is input, so it should be a parallelogram, not a rectangle.\n- The decision \"Is mark >= 50?\" is in a rectangle; it must be a diamond.\n- The decision has only one exit; the No branch (Print \"Fail\") is missing." }
@@ -57,40 +56,31 @@ window.QUIZ_DATA = {
     { title: "Ticket Price Flowchart", m: 15,
       task: "Design a flowchart for a cinema ticket machine. The machine reads the customer's age. If the age is less than 12 it displays \"Child ticket: Rs. 100\", otherwise it displays \"Adult ticket: Rs. 200\".",
       req: ["Use the correct standard symbol for every step.", "Label both exits of the decision Yes and No.", "Both paths must rejoin and finish at one End."],
-      solution: `        ( Start )
-            │
-     ▱ Read age
-            │
-     ◇ Is age < 12 ?
-       │Yes          │No
-       ▼             ▼
- ▱ Print "Child   ▱ Print "Adult
-   ticket: Rs.100"  ticket: Rs.200"
-       │             │
-       └──────┬──────┘
-              ▼
-          (  End  )`, solutionLabel: "Model flowchart",
+      solution: `@flowchart
+start
+io Read age
+if Is age < 12 ?
+  yes
+    io Print "Child ticket: Rs.100"
+  no
+    io Print "Adult ticket: Rs.200"
+end`, solutionLabel: "Model flowchart",
       rubric: [["Start and End ovals present", 2], ["Input shown in a parallelogram (Read age)", 3], ["Decision in a diamond with the correct condition (age < 12)", 4], ["Both exits labelled Yes / No and lead to the correct outputs", 3], ["Outputs in parallelograms, paths rejoin before End", 3]] },
     { title: "Numbers 1 to 10 with Even/Odd Labels", m: 25,
       task: "Combine the ideas from Flowchart 3 (Even/Odd) and Flowchart 5 (Print 1 to 10). Design ONE flowchart that goes through the numbers 1 to 10 and, for each number, prints the number followed by \"Even\" or \"Odd\".",
       req: ["Use a counter variable that starts at 1.", "Use a loop decision that stops after 10.", "Use a second decision with the modulo (%) operator to test even/odd.", "Show the loop-back arrow clearly."],
       sample: "1 Odd\n2 Even\n3 Odd\n...\n10 Even",
-      solution: `            ( Start )
-                │
-       ▭ Set counter = 1
-                │
-   ┌──▶ ◇ Is counter <= 10 ? ──No──▶ ( End )
-   │            │Yes
-   │   ◇ Is counter % 2 == 0 ?
-   │      │Yes            │No
-   │      ▼               ▼
-   │ ▱ Print counter,  ▱ Print counter,
-   │     "Even"            "Odd"
-   │      └───────┬───────┘
-   │              ▼
-   │   ▭ counter = counter + 1
-   │              │
-   └──────────────┘   (loop back)`, solutionLabel: "Model flowchart",
+      solution: `@flowchart
+start
+process Set counter = 1
+while Is counter <= 10 ?
+  if Is counter % 2 == 0 ?
+    yes
+      io Print counter, "Even"
+    no
+      io Print counter, "Odd"
+  process counter = counter + 1
+end`, solutionLabel: "Model flowchart",
       rubric: [["Start and End ovals", 2], ["Counter initialised to 1 in a rectangle", 4], ["Loop decision diamond (counter <= 10) with Yes/No exits, No goes to End", 5], ["Even/odd decision using counter % 2 == 0", 6], ["Correct outputs in parallelograms for both branches", 4], ["Counter incremented and loop-back arrow returns to the loop decision", 4]] }
   ]
 },
@@ -152,17 +142,14 @@ print("My favourite subject is Mathematics")`,
       rubric: [["Header comment explaining the program", 3], ["Three correct print() statements with matching quotes and brackets", 6], ["At least one inline comment", 2], ["Correct lowercase `print`; runs without errors", 4]] },
     { title: "Translate a Flowchart into Python", m: 25,
       task: "Translate the flowchart below into a Python program using a while loop.",
-      code: `        ( Start )
-            │
-   ▭ counter = 1
-            │
-┌──▶ ◇ counter <= 5 ? ──No──▶ ▱ Print "Finished!" ──▶ ( End )
-│           │Yes
-│   ▱ Print "Line", counter
-│           │
-│   ▭ counter = counter + 1
-│           │
-└───────────┘`, codeLabel: "Flowchart to translate",
+      code: `@flowchart
+start
+process counter = 1
+while counter <= 5 ?
+  io Print "Line", counter
+  process counter = counter + 1
+io Print "Finished!"
+end`, codeLabel: "Flowchart to translate",
       req: ["Every flowchart shape must have a matching line of code.", "Add a comment beside each line naming the flowchart symbol it comes from.", "\"Finished!\" must be printed only once, after the loop."],
       sample: "Line 1\nLine 2\nLine 3\nLine 4\nLine 5\nFinished!",
       solution: `counter = 1                 # ▭ counter = 1
@@ -919,20 +906,17 @@ for value in numbers:
 print(total)`, o: ["43", "28", "12", "15"], a: 1, e: "Only the even values are added: 4 + 8 + 16 = 28." }
   ],
   structured: [
-    { q: "Fundamentals and flowchart reading", code: `            ( Start )
-                │
-          ▱ Read N
-                │
-     ▭ count = 0, i = 1
-                │
-┌──▶ ◇ i <= N ? ──No──▶ ▱ Print count ──▶ ( End )
-│          │Yes
-│   ◇ i % 3 == 0 ? ──Yes──▶ ▭ count = count + 1
-│          │No                    │
-│          ◀──────────────────────┘
-│   ▭ i = i + 1
-│          │
-└──────────┘`, codeLabel: "Flowchart", parts: [
+    { q: "Fundamentals and flowchart reading", code: `@flowchart
+start
+io Read N
+process count = 0, i = 1
+while i <= N ?
+  if i % 3 == 0 ?
+    yes
+      process count = count + 1
+  process i = i + 1
+io Print count
+end`, codeLabel: "Flowchart", parts: [
       { q: "Explain the Input → Processing → Output model, using the flowchart above to give an example of each stage.", m: 3, ans: "Input: data enters the program, e.g. ▱ Read N (1).\nProcessing: calculations/decisions, e.g. the loop checking i % 3 and updating count (1).\nOutput: the result is shown, e.g. ▱ Print count (1)." },
       { q: "State what the flowchart calculates, and give its output when N = 10 and when N = 2.", m: 4, ans: "It counts how many numbers from 1 to N are multiples of 3 (2).\nN = 10 → 3 (3, 6 and 9) (1)\nN = 2 → 0 (1)" },
       { q: "Translate the flowchart into Python code.", m: 3, ans: "`n = int(input(\"Enter N: \"))`\n`count = 0`\n`i = 1`\n`while i <= n:`\n`    if i % 3 == 0:`\n`        count = count + 1`\n`    i = i + 1`\n`print(count)`\n(Loop 1, decision 1, update and output 1. A for loop with range(1, n + 1) is also accepted.)" }

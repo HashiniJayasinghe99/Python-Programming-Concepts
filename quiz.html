@@ -13,180 +13,33 @@
 
   gtag('config', 'G-9C2FG6R9BR');
 </script>
-<style>
-  :root{
-    --navy:#0d47a1; --navy-dark:#0a3578; --teal:#00838f; --teal-light:#e0f4f6;
-    --amber:#ff6f00; --amber-light:#fff3e0; --bg:#f5f6f8; --panel:#ffffff;
-    --text:#212121; --text-soft:#525a63; --code-bg:#263238; --code-text:#e8eef1;
-    --border:#e1e4e8; --danger:#c62828; --danger-light:#fdecea;
-    --ok:#2e7d32; --ok-light:#e8f5e9; --radius:10px;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;}
-  code{font-family:Consolas,"Courier New",monospace;background:#eef1f5;border:1px solid #dde2e8;border-radius:4px;padding:0 4px;font-size:0.9em;}
-
-  /* ---------- top bar ---------- */
-  .topbar{
-    background:linear-gradient(90deg,var(--navy) 0%,var(--navy-dark) 100%);color:#fff;
-    padding:10px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
-    box-shadow:0 2px 6px rgba(0,0,0,.15);position:sticky;top:0;z-index:30;
-  }
-  .topbar .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0;}
-  .topbar .session-num{background:var(--amber);color:#1a1a1a;font-weight:700;padding:3px 10px;border-radius:20px;font-size:.85rem;}
-  .topbar .session-title{font-size:1rem;font-weight:600;}
-  .topbar .right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .topbar a.pill{color:#fff;text-decoration:none;font-size:.82rem;border:1px solid rgba(255,255,255,.4);padding:4px 10px;border-radius:20px;opacity:.9;}
-  .topbar a.pill:hover{background:rgba(255,255,255,.12);opacity:1;}
-  .timer{
-    font-family:Consolas,"Courier New",monospace;font-weight:700;font-size:1.05rem;letter-spacing:.04em;
-    background:#fff;color:var(--navy);padding:4px 14px;border-radius:20px;display:none;min-width:120px;text-align:center;
-  }
-  .timer.show{display:inline-block;}
-  .timer.warn{background:#ffe0b2;color:#8a4b00;}
-  .timer.danger{background:#ffcdd2;color:var(--danger);animation:pulse 1s infinite;}
-  @keyframes pulse{50%{opacity:.6;}}
-
-  /* ---------- layout ---------- */
-  main{max-width:920px;margin:0 auto;padding:26px 18px 80px;}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 2px 10px rgba(20,30,60,.05);padding:clamp(18px,3vw,30px);margin-bottom:18px;}
-  h1{color:var(--navy);font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 6px;}
-  .eyebrow{color:var(--teal);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:700;margin:0 0 4px;}
-  .muted{color:var(--text-soft);}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;}
-  .chip{background:var(--teal-light);color:#00616b;font-size:.8rem;padding:4px 10px;border-radius:20px;}
-  table.data{border-collapse:collapse;width:100%;margin:14px 0;font-size:.92rem;}
-  table.data th{background:var(--navy);color:#fff;padding:8px 12px;text-align:left;}
-  table.data td{padding:8px 12px;border-bottom:1px solid var(--border);}
-  table.data tr:nth-child(even) td{background:#f7f9fb;}
-  table.data tfoot td{font-weight:700;background:#eef2ff !important;}
-  ul.rules{padding-left:20px;margin:8px 0;}
-  ul.rules li{margin-bottom:4px;}
-  .btn{background:var(--navy);color:#fff;border:none;padding:10px 22px;border-radius:24px;font-size:.92rem;font-weight:600;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block;}
-  .btn:hover{background:var(--navy-dark);}
-  .btn.amber{background:var(--amber);color:#1a1a1a;}
-  .btn.amber:hover{background:#e65f00;}
-  .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy);}
-  .btn.ghost:hover{background:#eef2ff;}
-  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center;}
-  .notice{border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.92rem;}
-  .notice.tip{background:#fff9e6;border-left:5px solid #fbc02d;}
-  .notice.info{background:#eef2ff;border-left:5px solid var(--navy);}
-  .notice.bad{background:var(--danger-light);border-left:5px solid var(--danger);}
-
-  /* ---------- section nav ---------- */
-  .section-nav{
-    position:sticky;top:52px;z-index:20;background:var(--bg);box-shadow:0 -14px 0 0 var(--bg);
-    display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;margin-bottom:8px;border-bottom:1px solid var(--border);
-  }
-  .section-nav a{font-size:.84rem;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--border);padding:5px 12px;border-radius:20px;font-weight:600;}
-  .section-nav a:hover{background:var(--teal-light);}
-  .section-nav .progress{font-size:.8rem;color:var(--text-soft);margin-left:auto;}
-  .section-nav .btn{padding:7px 18px;font-size:.85rem;}
-
-  .part-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:30px 0 12px;border-bottom:3px solid var(--amber);padding-bottom:8px;scroll-margin-top:110px;}
-  .part-head h2{color:var(--navy);margin:0;font-size:1.3rem;}
-  .part-head .meta{font-size:.85rem;color:var(--text-soft);}
-
-  /* ---------- questions ---------- */
-  .q{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;scroll-margin-top:110px;}
-  .q-top{display:flex;gap:12px;align-items:flex-start;}
-  .q-num{flex:none;background:var(--navy);color:#fff;font-weight:700;font-size:.8rem;min-width:32px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:0 8px;}
-  .q-text{flex:1;font-weight:600;}
-  .q-marks{flex:none;font-size:.75rem;color:var(--text-soft);background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:2px 9px;white-space:nowrap;}
-  fieldset{border:none;margin:10px 0 0;padding:0;}
-  .opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;margin-bottom:7px;cursor:pointer;transition:background .12s,border-color .12s;}
-  .opt:hover{background:#f4f8ff;border-color:#b9c9e6;}
-  .opt input{margin-top:4px;accent-color:var(--navy);}
-  .opt .letter{font-weight:700;color:var(--navy);min-width:18px;}
-  .opt.picked{border-color:var(--navy);background:#eef2ff;}
-  .opt.correct{border-color:var(--ok);background:var(--ok-light);}
-  .opt.wrong{border-color:var(--danger);background:var(--danger-light);}
-  .opt .tag{margin-left:auto;font-size:.75rem;font-weight:700;white-space:nowrap;}
-  .opt.correct .tag{color:var(--ok);} .opt.wrong .tag{color:var(--danger);}
-  .explain{background:#eef2ff;border-left:4px solid var(--navy);padding:8px 12px;border-radius:6px;font-size:.88rem;margin-top:8px;}
-
-  .codebox{background:var(--code-bg);color:var(--code-text);border-radius:8px;margin:10px 0;overflow:hidden;}
-  .codebox .lbl{background:#1b262c;color:var(--amber);font-size:.72rem;font-weight:700;padding:5px 12px;letter-spacing:.04em;text-transform:uppercase;}
-  .codebox pre{margin:0;padding:12px 14px;font-family:Consolas,"Courier New",monospace;font-size:.86rem;line-height:1.5;overflow-x:auto;white-space:pre;}
-  .codebox.light{background:#fbfcff;color:#1a1a2e;border:2px solid var(--navy);}
-  .codebox.light .lbl{background:#eef2ff;color:var(--navy);}
-  .outbox{background:#eef7ee;border:1px dashed #4caf50;border-radius:8px;padding:10px 14px;margin:10px 0;}
-  .outbox .lbl{color:#2e7d32;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px;}
-  .outbox pre{margin:0;font-family:Consolas,"Courier New",monospace;font-size:.85rem;white-space:pre-wrap;}
-
-  .part{border-top:1px dashed var(--border);margin-top:14px;padding-top:12px;}
-  .part-q{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;}
-  .part-q .lt{font-weight:700;color:var(--teal);flex:none;}
-  .part-q .txt{flex:1;}
-  textarea{
-    width:100%;min-height:110px;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;
-    font-family:inherit;font-size:.92rem;resize:vertical;background:#fcfcfd;color:var(--text);
-  }
-  textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,131,143,.15);background:#fff;}
-  textarea.code{font-family:Consolas,"Courier New",monospace;font-size:.88rem;min-height:260px;background:#fbfcfe;tab-size:4;white-space:pre;}
-  textarea[readonly]{background:#f3f4f6;}
-  .req{margin:8px 0 4px;padding-left:20px;}
-  .req li{margin-bottom:3px;}
-
-  .model{background:var(--ok-light);border-left:5px solid var(--ok);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:.92rem;}
-  .model .lbl{color:var(--ok);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px;}
-  .selfmark{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.88rem;font-weight:600;color:var(--navy);flex-wrap:wrap;}
-  .selfmark input[type=number]{width:74px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:.9rem;font-family:inherit;}
-  table.rubric{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:10px;}
-  table.rubric td,table.rubric th{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
-  table.rubric th{background:#eef2ff;color:var(--navy);}
-  table.rubric td.mk{width:70px;text-align:center;white-space:nowrap;}
-  table.rubric input{width:18px;height:18px;accent-color:var(--ok);}
-
-  /* ---------- results ---------- */
-  .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0;}
-  .score{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
-  .score .k{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-soft);font-weight:700;}
-  .score .v{font-size:1.5rem;font-weight:700;color:var(--navy);}
-  .score .v small{font-size:.9rem;color:var(--text-soft);font-weight:600;}
-  .score.total{background:var(--navy);border-color:var(--navy);}
-  .score.total .k{color:#cfdcf2;} .score.total .v,.score.total .v small{color:#fff;}
-  .grade-badge{display:inline-block;background:var(--amber);color:#1a1a1a;font-weight:800;border-radius:8px;padding:2px 10px;margin-left:6px;font-size:1.1rem;}
-  .hidden{display:none !important;}
-
-  footer{text-align:center;padding:26px;color:var(--text-soft);font-size:.8rem;}
-
-  @media (max-width:640px){
-    .topbar .session-title{display:none;}
-    .section-nav{top:48px;}
-    .q{padding:14px;}
-  }
-  @media print{
-    body{background:#fff;}
-    .topbar,.section-nav,.btn-row,.no-print,footer{display:none !important;}
-    main{padding:0;max-width:none;}
-    .q,.card{break-inside:avoid;box-shadow:none;}
-    textarea{border:1px solid #999;background:#fff;min-height:130px;}
-    textarea.code{min-height:300px;}
-    .codebox{background:#fff;color:#000;border:1px solid #999;}
-    .codebox .lbl{background:#eee;color:#000;}
-    .part-head{break-after:avoid;}
-  }
-</style>
+<meta name="theme-color" content="#0a2f6b">
+<link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/flowchart.css">
 </head>
 <body>
-<div class="topbar">
+<header class="topbar">
+  <a class="logo" href="index.html" aria-label="Course home">Py</a>
   <div class="brand">
-    <span class="session-num" id="badge">Session Quiz</span>
-    <span class="session-title" id="topTitle">Python Programming Concepts</span>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Python Programming Concepts</a><span class="sep">/</span><a href="quizzes.html">Session Quizzes</a></nav>
+    <div class="title-row">
+      <span class="session-num" id="badge"><span class="dot"></span>Session Quiz</span>
+      <div class="session-title" id="topTitle">Python Programming Concepts</div>
+    </div>
   </div>
-  <div class="right">
+  <div class="top-actions">
     <span class="timer" id="timer" role="timer" aria-live="off" title="Time remaining">60:00</span>
-    <a class="pill" href="quizzes.html">📝 All Quizzes</a>
-    <a class="pill" id="sessionLink" href="index.html">📖 Session Slides</a>
-    <a class="pill" href="index.html">🏠 Home</a>
+    <a class="tbtn" id="sessionLink" href="index.html"><span>📖</span><span><span class="lbl-long">Session </span>Slides</span></a>
+    <a class="tbtn" href="quizzes.html"><span>📝</span><span class="lbl-long">All Quizzes</span></a>
+    <a class="tbtn" href="index.html"><span>⌂</span><span class="lbl-long">Home</span></a>
   </div>
-</div>
+</header>
 
 <main id="app"></main>
-<footer>Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
+<footer class="site-foot">Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
 
 <script src="quiz-data.js"></script>
+<script src="js/flowchart.js"></script>
 <script>
 (function(){
   const DURATION_MIN = 60;
@@ -208,7 +61,7 @@
   }
 
   document.title = `Session ${sNum} Quiz: ${quiz.title} | Python Programming Concepts`;
-  document.getElementById("badge").textContent = `Session ${sNum} Quiz`;
+  document.getElementById("badge").innerHTML = `<span class="dot"></span>Session ${sNum} Quiz`;
   document.getElementById("topTitle").textContent = quiz.title;
   document.getElementById("sessionLink").href = sNum === 10 ? "session10.html" : `session${sNum}.html`;
 
@@ -227,8 +80,16 @@
   const fmt = s => esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\n/g,"<br>");
   const L = "ABCD";
   const pl = (n,w) => `${n} ${w}${n===1?"":"s"}`;
-  const codeBox = (code,label,light) => code ? `<div class="codebox${light?' light':''}">${label?`<div class="lbl">${esc(label)}</div>`:""}<pre>${esc(code)}</pre></div>` : "";
-  const isFlow = c => /[◇▱▭│┌└▶]/.test(c||"");
+  // Flowcharts are stored as "@flowchart" + a text description and drawn by js/flowchart.js.
+  const isChart = c => /^@flowchart\b/.test(c||"");
+  const isFlow = c => isChart(c) || /[◇▱▭│┌└▶]/.test(c||"");
+  const codeBox = (code,label,light) => {
+    if(!code) return "";
+    const lbl = label ? `<div class="lbl">${esc(label)}</div>` : "";
+    if(isChart(code)) return `<div class="codebox flow">${lbl}<div class="fc-body"><pre class="fc-src" data-nolegend data-title="${esc(label||"Flowchart")}">${esc(code.replace(/^@flowchart\s*\n/,""))}</pre></div></div>`;
+    return `<div class="codebox${light?' light':''}">${lbl}<pre>${esc(code)}</pre></div>`;
+  };
+  const drawCharts = () => { if(window.Flowchart) window.Flowchart.renderAll(app); };
 
   function totals(){
     let a=0; quiz.mcq.forEach((q,i)=>{ if(state.mcq[i]===q.a) a+=2; });
@@ -287,6 +148,7 @@
 
   function printPaper(){
     app.innerHTML = paperHTML(false);
+    drawCharts();
     const restore = () => { window.removeEventListener("afterprint", restore); renderStart(); };
     window.addEventListener("afterprint", restore);
     setTimeout(()=>window.print(), 50);
@@ -384,6 +246,7 @@
         <p style="margin-top:0;">Finished? Check your answers, then submit. You cannot change answers after submitting.</p>
         <div class="btn-row" style="justify-content:center;"><button class="btn amber" id="submitBottom">Submit Quiz</button></div>
       </div>`;
+    drawCharts();
     bindInputs();
     updateProgress();
     document.getElementById("submitTop").onclick = confirmSubmit;
@@ -465,6 +328,7 @@
         <a class="btn ghost" href="quizzes.html">All Quizzes</a>
         ${sNum<10?`<a class="btn" href="quiz.html?s=${sNum+1}">Next: Session ${sNum+1} Quiz →</a>`:""}
       </div></div>`;
+    drawCharts();
 
     app.querySelectorAll('input[data-msa]').forEach(inp=>inp.addEventListener("input",()=>{
       const max = +inp.max; let v = inp.value===""? "" : Math.max(0, Math.min(max, parseFloat(inp.value)||0));
