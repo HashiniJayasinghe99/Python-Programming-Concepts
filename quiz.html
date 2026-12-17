@@ -16,6 +16,7 @@
 <meta name="theme-color" content="#0a2f6b">
 <link rel="stylesheet" href="css/quiz.css">
 <link rel="stylesheet" href="css/flowchart.css">
+<link rel="stylesheet" href="css/account.css">
 </head>
 <body>
 <header class="topbar">
@@ -32,6 +33,7 @@
     <a class="tbtn" id="sessionLink" href="index.html"><span>📖</span><span><span class="lbl-long">Session </span>Slides</span></a>
     <a class="tbtn" href="quizzes.html"><span>📝</span><span class="lbl-long">All Quizzes</span></a>
     <a class="tbtn" href="index.html"><span>⌂</span><span class="lbl-long">Home</span></a>
+    <div data-account></div>
   </div>
 </header>
 
@@ -40,6 +42,9 @@
 
 <script src="quiz-data.js"></script>
 <script src="js/flowchart.js"></script>
+<script src="js/config.js"></script>
+<script src="js/gamify.js"></script>
+<script src="js/account.js"></script>
 <script>
 (function(){
   const DURATION_MIN = 60;
@@ -66,13 +71,15 @@
   document.getElementById("sessionLink").href = sNum === 10 ? "session10.html" : `session${sNum}.html`;
 
   /* ---------------- state ---------------- */
-  const KEY = "ppcQuiz:" + sNum;
-  let state = load() || fresh();
+  // Each signed-in student has their own saved answers (see js/account.js).
+  let KEY = null;
+  let state = fresh();
   function fresh(){ return {startedAt:null, submitted:false, auto:false, mcq:{}, sa:{}, pr:{}, markSA:{}, markPR:{}}; }
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
   function save(){
     state.summary = state.submitted ? totals() : null;
     try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+    if (state.submitted) PPC.recordQuiz(sNum, { id: state.submittedAt, a: state.summary.a, total: state.summary.total });
   }
 
   /* ---------------- helpers ---------------- */
@@ -125,7 +132,7 @@
         <ul class="rules">
           <li>You have <b>1 hour</b>. The timer starts when you click <b>Start Quiz</b> and keeps running even if you leave the page.</li>
           <li>Answer <b>all</b> questions. You can move between parts freely using the bar at the top.</li>
-          <li>Your answers are saved automatically in this browser.</li>
+          <li>Your answers are saved automatically. When you submit, your result is saved to your account and earns <b>XP</b>. Pass the quiz to unlock a <b>certificate</b>.</li>
           <li>Part A is marked automatically. For Parts B and C you will see model answers and a marking guide after you submit. Mark your own work, or hand it to your lecturer.</li>
           <li>When the time runs out, the quiz is submitted automatically.</li>
           ${quiz.practicalNote ? `<li>${fmt(quiz.practicalNote)}</li>` : `<li>For Part C, write and run your program in VS Code / IDLE first, then paste your final code into the answer box.</li>`}
@@ -316,6 +323,7 @@
           <div class="score"><div class="k">Part C · Practical</div><div class="v" id="scC">0 <small>/ 40</small></div></div>
           <div class="score total"><div class="k">Total</div><div class="v" id="scT">0 <small>/ 100</small></div></div>
         </div>
+        <div id="gamePanel" class="game-panel"></div>
         <p class="muted" style="margin:0;">${used!==null?`Time used: <b>${fmtTime(used)}</b> of 60:00. `:""}Part A was marked automatically. For Parts B and C, compare your answers with the model answers below and award your marks (or let your lecturer mark them). The total updates as you mark.</p>
         <div class="btn-row">
           <a class="btn ghost" href="#part-B">Mark Part B</a>
@@ -357,6 +365,36 @@
     document.getElementById("scB").innerHTML = `${n(t.b)} <small>/ 30</small>`;
     document.getElementById("scC").innerHTML = `${n(t.c)} <small>/ 40</small>`;
     document.getElementById("scT").innerHTML = `${n(t.total)} <small>/ 100</small><span class="grade-badge">${t.grade}</span>`;
+    renderGame(t);
+  }
+
+  /* ---------------- XP, pass status and certificate ---------------- */
+  function renderGame(t){
+    const box = document.getElementById("gamePanel");
+    if (!box || !window.PPC || !PPC.profile) return;
+    const G = window.Gamify, X = G.XP;
+    const r = G.compute(PPC.profile).results[sNum] || { a: t.a, total: t.total, passed: false };
+    const xp = X.quizDone + Math.min(30, r.a) * X.perMcqMark + (r.a >= 30 ? X.perfectMcq : 0);
+    const passNow = G.passes(t.a, t.total);
+    const cert = (PPC.profile.certs || {})["q" + sNum];
+    let msg;
+    if (r.passed) msg = `<b>✔ You passed this quiz!</b> Your certificate is ready.`;
+    else if (t.a < G.PASS_MCQ) msg = `To pass you need at least <b>${G.PASS_MCQ}/30</b> in Part A and <b>${G.PASS_TOTAL}/100</b> overall. Review the answers below, then retake the quiz.`;
+    else msg = `Mark Parts B and C below. You pass with <b>${G.PASS_TOTAL}/100</b> or more (you have ${Number.isInteger(t.total)?t.total:t.total.toFixed(1)} so far).`;
+    box.className = "game-panel" + (r.passed ? " pass" : "");
+    box.innerHTML = `
+      <div class="gp-xp"><b>${xp}</b><span>XP from this quiz</span></div>
+      <div class="gp-msg">${msg}<small>Best result is kept · Part A earns ${X.perMcqMark} XP per mark · Self-marked parts don't add XP</small></div>
+      <div class="gp-act">${r.passed
+        ? (cert ? `<a class="btn amber" href="certificate.html?id=${encodeURIComponent(cert)}">🎓 View certificate</a>`
+                : `<button class="btn amber" id="getCert">🎓 Get certificate</button>`)
+        : `<a class="btn ghost" href="profile.html">📊 My Progress</a>`}</div>`;
+    const gc = document.getElementById("getCert");
+    if (gc) gc.onclick = async () => {
+      gc.disabled = true; gc.textContent = "Creating…";
+      try{ location.href = "certificate.html?id=" + encodeURIComponent(await PPC.issueCertificate("q" + sNum, quiz.title)); }
+      catch(e){ console.error(e); gc.disabled = false; gc.textContent = "🎓 Try again"; }
+    };
   }
 
   /* ---------------- timer ---------------- */
@@ -376,10 +414,17 @@
   }
   function stopTimer(){ clearInterval(tick); tick=null; }
 
-  /* ---------------- boot ---------------- */
-  if(state.submitted) renderResults();
-  else if(state.startedAt && remaining()<=0){ submit(true); }
-  else renderStart();
+  /* ---------------- boot (after the student signs in) ---------------- */
+  app.innerHTML = `<div class="card" style="text-align:center;"><p class="muted">Checking your sign-in…</p></div>`;
+  PPC.requireUser().then(() => {
+    KEY = PPC.quizKey(sNum);
+    state = load() || fresh();
+    if(state.submitted) renderResults();
+    else if(state.startedAt && remaining()<=0){ submit(true); }
+    else renderStart();
+    // keep the XP panel in step with cloud saves
+    PPC.onChange(() => { if (state.submitted && document.getElementById("gamePanel")) renderGame(totals()); });
+  });
 })();
 </script>
 </body>

@@ -18,6 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8f00'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial' font-size='28' font-weight='900' text-anchor='middle' fill='%231a1a1a'%3EPy%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/session.css">
 <link rel="stylesheet" href="css/flowchart.css">
+<link rel="stylesheet" href="css/account.css">
 </head>
 <body data-session="9" data-total="10" data-phase="apply">
 <header class="topbar">
@@ -34,6 +35,7 @@
     <button class="btn ghost" id="presentBtn" type="button" aria-pressed="false" title="Presentation mode (F)"><span>⛶</span><span class="lbl-long">Present</span></button>
     <a class="btn ghost" href="index.html"><span>⌂</span><span class="lbl-long">Course Home</span></a>
     <a class="btn primary" href="quiz.html?s=9"><span>📝</span><span><span class="lbl-long">Session </span>Quiz</span></a>
+    <div data-account></div>
   </div>
 </header>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -84,6 +86,9 @@ const SLIDES = [{"title": "Title", "section": "Opening", "html": "\n<div class=\
 </script>
 <script src="js/flowchart.js"></script>
 <script src="js/devices.js"></script>
+<script src="js/config.js"></script>
+<script src="js/gamify.js"></script>
+<script src="js/account.js"></script>
 <script src="js/session.js"></script>
 </body>
 </html>

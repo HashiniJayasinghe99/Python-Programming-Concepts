@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate | Python Programming Concepts</title>
+<meta name="description" content="A verified certificate from the Python Programming Concepts course.">
+<meta property="og:title" content="Certificate · Python Programming Concepts">
+<meta property="og:description" content="A verified certificate from the Python Programming Concepts course.">
+<meta property="og:type" content="website">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9C2FG6R9BR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9C2FG6R9BR');
+</script>
+<meta name="theme-color" content="#0a2f6b">
+<link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+<header class="pg-hero">
+  <div class="pg-inner">
+    <div class="pg-top">
+      <a class="logo" href="index.html" aria-label="Course home">Py</a>
+      <nav aria-label="Site">
+        <a class="tbtn" href="index.html"><span>⌂</span><span class="lbl-long">Course Home</span></a>
+        <a class="tbtn" href="profile.html"><span>📊</span><span class="lbl-long">My Progress</span></a>
+      </nav>
+      <div data-account></div>
+    </div>
+    <span class="hero-eyebrow"><span class="dot"></span>Certificate</span>
+    <h1 id="hTitle">Loading certificate…</h1>
+    <p class="lead" id="hLead"></p>
+  </div>
+</header>
+
+<main class="pg-main" id="main"><div class="panel pg-loading">Loading…</div></main>
+<footer class="site-foot">Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
+
+<script src="js/config.js"></script>
+<script src="js/gamify.js"></script>
+<script src="js/account.js"></script>
+<script src="js/certificate.js"></script>
+<script>
+(async function(){
+  const esc = PPC.esc, C = window.Certificate, cfg = PPC.config;
+  const main = document.getElementById("main");
+  const id = (new URLSearchParams(location.search).get("id") || "").replace(/[^A-Za-z0-9]/g, "");
+  const link = location.origin + location.pathname + "?id=" + id;
+
+  const fail = msg => {
+    document.getElementById("hTitle").textContent = "Certificate not found";
+    main.innerHTML = `<div class="panel pg-loading">${msg}<br><br><a class="sbtn" href="index.html">Go to the course home</a></div>`;
+  };
+  if (!id) return fail("This link has no certificate ID.");
+
+  let c;
+  try{ c = await PPC.getCertificate(id); }
+  catch(e){ console.error(e); return fail("Could not load the certificate. Check your connection and reload."); }
+  if (!c) return fail(`No certificate has the ID <b>${esc(id)}</b>. Check that the link is complete.`);
+  c.id = id;
+
+  const what = c.kind === "course" ? "Course Completion" : `Session ${c.session} Quiz`;
+  document.title = `${c.fullName} · ${what} Certificate | Python Programming Concepts`;
+  document.getElementById("hTitle").innerHTML = `${c.kind === "course" ? "🎓" : "✅"} <span class="accent">${esc(what)}</span> Certificate`;
+  document.getElementById("hLead").textContent = `Awarded to ${c.fullName} on ${C.fmtDate(c.issuedAt)}.`;
+
+  const text = C.shareText(c, cfg);
+  const u = encodeURIComponent(link), t = encodeURIComponent(text);
+  const d = new Date(c.issuedAt);
+  const certName = `${c.kind === "course" ? "Certificate of Completion" : "Certificate of Achievement"}: ${c.course}${c.kind === "course" ? "" : ` (Session ${c.session} Quiz)`}`;
+  const addLI = "https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME" +
+    `&name=${encodeURIComponent(certName)}&organizationName=${encodeURIComponent(c.course)}` +
+    `&issueYear=${d.getFullYear()}&issueMonth=${d.getMonth() + 1}&certUrl=${u}&certId=${id}`;
+
+  main.innerHTML = `
+    <div class="cert-wrap">
+      <div class="cert-frame"><canvas id="cv" role="img" aria-label="${esc(what)} certificate awarded to ${esc(c.fullName)}"></canvas></div>
+      <aside class="panel cert-side" style="margin:0;">
+        <div class="verified"><span class="tick">✓</span><div><b>Verified certificate</b><br>Issued to <b>${esc(c.fullName)}</b> on ${esc(C.fmtDate(c.issuedAt))}.<br>ID: <code>${esc(id)}</code></div></div>
+        <button class="ppc-btn" id="pdf">⬇ Download PDF</button>
+        <button class="sbtn" id="png">🖼 Download image (PNG)</button>
+        <div id="ownerArea"></div>
+        <h3>Share</h3>
+        <div class="share-grid">
+          <a class="li" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${u}">in&nbsp; LinkedIn</a>
+          <a class="fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">f&nbsp; Facebook</a>
+          <a class="x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${t}&url=${u}">𝕏&nbsp; Post</a>
+          <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text + " " + link)}">WhatsApp</a>
+          <button class="cp" id="copy">🔗 Copy link</button>
+        </div>
+        <p class="fine">For Instagram or a WhatsApp status, download the image and post it from your phone.${PPC.demo ? " <b>Demo mode:</b> this link works only in this browser until Firebase is connected." : ""}</p>
+      </aside>
+    </div>`;
+
+  const cv = document.getElementById("cv");
+  const shown = location.host ? location.host + location.pathname.replace(/[^/]*$/, "") + "certificate.html?id=" + id : "";
+  await C.draw(cv, c, cfg, shown);
+
+  const busy = async (btn, fn) => { const old = btn.innerHTML; btn.disabled = true; btn.textContent = "Preparing…"; try{ await fn(); } catch(e){ console.error(e); PPC.toast("⚠️ Download failed. Please try again.", "bad"); } btn.disabled = false; btn.innerHTML = old; };
+  document.getElementById("pdf").onclick = e => busy(e.currentTarget, () => C.downloadPDF(cv, c));
+  document.getElementById("png").onclick = e => busy(e.currentTarget, () => C.downloadPNG(cv, c));
+  document.getElementById("copy").onclick = e => {
+    const b = e.currentTarget;
+    const ok = () => { b.textContent = "✓ Link copied"; setTimeout(() => b.innerHTML = "🔗 Copy link", 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(link).then(ok, () => prompt("Copy this link:", link)); else prompt("Copy this link:", link);
+  };
+
+  // Extra buttons for the student who owns the certificate.
+  PPC.onChange(({ user }) => {
+    const area = document.getElementById("ownerArea");
+    if (!user || user.uid !== c.uid){ area.innerHTML = ""; return; }
+    area.innerHTML = `<a class="sbtn" target="_blank" rel="noopener" href="${addLI}">➕ Add to LinkedIn profile</a>` +
+      (navigator.share ? `<button class="sbtn" id="nshare">📤 Share image…</button>` : "");
+    const ns = document.getElementById("nshare");
+    if (ns) ns.onclick = async () => {
+      try{
+        const file = new File([await C.pngBlob(cv)], C.fileName(c, "png"), { type: "image/png" });
+        const data = { title: "My certificate", text: text + " " + link };
+        if (navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file]; else data.url = link;
+        await navigator.share(data);
+      }catch(e){ /* cancelled */ }
+    };
+  });
+})();
+</script>
+</body>
+</html>

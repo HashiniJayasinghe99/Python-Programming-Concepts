@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Security rules for Python Programming Concepts.
+// Paste these into Firebase console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A student's own profile and progress: only they can read or write it.
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 3 && request.resource.data.fullName.size() <= 60
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 2 && request.resource.data.nickname.size() <= 20;
+    }
+
+    // Public leaderboard row: any signed-in student can read; only the owner writes.
+    // XP can never exceed the course maximum (2750, see js/gamify.js).
+    match /leaderboard/{uid} {
+      allow read: if request.auth != null;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nickname', 'xp', 'level', 'passed', 'badges', 'updatedAt'])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 2 && request.resource.data.nickname.size() <= 20
+        && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp <= 2750
+        && request.resource.data.level is int && request.resource.data.level >= 1 && request.resource.data.level <= 8
+        && request.resource.data.passed is int && request.resource.data.passed >= 0 && request.resource.data.passed <= 10
+        && request.resource.data.badges is int && request.resource.data.badges >= 0 && request.resource.data.badges <= 10;
+    }
+
+    // Certificates: anyone with the link can view (so employers can verify).
+    // A student can create their own, in their registered name, and nobody can change one.
+    match /certificates/{certId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.kind is string
+        && request.resource.data.kind.matches('^(q([1-9]|10)|course)$')
+        && request.resource.data.fullName == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.fullName
+        && certId.matches('^[A-Z0-9]{12}$');
+      allow update, delete: if false;
+    }
+  }
+}

@@ -201,6 +201,19 @@ table.rubric input{width:18px;height:18px;accent-color:var(--ok);}
 .score.total .k{color:#b9cbe6;} .score.total .v,.score.total .v small{color:#fff;}
 .grade-badge{display:inline-grid;place-items:center;min-width:34px;height:34px;background:var(--amber);color:#1a1a1a;font-weight:900;border-radius:9px;margin-left:8px;font-size:1.1rem;vertical-align:4px;}
 
+/* XP / pass / certificate panel on the results card */
+.game-panel{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:6px 0 16px;padding:16px 18px;border-radius:var(--radius);
+  background:linear-gradient(135deg,#fffdf6,var(--amber-light));border:1px solid #ffe0b2;}
+.game-panel:empty{display:none;}
+.game-panel.pass{background:linear-gradient(135deg,#f3fbf4,var(--ok-light));border-color:#c8e6c9;}
+.gp-xp{flex:none;text-align:center;min-width:92px;}
+.gp-xp b{display:block;font-size:2rem;line-height:1;font-weight:900;color:var(--amber-ink);font-variant-numeric:tabular-nums;}
+.gp-xp span{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);}
+.gp-msg{flex:1;min-width:220px;font-size:.92rem;}
+.gp-msg small{display:block;margin-top:4px;color:var(--text-faint);font-size:.76rem;}
+.gp-act{flex:none;}
+@media print{.game-panel{display:none !important;}}
+
 .site-foot{text-align:center;padding:28px 20px 36px;color:var(--text-soft);font-size:.8rem;}
 
 /* ==========================================================================
@@ -262,6 +275,12 @@ a.qcard[data-phase="apply"]{--c:var(--purple);} a.qcard[data-phase="rev"]{--c:va
 .qcard .st.prog{color:#b25e00;background:var(--amber-light);padding:2px 9px;border-radius:999px;}
 .qcard .go{font-weight:800;color:var(--c);transition:transform .15s;}
 a.qcard:hover .go{transform:translateX(3px);}
+.me-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:6px 16px 6px 6px;font-size:.86rem;color:var(--text-soft);box-shadow:var(--shadow-sm);}
+.me-strip:empty{display:none;}
+.me-strip b{color:var(--navy-dark);}
+.ms-lv{background:linear-gradient(135deg,#ffd54f,var(--amber));color:#1a1a1a;font-weight:900;border-radius:999px;padding:4px 12px;}
+.ms-bar{width:110px;height:8px;border-radius:999px;background:#eef2f8;overflow:hidden;}
+.ms-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd54f,var(--amber));border-radius:999px;}
 .list .tip{margin-top:32px;background:#fffbea;border:1px solid #f6e3a0;border-left:4px solid #e0a800;border-radius:var(--radius-sm);padding:16px 20px;font-size:.92rem;line-height:1.6;}
 
 /* ---------- Responsive ---------- */

@@ -154,10 +154,12 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
   @media print{ body{background:#fff;} .hero{background:var(--navy);} .codewin{display:none;} }
 </style>
+<link rel="stylesheet" href="css/account.css">
 </head>
 <body>
 
 <header class="hero">
+  <div class="corner-acct" data-account></div>
   <div class="hero-inner">
     <div>
       <span class="eyebrow"><span class="dot"></span>Diploma Module</span>
@@ -234,34 +236,41 @@ mark = <span class="c-fn">int</span>(<span class="c-fn">input</span>(<span class
     <div>
       <span class="label">Assessment · 1 hour per session</span>
       <h2>📝 Test yourself after every session</h2>
-      <p>There are ten timed quizzes, one for each session, and each is worth 100 marks. Part A is marked automatically. Parts B and C come with model answers and marking guides.</p>
+      <p>There are ten timed quizzes, one for each session, and each is worth 100 marks. Sign in with Google to save your marks, earn XP, climb the class leaderboard and unlock certificates you can share.</p>
       <div class="parts">
         <span><b>Part A</b> · Multiple choice</span>
         <span><b>Part B</b> · Structured essay</span>
         <span><b>Part C</b> · Practical programming</span>
       </div>
     </div>
-    <a class="btn primary" href="quizzes.html">Go to Quizzes →</a>
+    <div class="quiz-acts">
+      <a class="btn primary" href="quizzes.html">Go to Quizzes →</a>
+      <a class="btn light" href="leaderboard.html">🏆 Leaderboard</a>
+      <a class="btn light" href="profile.html">📊 My Progress</a>
+    </div>
   </section>
 </main>
 
 <footer>Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
 
+<script src="js/config.js"></script>
+<script src="js/gamify.js"></script>
+<script src="js/account.js"></script>
 <script>
-  // Show quiz progress (saved by quiz.html in this browser) on each session card
-  document.querySelectorAll("a.card[data-s]").forEach(card=>{
-    try{
-      const s = JSON.parse(localStorage.getItem("ppcQuiz:"+card.dataset.s));
-      const b = card.querySelector(".badge");
-      if(s && s.submitted){
-        const t = s.summary || {total:0,grade:"F"};
+  // Show each signed-in student's quiz progress on the session cards
+  PPC.onChange(({ stats }) => {
+    document.querySelectorAll("a.card[data-s]").forEach(card => {
+      const b = card.querySelector(".badge"), n = card.dataset.s;
+      b.className = "badge"; b.textContent = "";
+      if (!stats) return;
+      const r = stats.results[n];
+      let s = null; try{ s = JSON.parse(localStorage.getItem(PPC.quizKey(n))); }catch(e){}
+      if (s && s.startedAt && !s.submitted){ b.className = "badge prog"; b.textContent = "● Quiz in progress"; }
+      else if (r && r.attempts){
         b.className = "badge done";
-        b.textContent = "✔ Quiz " + (Number.isInteger(t.total)?t.total:t.total.toFixed(1)) + "/100 (" + t.grade + ")";
-      } else if(s && s.startedAt){
-        b.className = "badge prog";
-        b.textContent = "● Quiz in progress";
+        b.textContent = (r.passed ? "✔ Passed " : "Quiz ") + (Number.isInteger(r.total) ? r.total : r.total.toFixed(1)) + "/100 (" + Gamify.grade(r.total) + ")";
       }
-    }catch(e){}
+    });
   });
 </script>
 </body>

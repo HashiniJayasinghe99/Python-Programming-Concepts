@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaderboard | Python Programming Concepts</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9C2FG6R9BR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9C2FG6R9BR');
+</script>
+<meta name="theme-color" content="#0a2f6b">
+<link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+<header class="pg-hero">
+  <div class="pg-inner">
+    <div class="pg-top">
+      <a class="logo" href="index.html" aria-label="Course home">Py</a>
+      <nav aria-label="Site">
+        <a class="tbtn" href="index.html"><span>⌂</span><span class="lbl-long">Home</span></a>
+        <a class="tbtn" href="quizzes.html"><span>📝</span><span class="lbl-long">Quizzes</span></a>
+        <a class="tbtn" href="profile.html"><span>📊</span><span class="lbl-long">My Progress</span></a>
+      </nav>
+      <div data-account></div>
+    </div>
+    <span class="hero-eyebrow"><span class="dot"></span>Class ranking · by XP</span>
+    <h1>🏆 <span class="accent">Leaderboard</span></h1>
+    <p class="lead">Earn XP by finishing slides, submitting quizzes and scoring well in the auto-marked Part A. Study a little every day to keep your streak going.</p>
+  </div>
+</header>
+
+<main class="pg-main" id="main"><div class="panel pg-loading">Loading the leaderboard…</div></main>
+<footer class="site-foot">Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
+
+<script src="js/config.js"></script>
+<script src="js/gamify.js"></script>
+<script src="js/account.js"></script>
+<script>
+(function(){
+  const G = window.Gamify, esc = PPC.esc, main = document.getElementById("main");
+  const LIMIT = 50;
+
+  const lvName = l => (G.LEVELS[(l || 1) - 1] || G.LEVELS[0]).name;
+  const row = (r, i, me) => `<tr class="${r.uid === me ? "me" : ""}">
+    <td class="rk">#${i}</td>
+    <td><div class="who">${PPC.avatar(r.nickname, r.uid)}<span>${esc(r.nickname)}</span></div></td>
+    <td class="hide-sm"><span class="lvtag">Lv ${r.level || 1} · ${esc(lvName(r.level))}</span></td>
+    <td class="r hide-sm">${r.passed || 0}/10</td>
+    <td class="r hide-sm">${r.badges || 0}</td>
+    <td class="xpv">${r.xp || 0}</td>
+  </tr>`;
+
+  async function load(){
+    const me = PPC.user.uid;
+    let list, rank;
+    try{ [list, rank] = await Promise.all([PPC.leaders(LIMIT), PPC.myRank()]); }
+    catch(e){
+      console.error(e);
+      main.innerHTML = `<div class="panel pg-loading">Could not load the leaderboard. Check your connection and reload the page.</div>`;
+      return;
+    }
+    const s = PPC.stats;
+    const medals = ["🥇", "🥈", "🥉"];
+    const top = list.slice(0, 3);
+    const pod = (r, i) => !r ? "<div></div>" : `<div class="pod p${i + 1} ${r.uid === me ? "me" : ""}">
+        <div class="medal">${medals[i]}</div>${PPC.avatar(r.nickname, r.uid)}
+        <b>${esc(r.nickname)}</b><small>Level ${r.level || 1} · ${esc(lvName(r.level))}</small>
+        <div class="xp">${r.xp || 0} XP</div></div>`;
+    const mine = list.find(r => r.uid === me);
+    // competition ranking: equal XP shares a rank (1, 2, 2, 4 …)
+    const ranks = list.map((r, i) => i);
+    list.forEach((r, i) => { ranks[i] = i && r.xp === list[i - 1].xp ? ranks[i - 1] : i + 1; });
+    let rest = list.slice(3).map((r, k) => row(r, ranks[k + 3], me)).join("");
+    if (!mine && rank) rest += `<tr class="gap"><td colspan="6">⋯</td></tr>` +
+      row({ uid: me, nickname: PPC.profile.nickname, level: s.level, passed: s.passed, badges: s.badges.length, xp: s.xp }, rank.rank, me);
+
+    main.innerHTML = `
+      <section class="panel my-rank">
+        ${PPC.avatar(PPC.profile.nickname, me, "lg")}
+        <div style="flex:1;min-width:200px;">
+          <h2 style="margin:0;">Your rank</h2>
+          <p class="sub" style="margin:0;">${esc(PPC.profile.nickname)} · Level ${s.level} ${esc(s.name)} · ${s.xp} XP</p>
+        </div>
+        <div class="big">#${rank ? rank.rank : "–"} <small>of ${rank ? rank.total : list.length}</small></div>
+        <a class="sbtn" href="profile.html">How to earn more XP →</a>
+      </section>
+      ${top.length ? `<div class="podium">${pod(top[1], 1)}${pod(top[0], 0)}${pod(top[2], 2)}</div>` : ""}
+      ${rest ? `<section class="panel"><div style="overflow-x:auto;"><table class="lb">
+        <thead><tr><th>Rank</th><th>Student</th><th class="hide-sm">Level</th><th class="r hide-sm">Passed</th><th class="r hide-sm">Badges</th><th class="r">XP</th></tr></thead>
+        <tbody>${rest}</tbody></table></div></section>` : ""}
+      <p class="ppc-fine" style="text-align:center;">Showing the top ${LIMIT} students. Ties share the same rank. Only nicknames are shown, never emails.</p>`;
+  }
+
+  PPC.requireUser().then(load);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Progress | Python Programming Concepts</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9C2FG6R9BR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9C2FG6R9BR');
+</script>
+<meta name="theme-color" content="#0a2f6b">
+<link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+<header class="pg-hero">
+  <div class="pg-inner">
+    <div class="pg-top">
+      <a class="logo" href="index.html" aria-label="Course home">Py</a>
+      <nav aria-label="Site">
+        <a class="tbtn" href="index.html"><span>⌂</span><span class="lbl-long">Home</span></a>
+        <a class="tbtn" href="quizzes.html"><span>📝</span><span class="lbl-long">Quizzes</span></a>
+        <a class="tbtn" href="leaderboard.html"><span>🏆</span><span class="lbl-long">Leaderboard</span></a>
+      </nav>
+      <div data-account></div>
+    </div>
+    <div class="me-hero" id="meHero">
+      <div class="who"><span class="hero-eyebrow"><span class="dot"></span>My Progress</span><h1>Loading…</h1></div>
+    </div>
+  </div>
+</header>
+
+<main class="pg-main" id="main"><div class="panel pg-loading">Loading your progress…</div></main>
+<footer class="site-foot">Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
+
+<script src="quiz-data.js"></script>
+<script src="js/config.js"></script>
+<script src="js/gamify.js"></script>
+<script src="js/account.js"></script>
+<script>
+(function(){
+  const G = window.Gamify, esc = PPC.esc, Q = window.QUIZ_DATA || {};
+  const main = document.getElementById("main"), hero = document.getElementById("meHero");
+  const fmt = x => Number.isInteger(x) ? x : Number(x).toFixed(1);
+  let rankInfo = null;
+
+  function localState(n){ try{ return JSON.parse(localStorage.getItem(PPC.quizKey(n))); }catch(e){ return null; } }
+
+  async function claim(kind, title, btn){
+    btn.disabled = true; btn.textContent = "Creating…";
+    try{ location.href = "certificate.html?id=" + encodeURIComponent(await PPC.issueCertificate(kind, title)); }
+    catch(e){ console.error(e); btn.disabled = false; btn.textContent = "Try again"; PPC.toast("⚠️ Could not create the certificate. Please try again.", "bad"); }
+  }
+
+  function render({ user, profile, stats: s }){
+    if (!profile) return;
+    const certs = profile.certs || {};
+
+    hero.innerHTML = `
+      ${PPC.avatar(profile.nickname, user.uid, "xl")}
+      <div class="who">
+        <span class="hero-eyebrow"><span class="dot"></span>My Progress</span>
+        <h1>${esc(profile.fullName)}</h1>
+        <div class="nick">Leaderboard name: <b>${esc(profile.nickname)}</b>${rankInfo ? ` · Rank <b>#${rankInfo.rank}</b> of ${rankInfo.total}` : ""}</div>
+      </div>
+      <div class="lvl-card">
+        <div class="row"><span class="lv">Level ${s.level}</span><span class="xp">${s.xp} <small>XP</small></span></div>
+        <div class="nm">${esc(s.name)}</div>
+        <div class="xpbar"><span style="width:${Math.round(s.progress * 100)}%"></span></div>
+        <div class="nx">${s.next ? `${s.next - s.xp} XP to Level ${s.level + 1} · ${esc(s.nextName)}` : "You reached the top level. Amazing!"}</div>
+      </div>`;
+
+    const rows = [];
+    for (let n = 1; n <= G.QUIZZES; n++){
+      const r = s.results[n], q = Q[n] || { title: "Session " + n };
+      const ls = localState(n);
+      let status, acts = "";
+      if (r && r.attempts){
+        status = r.passed ? `<span class="pill pass">✔ Passed</span>` : `<span class="pill fail">Not yet passed</span>`;
+        acts += `<a class="sbtn" href="quiz.html?s=${n}">${ls && ls.submitted ? "Review" : "Open"}</a>`;
+        if (r.passed) acts += certs["q" + n]
+          ? `<a class="sbtn gold" href="certificate.html?id=${encodeURIComponent(certs["q" + n])}">🎓 Certificate</a>`
+          : `<button class="sbtn gold" data-claim="q${n}">🎓 Get certificate</button>`;
+      } else if (ls && ls.startedAt && !ls.submitted){
+        status = `<span class="pill prog">● In progress</span>`;
+        acts = `<a class="sbtn" href="quiz.html?s=${n}">Resume →</a>`;
+      } else {
+        status = `<span class="pill todo">Not attempted</span>`;
+        acts = `<a class="sbtn" href="quiz.html?s=${n}">Start →</a>`;
+      }
+      rows.push(`<tr>
+        <td><span class="sn">${n}</span></td>
+        <td class="ttl">${esc(q.title)}${profile.slides && profile.slides[n] ? ` <span title="Slides finished">📖</span>` : ""}</td>
+        <td class="num hide-sm">${r && r.attempts ? r.attempts : "–"}</td>
+        <td class="num">${r && r.attempts ? fmt(r.a) + "<small>/30</small>" : "–"}</td>
+        <td class="num">${r && r.attempts ? fmt(r.total) + "<small>/100</small> · " + G.grade(r.total) : "–"}</td>
+        <td>${status}</td>
+        <td><div class="acts">${acts}</div></td>
+      </tr>`);
+    }
+
+    const courseDone = s.passed >= G.QUIZZES;
+    const courseBtn = !courseDone ? "" : certs.course
+      ? `<a class="ppc-btn" href="certificate.html?id=${encodeURIComponent(certs.course)}">🎓 View course certificate</a>`
+      : `<button class="ppc-btn" data-claim="course">🎓 Claim course certificate</button>`;
+
+    main.innerHTML = `
+      <div class="stat-row">
+        <div><b>${s.xp}</b><span>Total XP</span></div>
+        <div><b>${s.passed}<small>/10</small></b><span>Quizzes passed</span></div>
+        <div><b>${s.slidesDone}<small>/10</small></b><span>Slide decks finished</span></div>
+        <div><b>${s.streak}<small> day${s.streak === 1 ? "" : "s"}</small></b><span>Study streak · best ${s.bestStreak}</span></div>
+      </div>
+
+      <section class="panel course-cert ${courseDone ? "" : "locked"}">
+        <div class="seal">🎓</div>
+        <div class="txt">
+          <h2>Course Completion Certificate</h2>
+          <p class="sub" style="margin:0;">${courseDone ? "Congratulations! You passed every quiz. Your certificate is ready to download and share." : `Pass all 10 quizzes to unlock it. You have passed <b>${s.passed}</b> so far.`}</p>
+          <div class="bar"><span style="width:${s.passed * 10}%"></span></div>
+        </div>
+        ${courseBtn}
+      </section>
+
+      <section class="panel">
+        <h2>My Quizzes</h2>
+        <p class="sub">Your best result for each quiz. To pass, you need <b>${G.PASS_TOTAL}+ out of 100</b> overall and at least <b>${G.PASS_MCQ}/30</b> in the auto-marked Part A. Every quiz you pass unlocks a certificate.</p>
+        <div style="overflow-x:auto;"><table class="qtable">
+          <thead><tr><th></th><th>Quiz</th><th class="hide-sm">Tries</th><th>Part A</th><th>Best total</th><th>Status</th><th></th></tr></thead>
+          <tbody>${rows.join("")}</tbody>
+        </table></div>
+      </section>
+
+      <section class="panel">
+        <h2>Badges <small style="color:#8a94a3;font-weight:600;">${s.badges.length} of ${G.BADGES.length}</small></h2>
+        <p class="sub">Unlock badges as you learn. They also show on the leaderboard.</p>
+        <div class="badges">${G.BADGES.map(b => `<div class="bdg ${s.badges.includes(b.id) ? "" : "locked"}"><div class="ic">${b.icon}</div><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join("")}</div>
+      </section>
+
+      <section class="panel">
+        <h2>How to earn XP</h2>
+        <p class="sub">Your XP decides your level and your place on the leaderboard. Parts B and C are self-marked, so they never add XP. Only work the site marks itself counts, so everyone is ranked fairly.</p>
+        <div class="xp-rules">
+          <div>Submit a quiz <b>+${G.XP.quizDone} XP</b></div>
+          <div>Each Part A mark (best try) <b>+${G.XP.perMcqMark} XP</b></div>
+          <div>Perfect 30/30 in Part A <b>+${G.XP.perfectMcq} XP</b></div>
+          <div>Finish a session's slides <b>+${G.XP.slides} XP</b></div>
+          <div>Each day you study <b>+${G.XP.day} XP</b></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>My Details</h2>
+        <p class="sub">Your full name is printed on certificates you create from now on. Your nickname is what other students see.</p>
+        <form class="ppc-form edit-names" id="names">
+          <label>Full name<input name="full" maxlength="60" value="${esc(profile.fullName)}"></label>
+          <label>Leaderboard nickname<input name="nick" maxlength="20" value="${esc(profile.nickname)}"></label>
+          <button class="ppc-btn" type="submit">Save</button>
+        </form>
+        <p class="ppc-err" id="namesErr"></p>
+        <p class="ppc-fine" style="text-align:left;">Signed in as ${esc(profile.email || "")}${PPC.demo ? " (demo mode: data is saved in this browser only)" : ""}.</p>
+      </section>`;
+
+    main.querySelectorAll("[data-claim]").forEach(b => b.onclick = () => {
+      const k = b.dataset.claim, m = /^q(\d+)$/.exec(k);
+      claim(k, m ? (Q[m[1]] || {}).title : "", b);
+    });
+    const f = document.getElementById("names");
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const err = document.getElementById("namesErr");
+      try{ await PPC.updateNames({ fullName: f.full.value, nickname: f.nick.value }); err.textContent = ""; PPC.toast("<b>✔ Saved</b> <span>Your details were updated.</span>"); }
+      catch(ex){ err.textContent = ex.message; }
+    };
+  }
+
+  PPC.requireUser().then(() => {
+    PPC.onChange(snap => { if (snap.profile) render(snap); });
+    PPC.myRank().then(r => { rankInfo = r; if (PPC.profile) render({ user: PPC.user, profile: PPC.profile, stats: PPC.stats }); }).catch(() => {});
+  });
+})();
+</script>
+</body>
+</html>

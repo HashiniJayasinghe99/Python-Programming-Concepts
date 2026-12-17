@@ -15,6 +15,7 @@
 </script>
 <meta name="theme-color" content="#0a2f6b">
 <link rel="stylesheet" href="css/quiz.css">
+<link rel="stylesheet" href="css/account.css">
 </head>
 <body>
 <header class="list-hero">
@@ -24,6 +25,9 @@
     <p>Test yourself after each session. Every quiz covers everything taught in that session, with multiple-choice questions, structured essay questions and hands-on practical tasks.</p>
     <div class="cta">
       <a class="tbtn" href="index.html"><span>⌂</span><span>Back to Course Home</span></a>
+      <a class="tbtn" href="leaderboard.html"><span>🏆</span><span>Leaderboard</span></a>
+      <a class="tbtn" href="profile.html"><span>📊</span><span>My Progress</span></a>
+      <div data-account></div>
     </div>
   </div>
 </header>
@@ -41,40 +45,49 @@
   <div class="section-head">
     <div>
       <h2>Choose a Quiz</h2>
-      <p>Take each quiz after finishing its session. Your progress is saved in this browser.</p>
+      <p>Take each quiz after finishing its session. Your results are saved to your account.</p>
     </div>
+    <div class="me-strip" id="meStrip"></div>
   </div>
   <div class="qgrid" id="grid"></div>
-  <div class="tip"><b>How marking works:</b> Part A is marked instantly. After you submit, Parts B and C show model answers and a marking guide, so you can award your own marks or hand your work to your lecturer. Your progress is saved in this browser only. <b>Lecturers:</b> use <i>Print Question Paper</i> on any quiz's start screen to run it as a paper-based test.</div>
+  <div class="tip"><b>How marking works:</b> Part A is marked instantly. After you submit, Parts B and C show model answers and a marking guide, so you can award your own marks or hand your work to your lecturer. Your results, XP and certificates are saved to your account. Only the auto-marked Part A adds XP, so the leaderboard stays fair. <b>Lecturers:</b> use <i>Print Question Paper</i> on any quiz's start screen to run it as a paper-based test.</div>
 </main>
 <footer class="site-foot">Python Programming Concepts &middot; Diploma Module &middot; © 2026 Hashini Nishadi Jayasinghe. All rights reserved.</footer>
 
 <script src="quiz-data.js"></script>
+<script src="js/config.js"></script>
+<script src="js/gamify.js"></script>
+<script src="js/account.js"></script>
 <script>
   const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   const phase = n => n<=2 ? "found" : n<=7 ? "core" : n<=9 ? "apply" : "rev";
-  const grid = document.getElementById("grid");
-  grid.innerHTML = Object.keys(window.QUIZ_DATA).map(Number).sort((a,b)=>a-b).map(n=>{
-    const q = window.QUIZ_DATA[n];
-    let st = `<span class="st">Not attempted</span>`, go = "Start →";
-    try{
-      const s = JSON.parse(localStorage.getItem("ppcQuiz:"+n));
-      if(s && s.submitted){
-        const t = s.summary || {total:0, grade:"F"};
-        st = `<span class="st done">✔ ${Number.isInteger(t.total)?t.total:t.total.toFixed(1)}/100 (${t.grade})</span>`; go = "Review →";
-      } else if(s && s.startedAt){
+  const grid = document.getElementById("grid"), strip = document.getElementById("meStrip");
+  const fmt = x => Number.isInteger(x) ? x : x.toFixed(1);
+  function draw({ profile, stats }){
+    if (!profile) return;
+    strip.innerHTML = `<span class="ms-lv">Lv ${stats.level}</span><span><b>${esc(stats.name)}</b> · ${stats.xp} XP</span><span class="ms-bar"><i style="width:${Math.round(stats.progress*100)}%"></i></span><span>✔ ${stats.passed}/10 passed</span>`;
+    grid.innerHTML = Object.keys(window.QUIZ_DATA).map(Number).sort((a,b)=>a-b).map(n=>{
+      const q = window.QUIZ_DATA[n], r = stats.results[n];
+      let st = `<span class="st">Not attempted</span>`, go = "Start →";
+      let s = null; try{ s = JSON.parse(localStorage.getItem(PPC.quizKey(n))); }catch(e){}
+      if (s && s.startedAt && !s.submitted){
         const left = Math.max(0, s.startedAt + 3600000 - Date.now());
         st = left>0 ? `<span class="st prog">● In progress · ${Math.ceil(left/60000)} min left</span>` : `<span class="st prog">● Time up · view results</span>`;
         go = "Resume →";
+      } else if (r && r.attempts){
+        st = `<span class="st done">${r.passed ? "✔ Passed" : "Tried"} · best ${fmt(r.total)}/100 (${Gamify.grade(r.total)})</span>`;
+        go = s && s.submitted ? "Review →" : "Retake →";
       }
-    }catch(e){}
-    const preview = q.topics.slice(0,4).join(" · ") + (q.topics.length>4 ? " …" : "");
-    return `<a class="qcard" data-phase="${phase(n)}" href="quiz.html?s=${n}">
-      <div class="top"><span class="n">${String(n).padStart(2,"0")}</span><div><span class="num">${n===10?"Final revision quiz":"Session "+n+" quiz"}</span><h3>${esc(q.title)}</h3></div></div>
-      <p>${esc(preview)}</p>
-      <div class="status">${st}<span class="go">${go}</span></div>
-    </a>`;
-  }).join("");
+      const preview = q.topics.slice(0,4).join(" · ") + (q.topics.length>4 ? " …" : "");
+      return `<a class="qcard" data-phase="${phase(n)}" href="quiz.html?s=${n}">
+        <div class="top"><span class="n">${String(n).padStart(2,"0")}</span><div><span class="num">${n===10?"Final revision quiz":"Session "+n+" quiz"}</span><h3>${esc(q.title)}</h3></div></div>
+        <p>${esc(preview)}</p>
+        <div class="status">${st}<span class="go">${go}</span></div>
+      </a>`;
+    }).join("");
+  }
+  grid.innerHTML = `<p class="muted">Checking your sign-in…</p>`;
+  PPC.requireUser().then(() => PPC.onChange(draw));
 </script>
 </body>
 </html>

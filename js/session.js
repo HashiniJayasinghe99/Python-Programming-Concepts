@@ -144,6 +144,8 @@
     viewport.innerHTML = slideHTML(current, animate, dir);
     decorate(viewport);
     seen.add(current);
+    // Reaching the last slide counts as finishing this session (earns XP, see js/account.js).
+    if (current === N - 1) document.dispatchEvent(new CustomEvent("ppc:slides-done", { detail: { session: SESSION } }));
 
     countLabel.innerHTML = `Slide <b>${current + 1}</b> of ${N}`;
     bar.style.width = `${((current + 1) / N) * 100}%`;
@@ -231,17 +233,19 @@
     tx = ty = null;
   });
 
-  /* ---------- Quiz ticks in the session list (saved by quiz.html) ---------- */
-  document.querySelectorAll("ul.session-list a[data-s]").forEach((a) => {
-    try{
-      const s = JSON.parse(localStorage.getItem("ppcQuiz:" + a.dataset.s));
-      if (s && s.submitted){
+  /* ---------- Quiz ticks in the session list (passed quizzes, from the student's account) ---------- */
+  function markTicks(snap){
+    document.querySelectorAll("ul.session-list a[data-s]").forEach((a) => {
+      const old = a.querySelector(".done"); if (old) old.remove();
+      const r = snap && snap.stats && snap.stats.results[a.dataset.s];
+      if (r && r.attempts){
         const tick = document.createElement("span");
-        tick.className = "done"; tick.textContent = "✓"; tick.title = "Quiz completed";
+        tick.className = "done"; tick.textContent = "✓"; tick.title = r.passed ? "Quiz passed" : "Quiz attempted";
         a.appendChild(tick);
       }
-    }catch(e){}
-  });
+    });
+  }
+  if (window.PPC) window.PPC.onChange(markTicks);
 
   /* ---------- Print every slide, not just the current one ---------- */
   window.addEventListener("beforeprint", () => {
