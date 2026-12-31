@@ -8,18 +8,19 @@
       before connecting Firebase.
    ========================================================================== */
 window.PPC_CONFIG = {
-  firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
-  },
+   firebase: {
+      apiKey: "AIzaSyAeS-YtdaOUu0y3cfSS9NChmlSBe6eBFNg",
+      authDomain: "techtrail-5eeda.firebaseapp.com",
+      projectId: "techtrail-5eeda",
+      storageBucket: "techtrail-5eeda.firebasestorage.app",
+      messagingSenderId: "286502741174",
+      appId: "1:286502741174:web:78a0714e46451461e23217",
+      measurementId: "G-9DW55NXLYD"
+   },
 
-  // Printed on every certificate.
-  courseName: "Python Programming Concepts",
-  courseSubtitle: "Diploma Module",
-  issuerName: "Hashini Nishadi Jayasinghe",
-  issuerTitle: "Course Lecturer"
+   // Printed on every certificate.
+   courseName: "Python Programming Concepts",
+   courseSubtitle: "Diploma Module",
+   issuerName: "Hashini Nishadi Jayasinghe",
+   issuerTitle: "Course Lecturer"
 };

@@ -89,20 +89,20 @@
         }
       },
       signOut(){ return authM.signOut(auth); },
-      async getProfile(uid){ const s = await fs.getDoc(fs.doc(db, "users", uid)); return s.exists() ? s.data() : null; },
-      saveProfile(uid, p){ return fs.setDoc(fs.doc(db, "users", uid), strip(p)); },
-      saveLeader(uid, l){ return fs.setDoc(fs.doc(db, "leaderboard", uid), strip(l)); },
+      async getProfile(uid){ const s = await fs.getDoc(fs.doc(db, "ppc_users", uid)); return s.exists() ? s.data() : null; },
+      saveProfile(uid, p){ return fs.setDoc(fs.doc(db, "ppc_users", uid), strip(p)); },
+      saveLeader(uid, l){ return fs.setDoc(fs.doc(db, "ppc_leaderboard", uid), strip(l)); },
       async leaders(n){
-        const q = fs.query(fs.collection(db, "leaderboard"), fs.orderBy("xp", "desc"), fs.limit(n));
+        const q = fs.query(fs.collection(db, "ppc_leaderboard"), fs.orderBy("xp", "desc"), fs.limit(n));
         return (await fs.getDocs(q)).docs.map(d => ({ uid: d.id, ...d.data() }));
       },
       async rank(xp){
-        const q = fs.query(fs.collection(db, "leaderboard"), fs.where("xp", ">", xp));
+        const q = fs.query(fs.collection(db, "ppc_leaderboard"), fs.where("xp", ">", xp));
         return 1 + (await fs.getCountFromServer(q)).data().count;
       },
-      async count(){ return (await fs.getCountFromServer(fs.collection(db, "leaderboard"))).data().count; },
-      createCert(id, c){ return fs.setDoc(fs.doc(db, "certificates", id), strip(c)); },
-      async getCert(id){ const s = await fs.getDoc(fs.doc(db, "certificates", id)); return s.exists() ? s.data() : null; }
+      async count(){ return (await fs.getCountFromServer(fs.collection(db, "ppc_leaderboard"))).data().count; },
+      createCert(id, c){ return fs.setDoc(fs.doc(db, "ppc_certificates", id), strip(c)); },
+      async getCert(id){ const s = await fs.getDoc(fs.doc(db, "ppc_certificates", id)); return s.exists() ? s.data() : null; }
     };
   }
 
