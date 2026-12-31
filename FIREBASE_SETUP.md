@@ -25,6 +25,8 @@ Setup takes about 10 minutes.
 1. Go to **Build → Authentication → Get started → Sign-in method → Google**. Click **Enable**, choose a support email, then **Save**.
 2. Go to **Authentication → Settings → Authorized domains → Add domain** and add the address the site is served from, for example `yourname.github.io`. `localhost` is already allowed for testing.
 
+**Username and password accounts:** in **Sign-in method**, also enable **Email/Password**. Students pick a username; the site turns it into a placeholder address ending in `@students.ppc.example.com`. No email is ever sent, so a forgotten password cannot be reset. If that happens, delete the account under **Authentication → Users**; the student creates it again and starts with no marks.
+
 ## 3. Create the database and its rules
 1. Go to **Build → Firestore Database → Create database**. Pick the location closest to your students, then start in **production mode**.
 2. Open the **Rules** tab, replace everything with the contents of `firestore.rules` from this folder (it holds the rules for both apps that share this project, so if the other app's rules have changed, merge those changes in first), and click **Publish**.

@@ -163,7 +163,7 @@
           <button class="ppc-btn" type="submit">Save</button>
         </form>
         <p class="ppc-err" id="namesErr"></p>
-        <p class="ppc-fine" style="text-align:left;">Signed in as ${esc(profile.email || "")}${PPC.demo ? " (demo mode: data is saved in this browser only)" : ""}.</p>
+        <p class="ppc-fine" style="text-align:left;">Signed in as ${esc(profile.email || profile.username || "")}${PPC.demo ? " (demo mode: data is saved in this browser only)" : ""}.</p>
       </section>`;
 
     main.querySelectorAll("[data-claim]").forEach(b => b.onclick = () => {

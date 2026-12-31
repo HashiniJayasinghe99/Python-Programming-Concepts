@@ -105,6 +105,7 @@ html.ppc-locked{overflow:hidden;}
 .ppc-form{text-align:left;display:grid;gap:14px;}
 .ppc-form label{display:grid;gap:4px;font-weight:700;font-size:.9rem;color:#0a2f6b;}
 .ppc-form label small{font-weight:500;color:#5a6472;font-size:.78rem;}
+.ppc-form select{font:inherit;padding:10px;border:1.5px solid #d3d9e3;border-radius:10px;min-width:0;width:100%;}
 .ppc-form input{font:inherit;font-weight:500;padding:11px 13px;border:1.5px solid #d3d9e3;border-radius:10px;color:#1c2430;}
 .ppc-form input:focus{outline:none;border-color:#0d47a1;box-shadow:0 0 0 3px rgba(13,71,161,.15);}
 .ppc-btn{

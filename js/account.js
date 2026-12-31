@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Student accounts: Google sign-in, registration, cloud progress,
+   Student accounts: Google or username sign-in, registration, cloud progress,
    leaderboard and certificates.
 
    Needs js/config.js and js/gamify.js loaded first. Exposes window.PPC:
@@ -34,6 +34,9 @@
     return Array.from(b, x => abc[x % abc.length]).join("");
   };
   const NICK_RE = /^[\p{L}\p{N} _.\-]{2,20}$/u;
+  // Username accounts: Firebase needs an email, so each username gets a placeholder one.
+  const USER_DOMAIN = "@students.ppc.example.com";
+  const USER_RE = /^(?=.{3,20}$)[a-z0-9]+([._-][a-z0-9]+)*$/;
 
   /* ======================= Backends ======================= */
 
@@ -80,7 +83,15 @@
     authM.getRedirectResult(auth).catch(() => {});
     const strip = o => JSON.parse(JSON.stringify(o)); // drop undefined values
     return {
-      onAuth(fn){ authM.onAuthStateChanged(auth, u => fn(u ? { uid: u.uid, email: u.email, displayName: u.displayName || "" } : null)); },
+      onAuth(fn){
+        authM.onAuthStateChanged(auth, u => {
+          if (!u) return fn(null);
+          const mail = u.email || "", named = mail.endsWith(USER_DOMAIN);
+          fn({ uid: u.uid, email: named ? "" : mail, username: named ? mail.slice(0, -USER_DOMAIN.length) : "", displayName: u.displayName || "" });
+        });
+      },
+      signInName(name, pw){ return authM.signInWithEmailAndPassword(auth, name + USER_DOMAIN, pw); },
+      signUpName(name, pw){ return authM.createUserWithEmailAndPassword(auth, name + USER_DOMAIN, pw); },
       async signIn(){
         try{ await authM.signInWithPopup(auth, provider); }
         catch(e){
@@ -124,7 +135,7 @@
     return { nickname: p.nickname, xp: s.xp, level: s.level, passed: s.passed, badges: s.badges.length, updatedAt: Date.now() };
   }
 
-  let saveTimer = null, saving = Promise.resolve();
+  let saveTimer = null, saving = Promise.resolve(), saveOk = true;
   function save(now){
     if (!user || !profile) return saving;
     clearTimeout(saveTimer);
@@ -132,7 +143,8 @@
       const uid = user.uid, p = clone(profile), s = G.compute(p);
       p.updatedAt = Date.now();
       saving = saving.then(() => Promise.all([backend.saveProfile(uid, p), backend.saveLeader(uid, leaderRow(p, s))]))
-        .catch(err => { console.error(err); toast("⚠️ Could not save your progress. Check your connection.", "bad"); });
+        .then(() => { saveOk = true; })
+        .catch(err => { saveOk = false; console.error(err); toast("⚠️ Could not save your progress. Check your connection.", "bad"); });
       return saving;
     };
     if (now) return run();
@@ -189,6 +201,28 @@
     const same = JSON.stringify(q) === JSON.stringify(profile.quizzes[n] || null);
     profile.quizzes[n] = q;
     return !same;
+  }
+
+  /* ------- Marks earned in demo mode, still stored in this browser ------- */
+  function demoData(){ try{ return JSON.parse(localStorage.getItem("ppcDemo")) || {}; }catch(e){ return {}; } }
+  const demoStudents = () => DEMO ? [] : Object.entries(demoData().users || {});
+
+  // Copy the demo student's saved quiz answers to the real account.
+  function copyDemoAnswers(from, to){
+    for (let n = 1; n <= G.QUIZZES; n++){
+      const old = localStorage.getItem(`ppcQuiz:${from}:${n}`);
+      if (old !== null && localStorage.getItem(`ppcQuiz:${to}:${n}`) === null) localStorage.setItem(`ppcQuiz:${to}:${n}`, old);
+    }
+  }
+  // Called only after the cloud save worked, so marks can be imported once and are never lost.
+  function removeDemo(id){
+    const d = demoData();
+    if (d.users) delete d.users[id];
+    if (d.leaders) delete d.leaders[id];
+    if (d.current === id) delete d.current;
+    if (d.last === id) delete d.last;
+    localStorage.setItem("ppcDemo", JSON.stringify(d));
+    for (let n = 1; n <= G.QUIZZES; n++) localStorage.removeItem(`ppcQuiz:${id}:${n}`);
   }
 
   // Results saved in this browser that the cloud has not seen yet.
@@ -289,7 +323,7 @@
 
   const GLOGO = `<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
 
-  let gate = null, gateOpen = false, gateOptional = false;
+  let gate = null, gateOpen = false, gateOptional = false, creating = false, typedName = "";
   function closeGate(){ if (gate){ gate.remove(); gate = null; } gateOpen = false; document.documentElement.classList.remove("ppc-locked"); }
   function showGate(step, err){
     gateOpen = true;
@@ -304,11 +338,17 @@
     const demo = DEMO ? `<div class="ppc-demo"><b>Demo mode.</b> Firebase is not connected yet (see <code>FIREBASE_SETUP.md</code>), so accounts are saved in this browser only.</div>` : "";
     if (step === "register"){
       const suggest = (user && user.displayName) || "";
+      const demos = demoStudents(), only = demos.length === 1 ? demos[0][0] : "";
+      const importBox = demos.length ? `<label>Bring over your practice marks <small>Marks saved in this browser before accounts went online. Pick only your own.</small>
+            <select name="demo"><option value="">Don't import any marks</option>${demos.map(([id, p]) =>
+              `<option value="${esc(id)}"${id === only ? " selected" : ""}>${esc(p.fullName)} (${esc(p.nickname)}) · ${G.compute(p).xp} XP</option>`).join("")}</select></label>` : "";
+      const who = user && (user.username || user.email);
       gate.innerHTML = `<div class="ppc-gate-card">${close}
         <div class="ppc-gate-logo">Py</div>
         <h2 id="ppcGateTitle">Create your student profile</h2>
         <p class="ppc-gate-sub">One last step. Tell us your name so we can put it on your certificates.</p>
         <form class="ppc-form" novalidate>
+          ${importBox}
           <label>Full name <small>Printed on your certificates. Use your real name.</small>
             <input name="full" maxlength="60" autocomplete="name" required value="${esc(suggest)}"></label>
           <label>Leaderboard nickname <small>Shown to other students. 2–20 letters, numbers, spaces, _ . -</small>
@@ -316,17 +356,22 @@
           <p class="ppc-err" role="alert">${esc(err || "")}</p>
           <button class="ppc-btn" type="submit">Start learning →</button>
         </form>
-        <p class="ppc-fine">${user && user.email && !DEMO ? `Signed in as ${esc(user.email)}. ` : ""}<button type="button" class="ppc-link" data-out>Use a different account</button></p>
+        <p class="ppc-fine">${who && !DEMO ? `Signed in as ${esc(who)}. ` : ""}<button type="button" class="ppc-link" data-out>Use a different account</button></p>
         ${demo}
       </div>`;
       const f = gate.querySelector("form");
+      const fill = () => {
+        const found = demos.find(([id]) => f.demo && id === f.demo.value);
+        if (found){ f.full.value = found[1].fullName || ""; f.nick.value = found[1].nickname || ""; }
+      };
+      if (f.demo){ f.demo.onchange = fill; fill(); }
       f.onsubmit = async e => {
         e.preventDefault();
         const fullName = f.full.value.trim().replace(/\s+/g, " "), nickname = f.nick.value.trim().replace(/\s+/g, " ");
         const bad = fullName.length < 3 ? "Please enter your full name." : !NICK_RE.test(nickname) ? "Nickname must be 2–20 letters, numbers, spaces, _ . or -" : "";
         if (bad){ f.querySelector(".ppc-err").textContent = bad; return; }
         f.querySelector("button[type=submit]").disabled = true;
-        try{ await register(fullName, nickname); }
+        try{ await register(fullName, nickname, f.demo ? f.demo.value : ""); }
         catch(ex){ console.error(ex); showGate("register", "Could not save your profile. Please try again."); }
       };
       setTimeout(() => f.full.focus(), 30);
@@ -334,7 +379,7 @@
       gate.innerHTML = `<div class="ppc-gate-card">${close}
         <div class="ppc-gate-logo">Py</div>
         <h2 id="ppcGateTitle">Sign in to continue</h2>
-        <p class="ppc-gate-sub">Sign in with your Google account to take the quizzes, track your marks and earn rewards.</p>
+        <p class="ppc-gate-sub">Sign in to take the quizzes, track your marks and earn rewards.</p>
         <ul class="ppc-perks">
           <li><span>⭐</span>Earn XP and level up</li>
           <li><span>🏆</span>Climb the class leaderboard</li>
@@ -343,8 +388,19 @@
         </ul>
         <button type="button" class="ppc-gbtn" data-in>${GLOGO}<span>${DEMO ? "Continue as demo student" : "Continue with Google"}</span></button>
         ${DEMO ? `<button type="button" class="ppc-link" data-new>Create another demo student</button>` : ""}
+        ${DEMO ? "" : `<p class="ppc-fine">or use a username</p>
+        <form class="ppc-form" novalidate>
+          <label>Username <small>3–20 letters or numbers. You may use . _ - between them.</small>
+            <input name="username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(typedName)}"></label>
+          <label>Password <small>At least 6 characters.</small>
+            <input name="password" type="password" autocomplete="${creating ? "new-password" : "current-password"}"></label>
+          ${creating ? `<label>Password again <small>Write it down: a forgotten password cannot be reset.</small>
+            <input name="again" type="password" autocomplete="new-password"></label>` : ""}
+          <button class="ppc-btn" type="submit">${creating ? "Create account" : "Sign in"}</button>
+        </form>
+        <button type="button" class="ppc-link" data-mode>${creating ? "I already have an account" : "New here? Create a username account"}</button>`}
         <p class="ppc-err" role="alert">${esc(err || "")}</p>
-        <p class="ppc-fine">We use your name and email only to save your progress. Other students see just your nickname, level and XP.</p>
+        <p class="ppc-fine">We use your name and sign-in details only to save your progress. Other students see just your nickname, level and XP.</p>
         ${demo}
       </div>`;
       const go = async fresh => {
@@ -354,6 +410,22 @@
       };
       gate.querySelector("[data-in]").onclick = () => go(false);
       const nb = gate.querySelector("[data-new]"); if (nb) nb.onclick = () => go(true);
+      const f = gate.querySelector("form");
+      if (f){
+        gate.querySelector("[data-mode]").onclick = () => { typedName = f.username.value; creating = !creating; showGate("signin"); };
+        f.onsubmit = async e => {
+          e.preventDefault();
+          const name = f.username.value.trim().toLowerCase(), pw = f.password.value;
+          const bad = !USER_RE.test(name) ? "Username must be 3–20 letters or numbers, with . _ - only between them."
+            : pw.length < 6 ? "Password must be at least 6 characters."
+            : creating && pw !== f.again.value ? "The two passwords do not match." : "";
+          if (bad){ gate.querySelector(".ppc-err").textContent = bad; return; }
+          typedName = name;
+          gate.querySelectorAll("button").forEach(b => b.disabled = true);
+          try{ const b = await backendReady; await (creating ? b.signUpName(name, pw) : b.signInName(name, pw)); }
+          catch(ex){ showGate("signin", authError(ex)); }
+        };
+      }
     }
     const x = gate.querySelector(".ppc-x"); if (x) x.onclick = () => { closeGate(); gateWaiters = []; };
     const out = gate.querySelector("[data-out]"); if (out) out.onclick = () => signOut();
@@ -362,17 +434,30 @@
     const c = (e && e.code) || "";
     if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return "";
     if (c === "auth/unauthorized-domain") return "This website address is not yet allowed to sign in. Ask your lecturer to add it in Firebase (Authentication → Settings → Authorized domains).";
+    if (c === "auth/email-already-in-use") return "That username is taken. Please choose another.";
+    if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found") return "Wrong username or password.";
+    if (c === "auth/too-many-requests") return "Too many attempts. Please wait a few minutes and try again.";
     if (c === "auth/network-request-failed") return "No internet connection. Please try again.";
-    return "Sign-in failed. Please try again.";
+    console.error(e);
+    return `Sign-in failed (${c || (e && e.message) || "unknown error"}). Please try again.`;
   }
 
-  async function register(fullName, nickname){
+  async function register(fullName, nickname, demoId){
     adoptLegacy(user.uid);
     profile = { fullName, nickname, email: user.email || "", createdAt: Date.now(), quizzes: {}, slides: {}, certs: {}, days: 0, streak: 0, bestStreak: 0 };
+    if (user.username) profile.username = user.username;
+    const old = demoId && (demoData().users || {})[demoId];
+    if (old){
+      // Certificates are not copied: demo ones exist only in this browser. They can be claimed again.
+      ["quizzes", "slides", "days", "streak", "bestStreak", "lastDay"].forEach(k => { if (old[k] !== undefined) profile[k] = old[k]; });
+      copyDemoAnswers(demoId, user.uid);
+    }
     touchDay(); syncLocal(); applySlides();
     localStorage.setItem(UID_KEY, user.uid);
     stats = G.compute(profile);
     await save(true);
+    if (!saveOk){ profile = null; stats = null; throw new Error("Profile was not saved"); }
+    if (old) removeDemo(demoId);
     emit();
     closeGate();
     toast(`<b>👋 Welcome, ${esc(nickname)}!</b> <span>Finish slides and quizzes to earn XP.</span>`, "lvl");
